@@ -422,7 +422,17 @@ input[type=range]{accent-color:var(--primary);width:100%}
         </span>
         <div class="hdr-brand">UPSC Pro</div>
       </div>
-      <div style="font-size:0.75rem;color:var(--muted-foreground)" id="hdr-date"></div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <svg id="hdr-analog-clock" viewBox="0 0 40 40" style="width:clamp(28px,2.2vw,34px);height:clamp(28px,2.2vw,34px);flex-shrink:0" title="Live IST Clock">
+          <circle cx="20" cy="20" r="18" fill="var(--card)" stroke="var(--border)" stroke-width="1.8"/>
+          <circle cx="20" cy="20" r="15.5" fill="none" stroke="var(--card-border)" stroke-width="0.6" stroke-dasharray="1 7.1"/>
+          <line id="clk-hour" x1="20" y1="20" x2="20" y2="10.5" stroke="var(--foreground)" stroke-width="2.2" stroke-linecap="round"/>
+          <line id="clk-min" x1="20" y1="20" x2="20" y2="7" stroke="var(--primary)" stroke-width="1.6" stroke-linecap="round"/>
+          <line id="clk-sec" x1="20" y1="22.5" x2="20" y2="5.5" stroke="#ec4899" stroke-width="1.0" stroke-linecap="round"/>
+          <circle cx="20" cy="20" r="1.8" fill="var(--foreground)"/>
+        </svg>
+        <div style="font-size:0.75rem;color:var(--muted-foreground)" id="hdr-date"></div>
+      </div>
     </div>
     <div class="hdr-actions">
       <!-- Compact Header Focus Timer Widget -->
@@ -502,7 +512,7 @@ input[type=range]{accent-color:var(--primary);width:100%}
     <button class="tab-btn" data-tab="tests" onclick="window.switchTab('tests')"><i data-lucide="flask-conical"></i> Tests &amp; Mocks</button>
     <button class="tab-btn" data-tab="analytics" onclick="window.switchTab('analytics')"><i data-lucide="bar-chart-3"></i> Analytics</button>
     <button class="tab-btn" data-tab="notes" onclick="window.switchTab('notes')"><i data-lucide="notebook-pen"></i> Notes</button>
-    <button class="tab-btn" data-tab="hindu" onclick="window.switchTab('hindu')"><i data-lucide="newspaper"></i> Hindu Vocab</button>
+    <button class="tab-btn" data-tab="hindu" onclick="window.switchTab('hindu')"><i data-lucide="book-a"></i> UPSC Lexicon</button>
     <button class="tab-btn" data-tab="settings" onclick="window.switchTab('settings')"><i data-lucide="settings"></i> Settings</button>
   </nav>
 </div>
@@ -1084,82 +1094,92 @@ input[type=range]{accent-color:var(--primary);width:100%}
 </div>
 
 <!-- ══════════════════════════════════════════════
-     HINDU EDITORIAL VOCAB TAB
+     UPSC VOCAB & TECHNICAL KEYWORD ENGINE TAB
 ══════════════════════════════════════════════ -->
 <div class="tab-panel" id="tab-hindu">
 
   <!-- Banner -->
   <div class="hindu-banner">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px">
       <div>
-        <div style="font-size:11px;opacity:.8;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px">📰 The Hindu Editorial</div>
-        <div style="font-size:18px;font-weight:800;margin-bottom:2px">Editorial Vocabulary Engine</div>
-        <div style="font-size:12px;opacity:.8">Capture words • Build meaning • Master usage • Crack UPSC Mains</div>
+        <div style="font-size:11px;opacity:.85;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px">📚 Bilingual (English + हिंदी) Knowledge Bank</div>
+        <div style="font-size:clamp(1.05rem,1vw + 0.85rem,1.35rem);font-weight:800;margin-bottom:2px">UPSC Lexicon</div>
+        <div style="font-size:12px;opacity:.85">The Hindu • Vocabulary • Technical Keywords • Quotes &amp; Thinkers • Committees &amp; Cases</div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <div style="text-align:center;background:rgba(255,255,255,.15);border-radius:8px;padding:8px 12px">
           <div style="font-size:20px;font-weight:800" id="hv-today-count">0</div>
-          <div style="font-size:10px;opacity:.8">Today</div>
+          <div style="font-size:10px;opacity:.85">Today</div>
         </div>
         <div style="text-align:center;background:rgba(255,255,255,.15);border-radius:8px;padding:8px 12px">
           <div style="font-size:20px;font-weight:800" id="hv-total-count">0</div>
-          <div style="font-size:10px;opacity:.8">Total</div>
+          <div style="font-size:10px;opacity:.85">Total</div>
         </div>
         <div style="text-align:center;background:rgba(255,255,255,.15);border-radius:8px;padding:8px 12px">
           <div style="font-size:20px;font-weight:800" id="hv-mastered-count">0</div>
-          <div style="font-size:10px;opacity:.8">Mastered</div>
+          <div style="font-size:10px;opacity:.85">Mastered</div>
         </div>
         <div style="text-align:center;background:rgba(255,255,255,.15);border-radius:8px;padding:8px 12px">
           <div style="font-size:20px;font-weight:800" id="hv-streak">0🔥</div>
-          <div style="font-size:10px;opacity:.8">Day Streak</div>
+          <div style="font-size:10px;opacity:.85">Day Streak</div>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Sub-Mode Entry Type Switcher -->
+  <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;align-items:center" id="hv-entrytype-pills">
+    <button class="btn btn-primary btn-xs hv-etype-btn" data-etype="all" onclick="window.hvSetEntryType('all')">🌐 All Entries</button>
+    <button class="btn btn-ghost btn-xs hv-etype-btn" data-etype="hindu" onclick="window.hvSetEntryType('hindu')">📰 The Hindu</button>
+    <button class="btn btn-ghost btn-xs hv-etype-btn" data-etype="vocab" onclick="window.hvSetEntryType('vocab')">📖 Pure Vocabulary</button>
+    <button class="btn btn-ghost btn-xs hv-etype-btn" data-etype="keyword" onclick="window.hvSetEntryType('keyword')">🔑 Technical Keywords</button>
+    <button class="btn btn-ghost btn-xs hv-etype-btn" data-etype="quote" onclick="window.hvSetEntryType('quote')">💬 Quotes &amp; Thinkers</button>
+    <button class="btn btn-ghost btn-xs hv-etype-btn" data-etype="committee" onclick="window.hvSetEntryType('committee')">🏛️ Committees, Commissions &amp; Cases</button>
+  </div>
+
   <!-- Mode Switcher -->
   <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;align-items:center">
-    <button class="btn btn-primary btn-sm hv-mode-btn" data-mode="browse" onclick="window.hvSetMode('browse')" style="border-bottom:2px solid transparent">📚 Browse</button>
-    <button class="btn btn-ghost btn-sm hv-mode-btn" data-mode="quiz" onclick="window.hvSetMode('quiz')">🧠 Quiz Mode</button>
+    <button class="btn btn-primary btn-sm hv-mode-btn" data-mode="browse" onclick="window.hvSetMode('browse')">📚 Browse</button>
+    <button class="btn btn-ghost btn-sm hv-mode-btn" data-mode="quiz" onclick="window.hvSetMode('quiz')">🃏 Active-Recall Flip Deck</button>
     <button class="btn btn-ghost btn-sm hv-mode-btn" data-mode="daily" onclick="window.hvSetMode('daily')">📅 Daily Review</button>
     <div style="flex:1"></div>
-    <button class="btn btn-primary btn-sm" id="open-vocab-btn" onclick="window.vcOpenAddModal()" style="background:linear-gradient(135deg,#c41e3a,#8b1a2e)">＋ Add Word / Phrase</button>
+    <button class="btn btn-ghost btn-sm" onclick="window.openVocabBulkImportModal()">📥 Bulk Import</button>
+    <button class="btn btn-primary btn-sm" id="open-vocab-btn" onclick="window.vcOpenAddModal()" style="background:linear-gradient(135deg,#c41e3a,#8b1a2e)">＋ Add Entry</button>
   </div>
 
   <!-- BROWSE MODE -->
   <div id="hv-browse-mode">
-    <!-- Search + Filters -->
-    <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
-      <input type="text" id="hv-search" placeholder="🔍 Search words, meanings, sentences..." style="flex:1;min-width:180px">
-      <select id="hv-filter-status" style="width:130px">
-        <option value="all">All Status</option>
+    <!-- Multi-Directional Search + Filters -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;margin-bottom:10px">
+      <input type="text" id="hv-search" placeholder="🔍 Search term, meaning (EN/हिंदी), usage..." style="grid-column:span 2">
+      <select id="hv-filter-primary">
+        <option value="all">Primary: All Subjects</option>
+      </select>
+      <select id="hv-filter-connected">
+        <option value="all">Connected: All Subjects</option>
+      </select>
+      <select id="hv-filter-status">
+        <option value="all">Status: All</option>
         <option value="new">🔴 New</option>
-        <option value="review">🟡 Reviewing</option>
+        <option value="review">🟡 Revising</option>
         <option value="mastered">🟢 Mastered</option>
       </select>
-      <select id="hv-filter-diff" style="width:120px">
-        <option value="all">All Levels</option>
-        <option value="easy">Easy</option>
-        <option value="medium">Medium</option>
-        <option value="hard">Hard</option>
-      </select>
-      <select id="hv-sort" style="width:130px">
-        <option value="newest">Newest First</option>
-        <option value="oldest">Oldest First</option>
-        <option value="alpha">A → Z</option>
-        <option value="status">By Status</option>
-        <option value="due">Due for Review</option>
+      <select id="hv-sort">
+        <option value="newest">Sort: Newest First</option>
+        <option value="oldest">Sort: Oldest First</option>
+        <option value="alpha">Sort: A → Z</option>
+        <option value="status">Sort: By Mastery</option>
       </select>
     </div>
 
-    <!-- Topic filter chips -->
+    <!-- Primary Subject quick chips -->
     <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px" id="hv-topic-chips"></div>
 
     <!-- Word count info -->
     <div style="font-size:11px;color:var(--muted-foreground);margin-bottom:10px" id="hv-count-info"></div>
 
     <!-- Vocab Grid -->
-    <div id="hv-vocab-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px"></div>
+    <div id="hv-vocab-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px"></div>
   </div>
 
   <!-- QUIZ MODE -->
@@ -1203,10 +1223,10 @@ input[type=range]{accent-color:var(--primary);width:100%}
       </div>
 
       <!-- Action buttons (shown after flip) -->
-      <div id="quiz-actions" style="display:none;gap:8px;justify-content:center;margin-bottom:12px;display:none">
-        <button class="btn btn-sm" style="background:#22c55e;color:#fff" id="quiz-got-it">✅ Got It!</button>
-        <button class="btn btn-sm" style="background:#f59e0b;color:#fff" id="quiz-almost">🤔 Almost</button>
-        <button class="btn btn-sm" style="background:#ef4444;color:#fff" id="quiz-missed">❌ Missed</button>
+      <div id="quiz-actions" style="display:none;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap">
+        <button class="btn btn-sm" style="background:#10b981;color:#fff" id="quiz-got-it">✅ Mark Mastered</button>
+        <button class="btn btn-sm" style="background:#f59e0b;color:#fff" id="quiz-almost">🟡 Revising</button>
+        <button class="btn btn-sm" style="background:#ef4444;color:#fff" id="quiz-missed">🔴 Needs Recall</button>
         <button class="btn btn-ghost btn-sm" id="quiz-skip">⏭ Skip</button>
       </div>
 
@@ -1468,60 +1488,53 @@ input[type=range]{accent-color:var(--primary);width:100%}
   <div style="display:grid;gap:11px">
     <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end">
       <div>
-        <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">Word / Phrase / Sentence *</label>
-        <input type="text" id="vc-word" placeholder="e.g. Egregious, Fait accompli, Sine qua non…">
+        <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">Term / Word / Quote / Committee Name * (EN / हिंदी)</label>
+        <input type="text" id="vc-word" placeholder="e.g. Egregious, Cooperative Federalism, सत्याग्रह, 2nd ARC Report 4…">
       </div>
       <div>
-        <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">Type</label>
-        <select id="vc-type" style="width:130px">
-          <option value="word">📗 Word</option>
-          <option value="phrase">📘 Phrase</option>
-          <option value="idiom">📙 Idiom</option>
-          <option value="sentence">📕 Sentence Pattern</option>
-          <option value="term">📒 Technical Term</option>
+        <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">Entry Type</label>
+        <select id="vc-type" style="width:170px">
+          <option value="hindu">📰 The Hindu</option>
+          <option value="vocab">📖 Vocabulary</option>
+          <option value="keyword">🔑 Technical Keyword</option>
+          <option value="quote">💬 Quote / Thinker</option>
+          <option value="committee">🏛️ Committee / Case</option>
         </select>
       </div>
     </div>
     <div>
-      <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">Meaning / Definition *</label>
-      <textarea id="vc-meaning" rows="2" placeholder="Clear definition in your own words…"></textarea>
+      <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">Meaning / Definition / Core Gist * (English &amp; हिंदी Unicode supported)</label>
+      <textarea id="vc-meaning" rows="2" placeholder="Clear definition or core gist in English / हिंदी…"></textarea>
     </div>
     <div>
-      <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">📰 Original Sentence from Editorial</label>
-      <textarea id="vc-sentence" rows="2" placeholder="Paste the exact sentence from The Hindu editorial…"></textarea>
+      <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">✍️ Context / Mains Usage Sentence / Key Recommendation</label>
+      <textarea id="vc-sentence" rows="2" placeholder="How to deploy in Mains answers or key committee recommendation…"></textarea>
     </div>
     <div>
-      <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">✍️ Your Own Example Sentence (optional)</label>
-      <textarea id="vc-example" rows="2" placeholder="Write your own sentence for better retention…"></textarea>
+      <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">💡 Extra Example / Answer Fodder (optional)</label>
+      <textarea id="vc-example" rows="2" placeholder="Additional example, article number, or data point…"></textarea>
     </div>
-    <div>
-      <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">🔗 Synonyms (comma separated)</label>
-      <input type="text" id="vc-synonyms" placeholder="e.g. egregious → flagrant, glaring, notorious">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div>
+        <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">🔗 Synonyms / Related Keywords</label>
+        <input type="text" id="vc-synonyms" placeholder="e.g. flagrant, glaring, accountability">
+      </div>
+      <div>
+        <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">📌 Source / Thinker / Case</label>
+        <input type="text" id="vc-source" placeholder="e.g. The Hindu, Riggs, Kesavananda Bharati">
+      </div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
       <div>
-        <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">Editorial Topic</label>
-        <select id="vc-topic">
-          <option value="General">🌐 General</option>
-          <option value="Polity">⚖️ Polity</option>
-          <option value="Economy">💹 Economy</option>
-          <option value="International">🌍 International</option>
-          <option value="Environment">🌿 Environment</option>
-          <option value="Society">👥 Society</option>
-          <option value="Science">🔬 Science</option>
-          <option value="Security">🛡️ Security</option>
-          <option value="Ethics">🎯 Ethics</option>
-          <option value="Agriculture">🌾 Agriculture</option>
-          <option value="Health">🏥 Health</option>
-          <option value="Education">📚 Education</option>
-        </select>
+        <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">🎯 Exclusive Primary Subject</label>
+        <select id="vc-topic"></select>
       </div>
       <div>
-        <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">Difficulty</label>
-        <select id="vc-difficulty">
-          <option value="easy">🟢 Easy</option>
-          <option value="medium" selected>🟡 Medium</option>
-          <option value="hard">🔴 Hard</option>
+        <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">Mastery Status</label>
+        <select id="vc-status-sel">
+          <option value="new">🔴 New</option>
+          <option value="review">🟡 Revising</option>
+          <option value="mastered">🟢 Mastered</option>
         </select>
       </div>
       <div>
@@ -1530,18 +1543,40 @@ input[type=range]{accent-color:var(--primary);width:100%}
       </div>
     </div>
     <div>
-      <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">📌 Editorial Title / Source Note</label>
-      <input type="text" id="vc-source" placeholder="e.g. The Hindu Op-Ed: 'The price of power', Nov 20">
+      <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:4px">🔗 Connected / Cross-Linked Subjects (multi-select)</label>
+      <div id="vc-connected-picker" style="display:flex;gap:5px;flex-wrap:wrap;padding:8px;border:1px solid var(--card-border);border-radius:8px;background:var(--accent);max-height:125px;overflow-y:auto"></div>
     </div>
+    <div style="display:none"><select id="vc-difficulty"><option value="medium" selected>Medium</option></select></div>
     <div>
       <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">🔗 Tag Syllabus Chapter (optional — links to Mains PYQs)</label>
       <select id="vc-chapter">
-        <option value="">None / General Vocabulary</option>
+        <option value="">None / General</option>
       </select>
     </div>
     <div style="display:flex;gap:8px;padding-top:4px">
       <button class="btn btn-primary" style="flex:1;background:linear-gradient(135deg,#c41e3a,#8b1a2e)" id="save-vocab-btn">💾 Save Entry</button>
       <button class="btn btn-ghost btn-sm" onclick="closeModal('vocab-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- BULK IMPORT VOCAB & KEYWORDS MODAL -->
+<div class="modal-overlay" id="vocab-bulk-modal">
+<div class="modal-box">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <div style="font-weight:800;font-size:15px">📥 Bulk Quick-Import (JSON or Pipe-Separated Text)</div>
+    <button class="btn btn-ghost btn-xs" onclick="closeModal('vocab-bulk-modal')">✕</button>
+  </div>
+  <div style="display:grid;gap:10px">
+    <div style="font-size:11px;color:var(--muted-foreground);background:var(--accent);padding:8px 10px;border-radius:8px;line-height:1.45">
+      <strong>Paste JSON Array:</strong> <code>[{"word":"Weberian Bureaucracy","entryType":"keyword","meaning":"...","sentence":"...","primarySubject":"PubAd Paper 1","connectedSubjects":["Governance","GS 4 (Ethics)"]}]</code><br>
+      <strong>OR Pipe-Separated Lines:</strong> <code>Term | Meaning | Mains Usage | Primary Subject | Type (vocab/keyword/quote/committee)</code>
+    </div>
+    <textarea id="vc-bulk-input" rows="8" placeholder="Paste JSON array or pipe-separated lines here (English &amp; हिंदी supported)..."></textarea>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-primary" style="flex:1" onclick="window.runVocabBulkImport()">📥 Import All Entries</button>
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('vocab-bulk-modal')">Cancel</button>
     </div>
   </div>
 </div>
@@ -3843,7 +3878,7 @@ function getMatchedEcoBankPyqs(key, title){
   } else if(secId === 's_society'){
     res = (key === 's_society::__SECTION__') ? SOC_MAINS_PYQ_BANK : matchPyqBankForRules(key, title, SOC_MAINS_PYQ_BANK, SOC_CHAPTER_TAG_RULES);
   }
-  return res.filter(q => !delSet.has(q.id)).map(getBankPyqMerged);
+  return res.filter(q => !delSet.has(q.id) && !isTombstoned('pyq:' + q.id)).map(getBankPyqMerged);
 }
 
 function rebuildPyqMasterDb(){
@@ -3863,7 +3898,7 @@ function rebuildPyqMasterDb(){
   bankSpecs.forEach(spec => {
     const meta = getSectionMetaById(spec.secId);
     spec.bank.forEach(rawQ => {
-      if(delSet.has(rawQ.id)) return;
+      if(delSet.has(rawQ.id) || isTombstoned('pyq:' + rawQ.id)) return;
       const m = getBankPyqMerged(rawQ);
       const bMeta = (ST.bankPyqMeta && ST.bankPyqMeta[rawQ.id]) || {};
       db.push({
@@ -4052,23 +4087,34 @@ function saveState(skipCloudSync = false){
     window.scheduleCloudAutoSync();
   }
 }
+function markItemTombstoned(tombId){
+  if(!tombId) return;
+  if(!Array.isArray(ST._deletedIds)) ST._deletedIds = [];
+  if(!ST._deletedIds.includes(tombId)) ST._deletedIds.push(tombId);
+}
+function isTombstoned(tombId){
+  return Array.isArray(ST._deletedIds) && ST._deletedIds.includes(tombId);
+}
+
 function initSyllabusCatalog(){
+  if(!Array.isArray(ST._deletedIds)) ST._deletedIds = [];
   if(!ST.seededSyllabusIds) ST.seededSyllabusIds = [];
   const delSecs = new Set(ST.deletedSyllabusSections || []);
   const delTopics = ST.deletedSyllabusTopics || {};
+  const filterTopicsForSec = (secId, arr) => {
+    const dSet = new Set(delTopics[secId] || []);
+    return (arr || []).filter(t => !dSet.has(t) && !isTombstoned('topic:' + secId + '::' + t));
+  };
   if(!ST.syllabusCatalog){
     const cat = JSON.parse(JSON.stringify(DEFAULT_SYLLABUS_DATA));
     Object.values(cat).forEach(paper => {
-      paper.sections = (paper.sections || []).filter(sec => !delSecs.has(sec.id)).map(sec => {
-        const dSet = new Set(delTopics[sec.id] || []);
-        if(Array.isArray(sec.topics)) sec.topics = sec.topics.filter(t => !dSet.has(t));
-        const dmSet = new Set(delTopics[sec.id + '::MAINS'] || []);
-        if(Array.isArray(sec.mainsTopics)) sec.mainsTopics = sec.mainsTopics.filter(t => !dmSet.has(t));
+      paper.sections = (paper.sections || []).filter(sec => !delSecs.has(sec.id) && !isTombstoned('sec:' + sec.id)).map(sec => {
+        if(Array.isArray(sec.topics)) sec.topics = filterTopicsForSec(sec.id, sec.topics);
+        if(Array.isArray(sec.mainsTopics)) sec.mainsTopics = filterTopicsForSec(sec.id + '::MAINS', sec.mainsTopics);
         ['mainsChapters','subChapters'].forEach(field => {
           if(Array.isArray(sec[field])){
-            sec[field] = sec[field].filter(ch => !delSecs.has(ch.id)).map(ch => {
-              const cdSet = new Set(delTopics[ch.id] || []);
-              if(Array.isArray(ch.topics)) ch.topics = ch.topics.filter(t => !cdSet.has(t));
+            sec[field] = sec[field].filter(ch => !delSecs.has(ch.id) && !isTombstoned('sec:' + ch.id)).map(ch => {
+              if(Array.isArray(ch.topics)) ch.topics = filterTopicsForSec(ch.id, ch.topics);
               return ch;
             });
           }
@@ -4093,7 +4139,7 @@ function initSyllabusCatalog(){
       (defPaper.sections || []).forEach(defSec => {
         const existingSec = targetPaper.sections.find(s => s.id === defSec.id);
         if(!existingSec){
-          if(!ST.seededSyllabusIds.includes(defSec.id) && !delSecs.has(defSec.id)){
+          if(!ST._initialized && !ST.seededSyllabusIds.includes(defSec.id) && !delSecs.has(defSec.id) && !isTombstoned('sec:' + defSec.id)){
             targetPaper.sections.push(JSON.parse(JSON.stringify(defSec)));
             ST.seededSyllabusIds.push(defSec.id);
             ['mainsChapters','subChapters'].forEach(f => (defSec[f] || []).forEach(ch => {
@@ -4105,7 +4151,7 @@ function initSyllabusCatalog(){
             if(Array.isArray(defSec[f])){
               if(!Array.isArray(existingSec[f])) existingSec[f] = [];
               defSec[f].forEach(defCh => {
-                if(!existingSec[f].some(c => c.id === defCh.id) && !ST.seededSyllabusIds.includes(defCh.id) && !delSecs.has(defCh.id)){
+                if(!existingSec[f].some(c => c.id === defCh.id) && !ST._initialized && !ST.seededSyllabusIds.includes(defCh.id) && !delSecs.has(defCh.id) && !isTombstoned('sec:' + defCh.id)){
                   existingSec[f].push(JSON.parse(JSON.stringify(defCh)));
                   ST.seededSyllabusIds.push(defCh.id);
                 }
@@ -4117,18 +4163,15 @@ function initSyllabusCatalog(){
     });
   }
   SYLLABUS_DATA = ST.syllabusCatalog;
-  // Always strip any user-deleted sections/topics from live ST.syllabusCatalog
+  // Always strip any user-deleted or tombstoned sections/topics from live ST.syllabusCatalog
   Object.values(SYLLABUS_DATA).forEach(paper => {
-    paper.sections = (paper.sections || []).filter(sec => !delSecs.has(sec.id)).map(sec => {
-      const dSet = new Set(delTopics[sec.id] || []);
-      if(Array.isArray(sec.topics)) sec.topics = sec.topics.filter(t => !dSet.has(t));
-      const dmSet = new Set(delTopics[sec.id + '::MAINS'] || []);
-      if(Array.isArray(sec.mainsTopics)) sec.mainsTopics = sec.mainsTopics.filter(t => !dmSet.has(t));
+    paper.sections = (paper.sections || []).filter(sec => !delSecs.has(sec.id) && !isTombstoned('sec:' + sec.id)).map(sec => {
+      if(Array.isArray(sec.topics)) sec.topics = filterTopicsForSec(sec.id, sec.topics);
+      if(Array.isArray(sec.mainsTopics)) sec.mainsTopics = filterTopicsForSec(sec.id + '::MAINS', sec.mainsTopics);
       ['mainsChapters','subChapters'].forEach(f => {
         if(Array.isArray(sec[f])){
-          sec[f] = sec[f].filter(ch => !delSecs.has(ch.id)).map(ch => {
-            const cdSet = new Set(delTopics[ch.id] || []);
-            if(Array.isArray(ch.topics)) ch.topics = ch.topics.filter(t => !cdSet.has(t));
+          sec[f] = sec[f].filter(ch => !delSecs.has(ch.id) && !isTombstoned('sec:' + ch.id)).map(ch => {
+            if(Array.isArray(ch.topics)) ch.topics = filterTopicsForSec(ch.id, ch.topics);
             return ch;
           });
         }
@@ -4136,16 +4179,8 @@ function initSyllabusCatalog(){
       return sec;
     });
   });
-  if(!ST._societyUpdatedV2 && SYLLABUS_DATA.gs1 && Array.isArray(SYLLABUS_DATA.gs1.sections)){
-    const defSoc = (DEFAULT_SYLLABUS_DATA.gs1.sections || []).find(s => s.id === 's_society');
-    const liveSoc = SYLLABUS_DATA.gs1.sections.find(s => s.id === 's_society');
-    if(defSoc && liveSoc && !delSecs.has('s_society')){
-      const dSocSet = new Set(delTopics['s_society'] || []);
-      liveSoc.topics = defSoc.topics.filter(t => !dSocSet.has(t));
-    }
-    ST._societyUpdatedV2 = true;
-  }
-  saveState();
+  ST._initialized = true;
+  saveState(true);
 }
 
 let SYLLABUS_DATA = DEFAULT_SYLLABUS_DATA;
@@ -4180,22 +4215,24 @@ function loadState(){
       0:['revision','answer_writing','current'],
     };
   }
-  if(!ST.seededSubjectIds) ST.seededSubjectIds = (ST.subjects && ST.subjects.length) ? DEFAULT_SUBJECTS.map(d => d.id) : [];
-  if(!ST.subjects || !ST.subjects.length){
-    ST.subjects = JSON.parse(JSON.stringify(DEFAULT_SUBJECTS));
-    ST.seededSubjectIds = DEFAULT_SUBJECTS.map(d => d.id);
-  } else {
-    DEFAULT_SUBJECTS.forEach(ds=>{
-      const found = ST.subjects.find(s=>s.id===ds.id);
-      if(!found && !ST.seededSubjectIds.includes(ds.id)){
-        ST.subjects.push(JSON.parse(JSON.stringify(ds)));
-        ST.seededSubjectIds.push(ds.id);
-      } else if(found && (ds.id === 'optional1' || ds.id === 'optional2')){
-        found.name = ds.name;
-        found.icon = ds.icon;
-        found.color = ds.color;
-      }
-    });
+  if(!ST._initialized){
+    if(!ST.seededSubjectIds) ST.seededSubjectIds = (ST.subjects && ST.subjects.length) ? DEFAULT_SUBJECTS.map(d => d.id) : [];
+    if(!ST.subjects || !ST.subjects.length){
+      ST.subjects = JSON.parse(JSON.stringify(DEFAULT_SUBJECTS));
+      ST.seededSubjectIds = DEFAULT_SUBJECTS.map(d => d.id);
+    } else {
+      DEFAULT_SUBJECTS.forEach(ds=>{
+        const found = ST.subjects.find(s=>s.id===ds.id);
+        if(!found && !ST.seededSubjectIds.includes(ds.id) && !isTombstoned('subj:' + ds.id)){
+          ST.subjects.push(JSON.parse(JSON.stringify(ds)));
+          ST.seededSubjectIds.push(ds.id);
+        } else if(found && (ds.id === 'optional1' || ds.id === 'optional2')){
+          found.name = ds.name;
+          found.icon = ds.icon;
+          found.color = ds.color;
+        }
+      });
+    }
   }
   if(!ST.customSubjects) ST.customSubjects = [];
   if(!ST.syllabusProgress) ST.syllabusProgress = {};
@@ -5927,6 +5964,7 @@ window.confirmClearSectionTopics = function(){
     if(!Array.isArray(arr)) return;
     arr.forEach(t => {
       if(!ST.deletedSyllabusTopics[delKey].includes(t)) ST.deletedSyllabusTopics[delKey].push(t);
+      markItemTombstoned('topic:' + delKey + '::' + t);
     });
   };
 
@@ -6026,6 +6064,7 @@ window.confirmDeleteRenamedItem = function(){
       if(!ST.deletedSyllabusSections) ST.deletedSyllabusSections = [];
       if(!ST.deletedSyllabusSections.includes(secId)) ST.deletedSyllabusSections.push(secId);
     }
+    markItemTombstoned('sec:' + secId);
     // Also remove directly from mutable ST.syllabusCatalog so it is never hardcoded/re-added
     Object.values(ST.syllabusCatalog || {}).forEach(paper => {
       if(Array.isArray(paper.sections)){
@@ -6083,6 +6122,7 @@ window.confirmDeleteRenamedItem = function(){
   }
   // Also remove directly from mutable ST.syllabusCatalog so it is never hardcoded/re-added
   const rmNames = new Set([oldName]);
+  markItemTombstoned('topic:' + (_rimTrack === 'mains' ? (secId + '::MAINS') : secId) + '::' + oldName);
   const rMap = (ST.syllabusTopicRenames && ST.syllabusTopicRenames[_rimTrack === 'mains' ? (secId + '::MAINS') : secId]) || {};
   const rOrig = Object.entries(rMap).find(([, val]) => val === oldName);
   if(rOrig) rmNames.add(rOrig[0]);
@@ -7149,6 +7189,7 @@ window.cycleMasterPyqStatus = function(id){
   const item = PYQ_MASTER_DB.find(x => x.id === id);
   if(!item) return;
   const next = { Pending:'Outlined', Outlined:'Written', Written:'Mastered', Mastered:'Pending' }[item.status] || 'Outlined';
+  markItemTombstoned('pyq:' + id);
   if(item.source === 'bank'){
     if(!ST.bankPyqMeta) ST.bankPyqMeta = {};
     ST.bankPyqMeta[id] = { ...(ST.bankPyqMeta[id] || {}), status: next };
@@ -7168,6 +7209,7 @@ window.cycleMasterPyqStatus = function(id){
 window.deletePyqMasterItem = function(id){
   const item = PYQ_MASTER_DB.find(x => x.id === id);
   if(!item) return;
+  markItemTombstoned('pyq:' + id);
   if(item.source === 'bank'){
     if(!ST.deletedBankPyqIds) ST.deletedBankPyqIds = [];
     if(!ST.deletedBankPyqIds.includes(id)) ST.deletedBankPyqIds.push(id);
@@ -7210,6 +7252,7 @@ window.saveEditedPyq = function(){
   const fw = document.getElementById('epyq-fw').value.trim();
   if(!year || !question){ showToast('Year and Question cannot be empty', true); return; }
 
+  markItemTombstoned('pyq:' + id);
   if(item.source === 'bank'){
     if(!ST.bankPyqMeta) ST.bankPyqMeta = {};
     ST.bankPyqMeta[id] = { ...(ST.bankPyqMeta[id] || {}), theme, year, marks, status, question, answerFramework: fw };
@@ -9059,25 +9102,114 @@ window.deleteCustomSubj=(id)=>{ if(!confirm('Remove?'))return; ST.customSubjects
 // ═══════════════════════════════════════════
 if(!ST.vocab) ST.vocab=[];
 
+const UPSC_VOCAB_SUBJECTS = [
+  'The Hindu / Editorial','Ancient History','Medieval History','Modern History','Art & Culture',
+  'Indian Society','Geography','Polity','Governance','International Relations',
+  'Economy','Agriculture','Environment','Science & Tech','Internal Security',
+  'GS 4 (Ethics)','Essay','PubAd Paper 1','PubAd Paper 2'
+];
+
 const TOPIC_COLORS={
-  General:'#64748b',Polity:'#6366f1',Economy:'#06b6d4',International:'#22c55e',
-  Environment:'#10b981',Society:'#f97316',Science:'#3b82f6',Security:'#ef4444',
-  Ethics:'#a855f7',Agriculture:'#84cc16',Health:'#ec4899',Education:'#f59e0b'
+  'The Hindu / Editorial':'#c41e3a','Ancient History':'#d97706','Medieval History':'#b45309',
+  'Modern History':'#f59e0b','Art & Culture':'#e11d48','Indian Society':'#f97316',
+  Geography:'#22c55e',Polity:'#6366f1',Governance:'#818cf8','International Relations':'#0ea5e9',
+  Economy:'#06b6d4',Agriculture:'#84cc16',Environment:'#10b981','Science & Tech':'#3b82f6',
+  'Internal Security':'#ef4444','GS 4 (Ethics)':'#a855f7',Essay:'#ec4899',
+  'PubAd Paper 1':'#0284c7','PubAd Paper 2':'#7c3aed',General:'#64748b'
 };
-const TYPE_ICONS={word:'📗',phrase:'📘',idiom:'📙',sentence:'📕',term:'📒'};
+
+const ENTRY_TYPE_META = {
+  hindu:     { icon:'📰', label:'The Hindu' },
+  vocab:     { icon:'📖', label:'Vocabulary' },
+  keyword:   { icon:'🔑', label:'Technical Keyword' },
+  quote:     { icon:'💬', label:'Quote / Thinker' },
+  committee: { icon:'🏛️', label:'Committee / Case' }
+};
+
+function normalizeEntryType(t){
+  if(t === 'hindu') return 'hindu';
+  if(t === 'keyword' || t === 'term') return 'keyword';
+  if(t === 'quote') return 'quote';
+  if(t === 'committee') return 'committee';
+  return 'vocab';
+}
+
+function normalizeVocabStatus(s){
+  if(s === 'mastered') return 'mastered';
+  if(s && s.startsWith('review')) return 'review';
+  return 'new';
+}
+
+function normalizeVocabEntry(v){
+  const primarySubject = v.primarySubject || v.topic || 'The Hindu / Editorial';
+  const connectedSubjects = Array.isArray(v.connectedSubjects) ? v.connectedSubjects : [];
+  const entryType = normalizeEntryType(v.entryType || v.type || 'vocab');
+  const status = normalizeVocabStatus(v.status);
+  return { ...v, primarySubject, connectedSubjects, entryType, status };
+}
+
+const TYPE_ICONS={vocab:'📖',word:'📖',phrase:'📘',idiom:'📙',sentence:'📕',keyword:'🔑',term:'🔑',quote:'💬',committee:'🏛️'};
 const SR_INTERVALS={new:0,review:1,review2:3,review3:7,review4:14,mastered:30};
-const STATUS_LABEL={new:'🔴 New',review:'🟡 Rev×1',review2:'🟡 Rev×2',review3:'🟠 Rev×3',review4:'🟠 Rev×4',mastered:'🟢 Mastered'};
+const STATUS_LABEL={new:'🔴 New',review:'🟡 Revising',review2:'🟡 Revising',review3:'🟡 Revising',review4:'🟡 Revising',mastered:'🟢 Mastered'};
 const STATUS_CLASS={new:'vc-new',review:'vc-review',review2:'vc-review',review3:'vc-review',review4:'vc-review',mastered:'vc-mastered'};
-const NEXT_STATUS={new:'review',review:'review2',review2:'review3',review3:'review4',review4:'mastered',mastered:'new'};
+const NEXT_STATUS={new:'review',review:'mastered',review2:'mastered',review3:'mastered',review4:'mastered',mastered:'new'};
+
+let _vcSelectedConnected = new Set();
+let hvEntryTypeFilter = 'all';
+
+function populateVocabSubjectControls(){
+  const subjOpts = UPSC_VOCAB_SUBJECTS.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+  const vcTopic = document.getElementById('vc-topic');
+  if(vcTopic) vcTopic.innerHTML = subjOpts;
+  const fp = document.getElementById('hv-filter-primary');
+  if(fp){
+    const cur = fp.value || 'all';
+    fp.innerHTML = `<option value="all">Primary: All Subjects</option>` + subjOpts;
+    if([...fp.options].some(o => o.value === cur)) fp.value = cur;
+  }
+  const fc = document.getElementById('hv-filter-connected');
+  if(fc){
+    const cur = fc.value || 'all';
+    fc.innerHTML = `<option value="all">Connected: All Subjects</option>` + subjOpts;
+    if([...fc.options].some(o => o.value === cur)) fc.value = cur;
+  }
+}
+
+function renderVocabConnectedPicker(){
+  const box = document.getElementById('vc-connected-picker');
+  if(!box) return;
+  box.innerHTML = UPSC_VOCAB_SUBJECTS.map(s => {
+    const active = _vcSelectedConnected.has(s);
+    const c = TOPIC_COLORS[s] || '#6366f1';
+    return `<button type="button" onclick="window.toggleVocabConnectedSubj('${esc(s)}')" class="btn btn-xs" style="border-radius:999px;${active ? `background:${c};color:#fff;border-color:${c}` : `background:transparent;color:var(--muted-foreground);border-color:var(--border)`}">${active ? '✓ ' : '+ '}${esc(s)}</button>`;
+  }).join('');
+}
+
+window.toggleVocabConnectedSubj = function(subj){
+  if(_vcSelectedConnected.has(subj)) _vcSelectedConnected.delete(subj);
+  else _vcSelectedConnected.add(subj);
+  renderVocabConnectedPicker();
+};
+
+window.hvSetEntryType = function(etype){
+  hvEntryTypeFilter = etype || 'all';
+  document.querySelectorAll('.hv-etype-btn').forEach(b => {
+    b.className = 'btn btn-xs hv-etype-btn ' + (b.dataset.etype === hvEntryTypeFilter ? 'btn-primary' : 'btn-ghost');
+  });
+  if(hvActiveMode === 'browse') renderVocabBrowse();
+  else if(hvActiveMode === 'quiz') initQuiz();
+};
 
 /* ── All action fns on window so onclick="" works in iframe ── */
 window.vcDelete = function(id){
+  markItemTombstoned('vocab:' + id);
   ST.vocab = (ST.vocab||[]).filter(v=>v.id!==id);
   saveState(); renderHindu();
 };
 window.vcCycleStatus = function(id){
   const i=(ST.vocab||[]).findIndex(v=>v.id===id); if(i<0) return;
-  ST.vocab[i].status = NEXT_STATUS[ST.vocab[i].status||'new']||'review';
+  const cur = normalizeVocabStatus(ST.vocab[i].status);
+  ST.vocab[i].status = NEXT_STATUS[cur]||'review';
   ST.vocab[i].lastReviewed = todayKey();
   if(!ST.vocab[i].reviewDates) ST.vocab[i].reviewDates=[];
   ST.vocab[i].reviewDates.push(todayKey());
@@ -9094,7 +9226,7 @@ window.vcToggleBack = function(id){
 function populateVocabChapterSelect(selectedId=''){
   const sel = document.getElementById('vc-chapter');
   if(!sel) return;
-  let opts = '<option value="">None / General Vocabulary</option>';
+  let opts = '<option value="">None / General</option>';
   Object.entries(SYLLABUS_DATA).forEach(([pk, paper]) => {
     const pShort = pk === 'optional1' ? 'PubAd P1' : (pk === 'optional2' ? 'PubAd P2' : paper.label.split(' – ')[0]);
     getAllPaperSections(pk).forEach(sec => {
@@ -9106,7 +9238,9 @@ function populateVocabChapterSelect(selectedId=''){
 }
 
 window.vcEdit = function(id){
-  const v=(ST.vocab||[]).find(x=>x.id===id); if(!v) return;
+  const raw=(ST.vocab||[]).find(x=>x.id===id); if(!raw) return;
+  const v = normalizeVocabEntry(raw);
+  populateVocabSubjectControls();
   document.getElementById('vc-edit-id').value  = id;
   document.getElementById('vc-word').value     = v.word||'';
   document.getElementById('vc-meaning').value  = v.meaning||'';
@@ -9114,12 +9248,15 @@ window.vcEdit = function(id){
   document.getElementById('vc-example').value  = v.example||'';
   document.getElementById('vc-synonyms').value = v.synonyms||'';
   document.getElementById('vc-source').value   = v.source||'';
-  document.getElementById('vc-type').value      = v.type||'word';
-  document.getElementById('vc-topic').value     = v.topic||'General';
-  document.getElementById('vc-difficulty').value= v.difficulty||'medium';
+  document.getElementById('vc-type').value      = v.entryType;
+  document.getElementById('vc-topic').value     = UPSC_VOCAB_SUBJECTS.includes(v.primarySubject) ? v.primarySubject : 'The Hindu / Editorial';
+  const stSel = document.getElementById('vc-status-sel');
+  if(stSel) stSel.value = v.status;
   document.getElementById('vc-date').value      = v.date||todayKey();
+  _vcSelectedConnected = new Set(v.connectedSubjects || []);
+  renderVocabConnectedPicker();
   populateVocabChapterSelect(v.linkedChapter || '');
-  document.getElementById('vocab-modal-title').textContent='✏️ Edit Entry';
+  document.getElementById('vocab-modal-title').textContent='✏️ Edit Vocab / Keyword Entry';
   document.getElementById('save-vocab-btn').textContent='💾 Update Entry';
   openModal('vocab-modal');
   setTimeout(()=>document.getElementById('vc-word').focus(),120);
@@ -9128,9 +9265,10 @@ window.vcEdit = function(id){
 /* ── renderHindu ── */
 function renderHindu(){
   if(!ST.vocab) ST.vocab=[];
+  populateVocabSubjectControls();
   const today=todayKey();
   const todayEntries=ST.vocab.filter(v=>v.date===today);
-  const mastered=ST.vocab.filter(v=>v.status==='mastered');
+  const mastered=ST.vocab.filter(v=>normalizeVocabStatus(v.status)==='mastered');
   document.getElementById('hv-today-count').textContent   = todayEntries.length;
   document.getElementById('hv-total-count').textContent   = ST.vocab.length;
   document.getElementById('hv-mastered-count').textContent= mastered.length;
@@ -9141,52 +9279,57 @@ function renderHindu(){
   document.getElementById('hv-streak').textContent=vStreak+'🔥';
   if(hvActiveMode==='browse') renderVocabBrowse();
   if(hvActiveMode==='daily')  renderDailyReview();
-  if(hvActiveMode==='quiz')   showQuizCard();
+  if(hvActiveMode==='quiz')   initQuiz();
 }
 
-/* ── BROWSE ── */
+/* ── BROWSE & MULTI-DIRECTIONAL FILTER ── */
 let hvTopicFilter='all', hvActiveMode='browse';
+
+function getFilteredVocabEntries(){
+  if(!ST.vocab) ST.vocab=[];
+  const q        = (document.getElementById('hv-search')?.value||'').toLowerCase().trim();
+  const statusF  = document.getElementById('hv-filter-status')?.value||'all';
+  const primaryF = document.getElementById('hv-filter-primary')?.value||'all';
+  const connF    = document.getElementById('hv-filter-connected')?.value||'all';
+
+  let list = ST.vocab.map(normalizeVocabEntry);
+  if(hvEntryTypeFilter !== 'all') list = list.filter(v => v.entryType === hvEntryTypeFilter);
+  if(hvTopicFilter !== 'all')     list = list.filter(v => v.primarySubject === hvTopicFilter);
+  if(primaryF !== 'all')          list = list.filter(v => v.primarySubject === primaryF);
+  if(connF !== 'all')             list = list.filter(v => (v.connectedSubjects||[]).includes(connF) || v.primarySubject === connF);
+  if(statusF !== 'all')           list = list.filter(v => v.status === statusF);
+  if(q) list = list.filter(v => ((v.word||'')+' '+(v.meaning||'')+' '+(v.sentence||'')+' '+(v.example||'')+' '+(v.synonyms||'')+' '+(v.source||'')+' '+v.primarySubject+' '+(v.connectedSubjects||[]).join(' ')).toLowerCase().includes(q));
+  return list;
+}
 
 function renderVocabBrowse(){
   if(!ST.vocab) ST.vocab=[];
-  const q      = (document.getElementById('hv-search')?.value||'').toLowerCase().trim();
-  const statusF= document.getElementById('hv-filter-status')?.value||'all';
-  const diffF  = document.getElementById('hv-filter-diff')?.value||'all';
-  const sortF  = document.getElementById('hv-sort')?.value||'newest';
+  populateVocabSubjectControls();
+  const sortF = document.getElementById('hv-sort')?.value||'newest';
 
-  /* topic chips */
-  const allTopics=['all',...new Set(ST.vocab.map(v=>v.topic||'General'))];
+  /* primary subject quick chips */
+  const normalizedAll = ST.vocab.map(normalizeVocabEntry);
+  const allTopics=['all',...new Set(normalizedAll.map(v=>v.primarySubject))];
   document.getElementById('hv-topic-chips').innerHTML=allTopics.map(t=>{
     const active=hvTopicFilter===t;
     const c=TOPIC_COLORS[t]||'#64748b';
     return `<span class="topic-filter-chip ${active?'active':''}" onclick="window.hvSetTopic('${esc(t)}')"
-      style="${active?'':'border-color:'+c+';color:'+c}">${t==='all'?'🌐 All':esc(t)}</span>`;
+      style="${active?'':'border-color:'+c+';color:'+c}">${t==='all'?'🌐 All Subjects':esc(t)}</span>`;
   }).join('');
 
-  let list=[...ST.vocab];
-  if(hvTopicFilter!=='all') list=list.filter(v=>(v.topic||'General')===hvTopicFilter);
-  if(statusF!=='all')       list=list.filter(v=>v.status===statusF);
-  if(diffF!=='all')         list=list.filter(v=>v.difficulty===diffF);
-  if(q) list=list.filter(v=>((v.word||'')+(v.meaning||'')+(v.sentence||'')+(v.example||'')+(v.synonyms||'')).toLowerCase().includes(q));
-
-  const now=new Date(); now.setHours(0,0,0,0);
+  let list = getFilteredVocabEntries();
   if(sortF==='newest')      list.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   else if(sortF==='oldest') list.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
   else if(sortF==='alpha')  list.sort((a,b)=>(a.word||'').localeCompare(b.word||''));
-  else if(sortF==='status') list.sort((a,b)=>Object.keys(NEXT_STATUS).indexOf(a.status||'new')-Object.keys(NEXT_STATUS).indexOf(b.status||'new'));
-  else if(sortF==='due')    list.sort((a,b)=>{
-    const da=a.lastReviewed?Math.floor((now-new Date(a.lastReviewed))/86400000):999;
-    const db=b.lastReviewed?Math.floor((now-new Date(b.lastReviewed))/86400000):999;
-    return db-da;
-  });
+  else if(sortF==='status') list.sort((a,b)=>['new','review','mastered'].indexOf(a.status)-['new','review','mastered'].indexOf(b.status));
 
   document.getElementById('hv-count-info').textContent=`Showing ${list.length} of ${ST.vocab.length} entries`;
 
   if(!list.length){
     document.getElementById('hv-vocab-grid').innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:40px 0;color:var(--muted-foreground)">
-      <div style="font-size:40px;margin-bottom:10px">📰</div>
+      <div style="font-size:40px;margin-bottom:10px">📚</div>
       <div style="font-weight:600;font-size:14px;margin-bottom:4px">${ST.vocab.length===0?'No entries yet!':'No entries match filters'}</div>
-      <div style="font-size:12px">${ST.vocab.length===0?'Click \"+ Add Word / Phrase\" to start':'Try clearing filters'}</div>
+      <div style="font-size:12px">${ST.vocab.length===0?'Click "＋ Add Entry" or "📥 Bulk Import" to start':'Try clearing or adjusting your filters'}</div>
     </div>`;
     return;
   }
@@ -9195,47 +9338,51 @@ function renderVocabBrowse(){
 
 window.hvSetTopic=function(t){ hvTopicFilter=t; renderVocabBrowse(); };
 
-function buildVocabCard(v){
-  const tc =TOPIC_COLORS[v.topic||'General']||'#64748b';
-  const sc =STATUS_CLASS[v.status||'new'];
-  const acc=(v.quizCorrect||v.quizWrong)?Math.round((v.quizCorrect||0)/((v.quizCorrect||0)+(v.quizWrong||0))*100):null;
-  const bid=esc(v.id);
+function buildVocabCard(raw){
+  const v = normalizeVocabEntry(raw);
+  const tc = TOPIC_COLORS[v.primarySubject]||'#6366f1';
+  const sc = STATUS_CLASS[v.status]||'vc-new';
+  const etMeta = ENTRY_TYPE_META[v.entryType] || ENTRY_TYPE_META.vocab;
+  const bid = esc(v.id);
+  const connHtml = (v.connectedSubjects || []).map(cs => {
+    const cc = TOPIC_COLORS[cs] || '#64748b';
+    return `<span class="word-type-pill" style="background:${cc}18;color:${cc};border:1px dashed ${cc}55">+ ${esc(cs)}</span>`;
+  }).join('');
   return `<div class="vocab-card card-pop ${sc}" id="vcard-${bid}">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:8px">
       <div style="flex:1;min-width:0">
-        <div style="font-weight:800;font-size:15px;line-height:1.3;word-break:break-word;margin-bottom:5px">${esc(v.word)}</div>
-        <div style="display:flex;gap:3px;flex-wrap:wrap">
-          <span class="word-type-pill" style="background:${tc}22;color:${tc}">${TYPE_ICONS[v.type]||'📗'} ${esc(v.type||'word')}</span>
-          <span class="word-type-pill" style="background:${tc}22;color:${tc}">${esc(v.topic||'General')}</span>
-          <span class="word-type-pill diff-${v.difficulty||'medium'}">${v.difficulty||'medium'}</span>
-          <span class="word-type-pill" style="background:rgba(255,255,255,0.06);border:1px solid var(--card-border);color:var(--foreground)">${STATUS_LABEL[v.status||'new']}</span>
+        <div style="font-weight:800;font-size:15px;line-height:1.35;word-break:break-word;margin-bottom:5px">${esc(v.word)}</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap">
+          <span class="word-type-pill" style="background:rgba(99,102,241,0.16);color:#a5b4fc;border:1px solid rgba(99,102,241,0.3)">${etMeta.icon} ${etMeta.label}</span>
+          <span class="word-type-pill" style="background:${tc}22;color:${tc};border:1px solid ${tc}44">🎯 ${esc(v.primarySubject)}</span>
+          ${connHtml}
+          <span class="word-type-pill" style="background:rgba(255,255,255,0.06);border:1px solid var(--card-border);color:var(--foreground)">${STATUS_LABEL[v.status]}</span>
         </div>
       </div>
       <div style="display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0">
         <button id="vcf-${bid}" onclick="window.vcToggleBack('${bid}')"
-          style="background:rgba(255,255,255,0.06);color:var(--foreground);border:1px solid var(--card-border);border-radius:5px;padding:3px 7px;font-size:11px;cursor:pointer;font-weight:600">👁 Details</button>
+          style="background:var(--accent);color:var(--foreground);border:1px solid var(--border);border-radius:5px;padding:3px 7px;font-size:11px;cursor:pointer;font-weight:600">👁 Details</button>
         <button onclick="window.vcCycleStatus('${bid}')"
-          style="background:${tc};color:#fff;border:none;border-radius:5px;padding:3px 7px;font-size:11px;cursor:pointer;font-weight:600" title="Advance status">▶ Next</button>
+          style="background:${tc};color:#fff;border:none;border-radius:5px;padding:3px 7px;font-size:11px;cursor:pointer;font-weight:600" title="Advance mastery status">▶ Next</button>
         <button onclick="window.vcEdit('${bid}')"
-          style="background:#6366f1;color:#fff;border:none;border-radius:5px;padding:3px 7px;font-size:11px;cursor:pointer;font-weight:600">✏️ Edit</button>
+          style="background:#6366f1;color:#fff;border:none;border-radius:5px;padding:3px 7px;font-size:11px;cursor:pointer;font-weight:600">✏️</button>
         <button onclick="window.vcDelete('${bid}')"
-          style="background:var(--error,#ef4444);color:#fff;border:none;border-radius:5px;padding:3px 7px;font-size:11px;cursor:pointer;font-weight:600">🗑 Del</button>
+          style="background:var(--error,#ef4444);color:#fff;border:none;border-radius:5px;padding:3px 7px;font-size:11px;cursor:pointer;font-weight:600">🗑</button>
       </div>
     </div>
-    <div style="font-size:13px;line-height:1.6;padding:9px 10px;background:${tc}11;border-radius:7px;border-left:3px solid ${tc};margin-bottom:0">
-      <div style="font-size:10px;font-weight:800;color:${tc};text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">📖 Meaning</div>
+    <div style="font-size:13.5px;line-height:1.55;padding:9px 10px;background:${tc}11;border-radius:7px;border-left:3px solid ${tc};margin-bottom:0">
+      <div style="font-size:10px;font-weight:800;color:${tc};text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">📖 Meaning / Core Gist</div>
       ${esc(v.meaning)}
     </div>
     <div id="vcb-${bid}" style="display:none;margin-top:8px">
-      ${v.sentence?`<div style="font-size:12px;line-height:1.5;padding:8px;background:rgba(255,255,255,0.035);border:1px solid var(--card-border);border-radius:6px;font-style:italic;margin-bottom:6px">
-        <span style="font-size:10px;font-weight:700;font-style:normal;color:var(--foreground)">📰 From The Hindu:</span><br>${esc(v.sentence)}</div>`:''}
-      ${v.example?`<div style="font-size:12px;line-height:1.5;padding:8px;background:rgba(255,255,255,0.035);border:1px solid var(--card-border);border-radius:6px;margin-bottom:6px">
-        <span style="font-size:10px;font-weight:700;color:var(--foreground)">✍️ Your Example:</span><br>${esc(v.example)}</div>`:''}
-      ${v.synonyms?`<div style="font-size:12px;padding:6px 8px;border:1px dashed var(--card-border);border-radius:6px;margin-bottom:6px">🔗 <strong>Synonyms:</strong> ${esc(v.synonyms)}</div>`:''}
+      ${v.sentence?`<div style="font-size:12.5px;line-height:1.5;padding:8px;background:var(--accent);border:1px solid var(--card-border);border-radius:6px;margin-bottom:6px">
+        <span style="font-size:10px;font-weight:700;color:var(--foreground)">✍️ Context / Mains Usage / Recommendation:</span><br>${esc(v.sentence)}</div>`:''}
+      ${v.example?`<div style="font-size:12.5px;line-height:1.5;padding:8px;background:var(--accent);border:1px solid var(--card-border);border-radius:6px;margin-bottom:6px">
+        <span style="font-size:10px;font-weight:700;color:var(--foreground)">💡 Extra Example / Fodder:</span><br>${esc(v.example)}</div>`:''}
+      ${v.synonyms?`<div style="font-size:12px;padding:6px 8px;border:1px dashed var(--card-border);border-radius:6px;margin-bottom:6px">🔗 <strong>Related / Synonyms:</strong> ${esc(v.synonyms)}</div>`:''}
       ${v.source?`<div style="font-size:11px;color:var(--muted-foreground);margin-bottom:4px">📌 ${esc(v.source)}</div>`:''}
       <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted-foreground);flex-wrap:wrap;gap:4px;margin-top:4px">
         <span>📅 ${v.date||'—'}</span>
-        ${acc!==null?`<span style="color:${acc>=70?'var(--success)':'var(--warning)'}">🎯 Quiz: ${acc}% (${v.quizCorrect||0}✅ ${v.quizWrong||0}❌)</span>`:''}
         ${v.lastReviewed?`<span>Last: ${v.lastReviewed}</span>`:'<span>Not reviewed yet</span>'}
       </div>
     </div>
@@ -9243,13 +9390,14 @@ function buildVocabCard(v){
 }
 
 /* ── filter events (attached once) ── */
-['hv-search','hv-filter-status','hv-filter-diff','hv-sort'].forEach(id=>{
+['hv-search','hv-filter-status','hv-filter-primary','hv-filter-connected','hv-sort'].forEach(id=>{
   const el=document.getElementById(id);
-  if(el) el.addEventListener(id==='hv-search'?'input':'change',()=>{ if(hvActiveMode==='browse') renderVocabBrowse(); });
+  if(el) el.addEventListener(id==='hv-search'?'input':'change',()=>{ if(hvActiveMode==='browse') renderVocabBrowse(); else if(hvActiveMode==='quiz') initQuiz(); });
 });
 
 /* ── OPEN ADD modal ── */
 window.vcOpenAddModal = function(){
+  populateVocabSubjectControls();
   document.getElementById('vc-edit-id').value  ='';
   document.getElementById('vc-word').value     ='';
   document.getElementById('vc-meaning').value  ='';
@@ -9257,33 +9405,111 @@ window.vcOpenAddModal = function(){
   document.getElementById('vc-example').value  ='';
   document.getElementById('vc-synonyms').value ='';
   document.getElementById('vc-source').value   ='';
-  document.getElementById('vc-type').value      ='word';
-  document.getElementById('vc-topic').value     ='General';
-  document.getElementById('vc-difficulty').value='medium';
+  document.getElementById('vc-type').value      = hvEntryTypeFilter !== 'all' ? hvEntryTypeFilter : 'vocab';
+  document.getElementById('vc-topic').value     = hvTopicFilter !== 'all' ? hvTopicFilter : 'The Hindu / Editorial';
+  const stSel = document.getElementById('vc-status-sel');
+  if(stSel) stSel.value = 'new';
   document.getElementById('vc-date').value      =todayKey();
+  _vcSelectedConnected = new Set();
+  renderVocabConnectedPicker();
   populateVocabChapterSelect('');
-  document.getElementById('vocab-modal-title').textContent='📰 Add Editorial Entry';
+  document.getElementById('vocab-modal-title').textContent='📚 Add Vocab / Technical Keyword';
   document.getElementById('save-vocab-btn').textContent='💾 Save Entry';
   openModal('vocab-modal');
   setTimeout(()=>document.getElementById('vc-word').focus(),120);
 };
-document.getElementById('open-vocab-btn').addEventListener('click', window.vcOpenAddModal);
+
+/* ── BULK QUICK-IMPORT ── */
+window.openVocabBulkImportModal = function(){
+  document.getElementById('vc-bulk-input').value = '';
+  openModal('vocab-bulk-modal');
+};
+
+window.runVocabBulkImport = function(){
+  const raw = (document.getElementById('vc-bulk-input')?.value || '').trim();
+  if(!raw){ showToast('Paste JSON or pipe-separated entries first', true); return; }
+  if(!ST.vocab) ST.vocab = [];
+  let added = 0;
+  if(raw.startsWith('[') || raw.startsWith('{')){
+    try {
+      const parsed = JSON.parse(raw);
+      const arr = Array.isArray(parsed) ? parsed : [parsed];
+      arr.forEach(item => {
+        if(!item || !item.word || !item.meaning) return;
+        const primarySubject = UPSC_VOCAB_SUBJECTS.includes(item.primarySubject) ? item.primarySubject : (UPSC_VOCAB_SUBJECTS.includes(item.topic) ? item.topic : 'The Hindu / Editorial');
+        ST.vocab.unshift({
+          id: uid(),
+          word: String(item.word).trim(),
+          meaning: String(item.meaning).trim(),
+          sentence: String(item.sentence || item.usage || '').trim(),
+          example: String(item.example || '').trim(),
+          synonyms: String(item.synonyms || '').trim(),
+          source: String(item.source || 'Bulk Import').trim(),
+          entryType: normalizeEntryType(item.entryType || item.type || 'keyword'),
+          type: normalizeEntryType(item.entryType || item.type || 'keyword'),
+          primarySubject,
+          topic: primarySubject,
+          connectedSubjects: Array.isArray(item.connectedSubjects) ? item.connectedSubjects : [],
+          status: normalizeVocabStatus(item.status || 'new'),
+          date: item.date || todayKey(),
+          reviewDates: [], lastReviewed: null, quizCorrect: 0, quizWrong: 0
+        });
+        added++;
+      });
+    } catch(e){
+      showToast('Invalid JSON format: ' + e.message, true);
+      return;
+    }
+  } else {
+    raw.split(/\r?\n/).forEach(line => {
+      const parts = line.split('|').map(x => x.trim());
+      if(parts.length < 2 || !parts[0] || !parts[1]) return;
+      const primarySubject = UPSC_VOCAB_SUBJECTS.includes(parts[3]) ? parts[3] : 'The Hindu / Editorial';
+      const entryType = normalizeEntryType(parts[4] || 'vocab');
+      ST.vocab.unshift({
+        id: uid(),
+        word: parts[0],
+        meaning: parts[1],
+        sentence: parts[2] || '',
+        example: '', synonyms: '', source: 'Bulk Import',
+        entryType, type: entryType,
+        primarySubject, topic: primarySubject,
+        connectedSubjects: [],
+        status: 'new', date: todayKey(),
+        reviewDates: [], lastReviewed: null, quizCorrect: 0, quizWrong: 0
+      });
+      added++;
+    });
+  }
+  if(!added){ showToast('No valid entries found to import', true); return; }
+  saveState();
+  closeModal('vocab-bulk-modal');
+  renderHindu();
+  showToast(`📥 Imported ${added} entries!`);
+};
 
 /* ── SAVE (add OR update) ── */
 document.getElementById('save-vocab-btn').addEventListener('click',()=>{
   const word   =document.getElementById('vc-word').value.trim();
   const meaning=document.getElementById('vc-meaning').value.trim();
-  if(!word)   { alert('Please enter a word or phrase.'); return; }
-  if(!meaning){ alert('Please enter the meaning.'); return; }
+  if(!word)   { showToast('Please enter a term, word, quote, or committee name', true); return; }
+  if(!meaning){ showToast('Please enter the meaning or core gist', true); return; }
   const editId=document.getElementById('vc-edit-id').value.trim();
+  const entryType = normalizeEntryType(document.getElementById('vc-type').value);
+  const primarySubject = document.getElementById('vc-topic').value || 'The Hindu / Editorial';
+  const status = normalizeVocabStatus(document.getElementById('vc-status-sel')?.value || 'new');
   const payload={
     word, meaning,
-    type      :document.getElementById('vc-type').value,
+    entryType,
+    type      :entryType,
     sentence  :document.getElementById('vc-sentence').value.trim(),
     example   :document.getElementById('vc-example').value.trim(),
     synonyms  :document.getElementById('vc-synonyms').value.trim(),
-    topic     :document.getElementById('vc-topic').value,
-    difficulty:document.getElementById('vc-difficulty').value,
+    primarySubject,
+    topic     :primarySubject,
+    connectedSubjects: Array.from(_vcSelectedConnected),
+    status,
+    difficulty:document.getElementById('vc-difficulty')?.value || 'medium',
     source    :document.getElementById('vc-source').value.trim(),
     linkedChapter:document.getElementById('vc-chapter')?.value || '',
     date      :document.getElementById('vc-date').value||todayKey(),
@@ -9293,7 +9519,7 @@ document.getElementById('save-vocab-btn').addEventListener('click',()=>{
     const idx=ST.vocab.findIndex(v=>v.id===editId);
     if(idx>=0) ST.vocab[idx]={...ST.vocab[idx],...payload};
   } else {
-    ST.vocab.unshift({id:uid(),...payload,status:'new',reviewDates:[],lastReviewed:null,quizCorrect:0,quizWrong:0});
+    ST.vocab.unshift({id:uid(),...payload,reviewDates:[],lastReviewed:null,quizCorrect:0,quizWrong:0});
   }
   saveState();
   closeModal('vocab-modal');
@@ -9324,10 +9550,11 @@ function renderDailyReview(){
   const todayStr=todayKey();
   const todayAdded=ST.vocab.filter(v=>v.date===todayStr);
   const due=ST.vocab.filter(v=>{
-    if(v.status==='mastered') return false;
+    const st = normalizeVocabStatus(v.status);
+    if(st==='mastered') return false;
     if(!v.lastReviewed) return v.date!==todayStr;
     const lr=new Date(v.lastReviewed); lr.setHours(0,0,0,0);
-    return Math.floor((now-lr)/86400000)>=(SR_INTERVALS[v.status]||1);
+    return Math.floor((now-lr)/86400000)>=(SR_INTERVALS[st]||1);
   });
   const dta=document.getElementById('dr-today-added');
   const drv=document.getElementById('dr-due-review');
@@ -9339,8 +9566,9 @@ function renderDailyReview(){
   if(ddl) ddl.innerHTML=due.length?due.slice(0,25).map(v=>miniVocabRow(v,true)).join(''):'<div style="font-size:12px;color:var(--success);padding:12px 0">🎉 All caught up! No reviews due today.</div>';
 }
 
-function miniVocabRow(v,showDone){
-  const tc=TOPIC_COLORS[v.topic||'General']||'#64748b';
+function miniVocabRow(raw,showDone){
+  const v = normalizeVocabEntry(raw);
+  const tc=TOPIC_COLORS[v.primarySubject]||'#6366f1';
   return `<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--card-border)">
     <div style="width:8px;height:8px;border-radius:50%;background:${tc};flex-shrink:0"></div>
     <div style="flex:1;min-width:0">
@@ -9350,26 +9578,19 @@ function miniVocabRow(v,showDone){
     <div style="display:flex;gap:4px;flex-shrink:0">
       ${showDone?`<button onclick="window.vcCycleStatus('${esc(v.id)}')" style="background:${tc};color:#fff;border:none;border-radius:5px;padding:3px 8px;font-size:11px;cursor:pointer;font-weight:600">✓ Done</button>`:''}
       <button onclick="window.vcEdit('${esc(v.id)}')" style="background:#6366f1;color:#fff;border:none;border-radius:5px;padding:3px 7px;font-size:11px;cursor:pointer">✏️</button>
-      <span class="word-type-pill" style="background:${tc}22;color:${tc}">${STATUS_LABEL[v.status||'new']}</span>
+      <span class="word-type-pill" style="background:${tc}22;color:${tc}">${STATUS_LABEL[v.status]}</span>
     </div>
   </div>`;
 }
 
-/* ── QUIZ MODE ── */
+/* ── ACTIVE-RECALL FLIP-CARD DECK (USES CURRENTLY ACTIVE FILTERS!) ── */
 let quizList=[],quizIdx=0,quizCorrectCount=0,quizWrongCount=0,quizFlipped=false,quizFilter='all';
 
 function initQuiz(){
   if(!ST.vocab) ST.vocab=[];
-  const now=new Date(); now.setHours(0,0,0,0);
-  let pool=[...ST.vocab];
+  let pool=getFilteredVocabEntries();
   if(quizFilter==='new')    pool=pool.filter(v=>v.status==='new');
-  else if(quizFilter==='review') pool=pool.filter(v=>{
-    if(v.status==='mastered'||v.status==='new') return false;
-    if(!v.lastReviewed) return true;
-    const lr=new Date(v.lastReviewed); lr.setHours(0,0,0,0);
-    return Math.floor((now-lr)/86400000)>=(SR_INTERVALS[v.status]||1);
-  });
-  else if(quizFilter==='hard') pool=pool.filter(v=>v.difficulty==='hard');
+  else if(quizFilter==='review') pool=pool.filter(v=>v.status==='review');
   for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
   quizList=pool; quizIdx=0; quizCorrectCount=0; quizWrongCount=0; quizFlipped=false;
   document.getElementById('quiz-results').style.display='none';
@@ -9420,10 +9641,10 @@ if(qfc) {
     const vi=(ST.vocab||[]).findIndex(x=>x.id===v.id);
     if(btnId==='quiz-got-it'){
       quizCorrectCount++;
-      if(vi>=0){ ST.vocab[vi].quizCorrect=(ST.vocab[vi].quizCorrect||0)+1; ST.vocab[vi].status=NEXT_STATUS[ST.vocab[vi].status||'new']||'review'; ST.vocab[vi].lastReviewed=todayKey(); }
+      if(vi>=0){ ST.vocab[vi].quizCorrect=(ST.vocab[vi].quizCorrect||0)+1; ST.vocab[vi].status='mastered'; ST.vocab[vi].lastReviewed=todayKey(); }
     } else if(btnId==='quiz-almost'){
       quizCorrectCount++;
-      if(vi>=0){ ST.vocab[vi].quizCorrect=(ST.vocab[vi].quizCorrect||0)+1; ST.vocab[vi].lastReviewed=todayKey(); }
+      if(vi>=0){ ST.vocab[vi].quizCorrect=(ST.vocab[vi].quizCorrect||0)+1; ST.vocab[vi].status='review'; ST.vocab[vi].lastReviewed=todayKey(); }
     } else if(btnId==='quiz-missed'){
       quizWrongCount++;
       if(vi>=0){ ST.vocab[vi].quizWrong=(ST.vocab[vi].quizWrong||0)+1; ST.vocab[vi].status='new'; }
@@ -9924,7 +10145,10 @@ window.scheduleCloudAutoSync = function(){
 
 function applyCloudAppState(cloudState, cloudUpdatedAt){
   if(!cloudState || typeof cloudState !== 'object') return;
+  const mergedDeleted = Array.from(new Set([...(ST._deletedIds || []), ...(cloudState._deletedIds || [])]));
   ST = Object.assign({}, ST, cloudState);
+  ST._deletedIds = mergedDeleted;
+  ST._initialized = true;
   if(cloudUpdatedAt) ST.updated_at = cloudUpdatedAt;
   initSyllabusCatalog();
   rebuildPyqMasterDb();
@@ -10109,6 +10333,25 @@ window.toggleAppTheme = function(){
 };
 
 window.applyAppTheme((ST.settings && ST.settings.theme) || 'dark');
+
+function updateHeaderAnalogClock(){
+  const hrEl = document.getElementById('clk-hour');
+  const minEl = document.getElementById('clk-min');
+  const secEl = document.getElementById('clk-sec');
+  if(!hrEl || !minEl || !secEl) return;
+  const now = new Date();
+  const istMs = now.getTime() + (now.getTimezoneOffset() * 60000) + (330 * 60000);
+  const ist = new Date(istMs);
+  const ms = ist.getMilliseconds();
+  const s = ist.getSeconds() + ms / 1000;
+  const m = ist.getMinutes() + s / 60;
+  const h = (ist.getHours() % 12) + m / 60;
+  hrEl.setAttribute('transform', `rotate(${h * 30} 20 20)`);
+  minEl.setAttribute('transform', `rotate(${m * 6} 20 20)`);
+  secEl.setAttribute('transform', `rotate(${s * 6} 20 20)`);
+}
+setInterval(updateHeaderAnalogClock, 100);
+updateHeaderAnalogClock();
 
 bootstrapIndexedDbAndCloud();
 
