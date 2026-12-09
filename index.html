@@ -544,9 +544,271 @@ input[type=range]{accent-color:var(--primary);width:100%}
   background:var(--accent);border:1px solid var(--border);color:var(--muted-foreground);
 }
 .recall-ticker-controls{display:flex;align-items:center;gap:5px;flex-shrink:0}
+/* ── Quick-Glance & Permanent Desk Clock ── */
+#hdr-analog-clock{cursor:pointer;transition:transform .18s ease}
+#hdr-analog-clock:hover{transform:scale(1.08)}
+.desk-clock-overlay{
+  display:none;position:fixed;inset:0;width:100vw;height:100vh;z-index:950;
+  background:#000000;
+  align-items:center;justify-content:center;padding:0;overflow:hidden;
+}
+[data-theme="light"] .desk-clock-overlay{
+  background:#000000;
+}
+.desk-clock-overlay.open{display:flex}
+.desk-clock-overlay.corner-mode{
+  inset:auto 18px 18px auto;width:auto;height:auto;background:transparent;backdrop-filter:none;padding:0;pointer-events:none;
+}
+.desk-clock-card{
+  pointer-events:auto;
+  background:transparent;border:none;box-shadow:none;padding:16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  width:100%;height:100%;position:relative;
+}
+.desk-clock-overlay.corner-mode .desk-clock-card{
+  width:auto;height:auto;
+  background:color-mix(in srgb,var(--card) 86%,transparent);
+  backdrop-filter:blur(14px);
+  border:1px solid var(--card-border);
+  padding:10px 12px;border-radius:20px;gap:6px;
+  box-shadow:0 16px 40px rgba(0,0,0,0.45);
+}
+.desk-clock-svg{
+  width:min(72vh,78vw);height:min(72vh,78vw);
+  filter:drop-shadow(0 28px 60px rgba(0,0,0,0.85));
+}
+.desk-clock-overlay.corner-mode .desk-clock-svg{
+  width:clamp(145px,16vw,195px);height:clamp(145px,16vw,195px);
+  filter:drop-shadow(0 10px 20px rgba(0,0,0,0.42));
+}
+.desk-clock-prog-wrap{width:min(280px,62vw);height:3px;border-radius:999px;background:rgba(255,255,255,0.14);overflow:hidden;opacity:0.85}
+.desk-clock-prog-bar{height:100%;width:100%;background:linear-gradient(90deg,#6366f1,#a855f7,#f59e0b);transform-origin:left center}
+.dc-stage-wrap{position:relative;display:flex;align-items:center;justify-content:center;width:100%}
+.dc-nav-arrow{
+  position:fixed;top:50%;transform:translateY(-50%);z-index:965;
+  width:46px;height:46px;border-radius:999px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);
+  color:rgba(248,250,252,0.55);font-size:26px;font-weight:300;line-height:1;
+  cursor:pointer;backdrop-filter:blur(8px);transition:all .18s ease;user-select:none;
+}
+.dc-nav-arrow.left{left:clamp(10px,2vw,26px)}
+.dc-nav-arrow.right{right:clamp(10px,2vw,26px)}
+.dc-nav-arrow:hover{background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.38);color:#fff;transform:translateY(-50%) scale(1.08)}
+.dc-float-close{
+  position:fixed;top:18px;right:20px;z-index:965;
+  width:34px;height:34px;border-radius:999px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);
+  color:rgba(248,250,252,0.65);font-size:15px;cursor:pointer;transition:all .18s ease;
+}
+.dc-float-close:hover{background:rgba(255,255,255,0.18);color:#fff}
+.desk-clock-overlay.corner-mode .dc-float-close{display:none}
+.desk-clock-overlay.corner-mode .dc-nav-arrow{position:static;transform:none;width:24px;height:24px;font-size:14px}
+.desk-clock-overlay.corner-mode .dc-nav-arrow:hover{transform:scale(1.08)}
+.desk-clock-overlay.corner-mode .dc-stage-wrap{gap:4px;width:auto}
+.dc-theme-label{
+  font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  color:rgba(255,255,255,0.48);text-align:center;
+}
+.desk-clock-overlay.corner-mode .dc-theme-label{font-size:9px;color:var(--muted-foreground)}
+/* Digital & Screensaver Clock Themes inside Overlay */
+.dc-digital-stage{display:none;align-items:center;justify-content:center;width:100%}
+/* Theme 1: Fliqlo Giant Laptop Flip-Clock */
+.dc-fliqlo-2-wrap{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3.2vw,38px)}
+.dc-fliqlo-2-card{
+  position:relative;width:clamp(150px,34vw,400px);height:clamp(175px,40vw,450px);
+  border-radius:clamp(18px,2.8vw,32px);
+  background:linear-gradient(180deg,#252529 0%,#1a1a1d 49.4%,#09090b 50%,#141416 50.6%,#1a1a1d 100%);
+  border:1px solid rgba(255,255,255,0.08);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Arial Narrow','Roboto Condensed','Inter',sans-serif;
+  font-size:clamp(110px,24vw,280px);font-weight:700;letter-spacing:-0.04em;line-height:1;
+  color:#f4f4f5;font-variant-numeric:tabular-nums;
+  box-shadow:0 32px 70px rgba(0,0,0,0.9),inset 0 1px 0 rgba(255,255,255,0.09);
+}
+.dc-fliqlo-2-card::after{
+  content:'';position:absolute;left:0;right:0;top:50%;height:2px;
+  background:#040406;box-shadow:0 1px 0 rgba(255,255,255,0.08);
+}
+.dc-fliqlo-ampm{
+  position:absolute;top:clamp(12px,2vw,22px);left:clamp(14px,2.2vw,26px);
+  font-family:Inter,sans-serif;font-size:clamp(12px,1.8vw,20px);font-weight:800;
+  letter-spacing:0.08em;color:rgba(244,244,245,0.72);
+}
+/* Theme 2: 3-Card Full-Screen Flip-Clock (HH | MM | SS) */
+.dc-flip-3-wrap{display:flex;align-items:flex-start;justify-content:center;gap:clamp(10px,2.4vw,28px)}
+.dc-flip-3-col{display:flex;flex-direction:column;align-items:center;gap:10px}
+.dc-flip-3-card{
+  position:relative;width:clamp(95px,22vw,250px);height:clamp(120px,27vw,300px);
+  border-radius:clamp(14px,2vw,24px);
+  background:linear-gradient(180deg,#27272a 0%,#18181b 49.3%,#09090b 50%,#141417 50.7%,#18181b 100%);
+  border:1px solid rgba(255,255,255,0.09);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Arial Narrow','Roboto Condensed','Inter',sans-serif;
+  font-size:clamp(70px,15vw,180px);font-weight:700;letter-spacing:-0.03em;line-height:1;
+  color:#f8fafc;font-variant-numeric:tabular-nums;
+  box-shadow:0 26px 58px rgba(0,0,0,0.88),inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.dc-flip-3-card::after{
+  content:'';position:absolute;left:0;right:0;top:50%;height:2px;
+  background:#050507;box-shadow:0 1px 0 rgba(255,255,255,0.07);
+}
+.dc-flip-caption{
+  font-size:clamp(10px,1.2vw,13px);font-weight:800;letter-spacing:0.2em;
+  color:rgba(248,250,252,0.52);text-transform:uppercase;
+}
+/* Theme 3: Retro Green 7-Segment LED Screensaver */
+.dc-led-wrap{
+  background:#000000;padding:clamp(18px,4vw,42px);
+  display:flex;align-items:baseline;justify-content:center;gap:clamp(12px,2.5vw,26px);
+  font-family:'Courier New',ui-monospace,SFMono-Regular,monospace;
+}
+.dc-led-hm{
+  font-size:clamp(90px,21vw,250px);font-weight:700;line-height:1;letter-spacing:0.04em;
+  color:#22c55e;font-variant-numeric:tabular-nums;
+  text-shadow:0 0 18px rgba(34,197,94,0.82),0 0 42px rgba(34,197,94,0.42);
+}
+.dc-led-side{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px}
+.dc-led-ampm{
+  font-size:clamp(14px,2.6vw,28px);font-weight:800;letter-spacing:0.1em;
+  color:#4ade80;text-shadow:0 0 12px rgba(34,197,94,0.65);
+}
+.dc-led-sec{
+  font-size:clamp(34px,7vw,82px);font-weight:700;line-height:1;
+  color:#22c55e;font-variant-numeric:tabular-nums;
+  text-shadow:0 0 14px rgba(34,197,94,0.72);
+}
+/* Theme 4: Ultra-Clean OLED Giant Digital + Prelims Pulse */
+.dc-oled-giant{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vw,20px);
+  width:min(86vw,920px);text-align:center;
+}
+.dc-oled-time{
+  font-size:clamp(100px,22vw,260px);font-weight:200;line-height:0.95;letter-spacing:-0.04em;
+  color:#f8fafc;font-variant-numeric:tabular-nums;
+  text-shadow:0 0 40px rgba(245,158,11,0.18);
+}
+.dc-oled-line-wrap{
+  width:min(74vw,640px);height:3px;border-radius:999px;background:rgba(255,255,255,0.1);overflow:hidden;
+}
+.dc-oled-line-fill{
+  height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,#f59e0b,#fbbf24,#38bdf8);
+  box-shadow:0 0 12px rgba(251,191,36,0.65);
+}
+.dc-oled-footer{
+  font-size:clamp(12px,1.5vw,16px);font-weight:600;letter-spacing:0.06em;
+  color:rgba(248,250,252,0.65);
+}
+.dc-bottom-bar{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:965;
+  display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+  padding:6px 16px;border-radius:999px;
+  background:rgba(20,24,34,0.72);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.14);color:#e2e8f0;
+}
+/* Corner Widget Scaling */
+.desk-clock-overlay.corner-mode .dc-fliqlo-2-wrap{gap:6px}
+.desk-clock-overlay.corner-mode .dc-fliqlo-2-card{width:64px;height:74px;font-size:38px;border-radius:8px}
+.desk-clock-overlay.corner-mode .dc-fliqlo-ampm{top:4px;left:5px;font-size:7px}
+.desk-clock-overlay.corner-mode .dc-flip-3-wrap{gap:4px}
+.desk-clock-overlay.corner-mode .dc-flip-3-card{width:42px;height:52px;font-size:24px;border-radius:6px}
+.desk-clock-overlay.corner-mode .dc-flip-caption{font-size:7px}
+.desk-clock-overlay.corner-mode .dc-led-wrap{padding:10px 14px;border-radius:10px;gap:6px}
+.desk-clock-overlay.corner-mode .dc-led-hm{font-size:32px}
+.desk-clock-overlay.corner-mode .dc-led-sec{font-size:15px}
+.desk-clock-overlay.corner-mode .dc-led-ampm{font-size:8px}
+.desk-clock-overlay.corner-mode .dc-oled-giant{width:170px;gap:4px}
+.desk-clock-overlay.corner-mode .dc-oled-time{font-size:36px}
+.desk-clock-overlay.corner-mode .dc-oled-line-wrap{width:140px;height:2px}
+.desk-clock-overlay.corner-mode .dc-oled-footer{font-size:8px}
+.desk-clock-overlay.corner-mode .dc-bottom-bar{position:static;transform:none;padding:3px 8px;gap:6px}
 </style>
 </head>
 <body>
+
+<!-- QUICK-GLANCE & PERMANENT DESK CLOCK OVERLAY (FULL-DISPLAY LAPTOP SCREENSAVER) -->
+<div id="desk-clock-overlay" class="desk-clock-overlay" onclick="if(event.target===this && !(ST.deskClock&&ST.deskClock.pinned)) window.closeQuickClock()">
+  <button type="button" class="dc-float-close" onclick="event.stopPropagation();window.closeQuickClock(true)" title="Close Screensaver (Esc)">✕</button>
+  <button type="button" class="dc-nav-arrow left" onclick="event.stopPropagation();window.cycleWatchTheme(-1)" title="Previous Clock Theme (←)">‹</button>
+  <button type="button" class="dc-nav-arrow right" onclick="event.stopPropagation();window.cycleWatchTheme(1)" title="Next Clock Theme (→)">›</button>
+
+  <div class="desk-clock-card">
+    <div class="dc-stage-wrap">
+      <div id="dc-watch-render" style="display:flex;align-items:center;justify-content:center">
+        <svg id="dc-analog-clock" class="desk-clock-svg" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="dc-bezel-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop id="dc-bez-s0" offset="0%" stop-color="#3f3f46"/>
+              <stop id="dc-bez-s1" offset="50%" stop-color="#18181b"/>
+              <stop id="dc-bez-s2" offset="100%" stop-color="#27272a"/>
+            </linearGradient>
+            <radialGradient id="dc-dial-grad" cx="50%" cy="45%" r="55%">
+              <stop id="dc-dial-s0" offset="0%" stop-color="#050505"/>
+              <stop id="dc-dial-s1" offset="65%" stop-color="#000000"/>
+              <stop id="dc-dial-s2" offset="100%" stop-color="#000000"/>
+            </radialGradient>
+            <filter id="dc-hand-shadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="1" dy="2" stdDeviation="1.8" flood-color="#000000" flood-opacity="0.5"/>
+            </filter>
+          </defs>
+
+          <!-- Clean Round Desktop Clock Bezel & Dial (No wristwatch lugs/crown) -->
+          <circle cx="100" cy="100" r="95" fill="url(#dc-bezel-grad)"/>
+          <circle cx="100" cy="100" r="90.5" fill="url(#dc-dial-grad)"/>
+          <circle id="dc-track-outer" cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="0.6"/>
+
+          <!-- 60 Outer Minute Ticks -->
+          <g id="dc-ticks"></g>
+
+          <!-- Clean Arabic Numerals 1-12 -->
+          <g id="dc-numerals" font-family="Inter,system-ui,sans-serif" text-anchor="middle" dominant-baseline="central"></g>
+
+          <!-- Optional Date Box (Neon Pink & Cyan Theme) -->
+          <g id="dc-date-box" style="display:none">
+            <rect x="122" y="91.5" width="23" height="17" rx="3" fill="#000000" stroke="#ec4899" stroke-width="1.3"/>
+            <text id="dc-date-box-txt" x="133.5" y="100.5" text-anchor="middle" dominant-baseline="central" font-family="Inter,sans-serif" font-size="9.5" font-weight="800" fill="#ffffff">09</text>
+          </g>
+
+          <!-- Subtle Dial Micro-Label (e.g. QUARTZ) -->
+          <text id="dc-dial-sub" x="100" y="133" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.2" font-weight="700" letter-spacing="2" fill="rgba(255,255,255,0.55)">QUARTZ</text>
+
+          <!-- Hands -->
+          <g id="dc-clk-hour" filter="url(#dc-hand-shadow)"></g>
+          <g id="dc-clk-min" filter="url(#dc-hand-shadow)"></g>
+          <g id="dc-clk-sec" filter="url(#dc-hand-shadow)"></g>
+
+          <!-- Center Pivot Cap -->
+          <circle id="dc-pinion-outer" cx="100" cy="100" r="4.8" fill="#18181b"/>
+          <circle id="dc-pinion-inner" cx="100" cy="100" r="2.6" fill="#ef4444"/>
+        </svg>
+
+        <!-- Digital / Screensaver Clock Stage -->
+        <div id="dc-digital-watch" class="dc-digital-stage"></div>
+      </div>
+    </div>
+
+    <div id="dc-theme-label" class="dc-theme-label">Fliqlo Giant Laptop Flip-Clock</div>
+
+    <div style="text-align:center">
+      <div id="dc-digital-time" style="font-size:clamp(0.95rem,1.25vw,1.2rem);font-weight:700;font-variant-numeric:tabular-nums;color:rgba(248,250,252,0.85)">--:--:-- -- IST</div>
+      <div id="dc-digital-date" style="font-size:0.72rem;color:rgba(248,250,252,0.52)">—</div>
+    </div>
+
+    <div id="dc-prog-wrap" class="desk-clock-prog-wrap">
+      <div id="dc-prog-bar" class="desk-clock-prog-bar"></div>
+    </div>
+
+    <div class="dc-bottom-bar" onclick="event.stopPropagation()">
+      <label style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;cursor:pointer;color:#f1f5f9">
+        <input type="checkbox" id="dc-pin-chk" onchange="window.toggleDeskClockPin(this.checked)">
+        <span>📌 Keep Clock Pinned (Desk Mode)</span>
+      </label>
+      <button id="dc-mode-btn" class="btn btn-ghost btn-xs" onclick="window.toggleDeskClockMode()" title="Switch Center Focus vs Corner Widget" style="font-size:10.5px;padding:2px 8px;color:#e2e8f0;border-color:rgba(255,255,255,0.2)">↘️ Corner</button>
+    </div>
+  </div>
+</div>
 
 <!-- ══════════════════════════════════════════════
      APP HEADER
@@ -561,8 +823,8 @@ input[type=range]{accent-color:var(--primary);width:100%}
         </span>
         <div class="hdr-brand">UPSC Pro</div>
       </div>
-      <div style="display:flex;align-items:center;gap:8px">
-        <svg id="hdr-analog-clock" viewBox="0 0 64 64" style="width:clamp(40px,3vw,46px);height:clamp(40px,3vw,46px);flex-shrink:0;filter:drop-shadow(0 2px 6px rgba(99,102,241,0.22))" title="Live IST Clock">
+      <div style="display:flex;align-items:center;gap:6px">
+        <svg id="hdr-analog-clock" onclick="window.openQuickClock()" viewBox="0 0 64 64" style="width:clamp(40px,3vw,46px);height:clamp(40px,3vw,46px);flex-shrink:0;filter:drop-shadow(0 2px 6px rgba(99,102,241,0.22))" title="Click for 5s Quick-Glance Roman Clock">
           <defs>
             <linearGradient id="clk-bezel-grad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#6366f1"/>
@@ -678,7 +940,8 @@ input[type=range]{accent-color:var(--primary);width:100%}
       <div class="hdr-utility-group">
         <button id="theme-toggle-btn" onclick="window.toggleAppTheme()" class="btn btn-ghost btn-xs" style="border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700" title="Switch Dark / Light Theme">🌙 Dark</button>
         <span id="save-status-pill" style="font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;color:#34d399;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.28);white-space:nowrap" title="Local &amp; Cloud Save Status">Saved ✓</span>
-        <button id="cloud-sync-pill" onclick="window.openCloudSyncModal()" class="btn btn-ghost btn-xs" style="border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;gap:5px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block" title="UPSC Cloud Sync &amp; Account">👤 Account</button>
+        <button id="admin-publish-hdr-btn" onclick="window.publishMasterCatalog()" class="btn btn-xs" style="display:none;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border:1px solid rgba(245,158,11,0.5)" title="Publish Master Content to master_catalog">👑 Publish Master</button>
+        <button id="cloud-sync-pill" onclick="window.openCloudSyncModal()" class="btn btn-ghost btn-xs" style="border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;gap:5px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block" title="Exploring as Guest — Sign in to save your progress">👤 Sign In</button>
         <button onclick="window.openSettingsModal()" class="btn btn-ghost btn-xs" style="border-radius:999px;padding:5px 8px;font-size:13px" title="Open Settings">⚙️</button>
       </div>
     </div>
@@ -2427,6 +2690,7 @@ input[type=range]{accent-color:var(--primary);width:100%}
       <div style="font-size:11px;color:var(--muted-foreground);margin-top:4px" id="cs-sync-meta">Status: Ready</div>
     </div>
     <div style="display:grid;gap:8px;margin-bottom:12px">
+      <button id="cs-admin-publish-btn" class="btn" style="display:none;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border:1px solid rgba(245,158,11,0.5);justify-content:center" onclick="window.publishMasterCatalog()">👑 Publish Master Content (Admin)</button>
       <button class="btn btn-primary" onclick="window.pushCloudBackup(false)">⬆️ Push Local Data to Cloud</button>
       <button class="btn btn-ghost" onclick="window.pullCloudBackup(false)" style="border:1px solid var(--card-border)">⬇️ Pull from Cloud</button>
       <button class="btn btn-danger btn-sm" onclick="window.signOutCloud()">🚪 Sign Out</button>
@@ -2447,11 +2711,26 @@ input[type=range]{accent-color:var(--primary);width:100%}
       </div>
       <button class="btn btn-ghost btn-xs" onclick="window.saveSupabaseConfig()" style="border:1px solid var(--card-border)">💾 Save Config &amp; Reconnect</button>
       <div style="font-size:10px;color:var(--muted-foreground);background:var(--accent);padding:8px;border-radius:6px;line-height:1.4">
-        <strong>Required Supabase SQL (<code>user_backups</code>):</strong><br>
-        <code>create table if not exists public.user_backups (user_id uuid primary key references auth.users(id) on delete cascade, app_state jsonb not null, updated_at timestamptz not null default now()); grant select, insert, update, delete on public.user_backups to authenticated; alter table public.user_backups enable row level security; drop policy if exists "own_backup" on public.user_backups; create policy "own_backup" on public.user_backups for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);</code>
+        <strong>Required Supabase SQL (<code>user_backups</code> &amp; <code>master_catalog</code>):</strong><br>
+        <code>create table if not exists public.user_backups (user_id uuid primary key references auth.users(id) on delete cascade, app_state jsonb not null, updated_at timestamptz not null default now()); grant select, insert, update, delete on public.user_backups to authenticated; alter table public.user_backups enable row level security; drop policy if exists "own_backup" on public.user_backups; create policy "own_backup" on public.user_backups for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id); create table if not exists public.master_catalog (id text primary key, catalog jsonb not null, updated_at timestamptz not null default now(), updated_by text); grant select on public.master_catalog to anon, authenticated; grant insert, update, delete on public.master_catalog to authenticated; alter table public.master_catalog enable row level security; drop policy if exists "read_master" on public.master_catalog; create policy "read_master" on public.master_catalog for select to anon, authenticated using (true); drop policy if exists "admin_write_master" on public.master_catalog; create policy "admin_write_master" on public.master_catalog for all to authenticated using ((auth.jwt() ->> 'email') = 'whoisdharm@gmail.com') with check ((auth.jwt() ->> 'email') = 'whoisdharm@gmail.com');</code>
       </div>
     </div>
   </details>
+</div>
+</div>
+
+<!-- GUEST AUTH GATE MODAL -->
+<div class="modal-overlay" id="guest-auth-gate-modal">
+<div class="modal-box" style="max-width:440px;text-align:center;padding:24px 22px">
+  <div style="font-size:34px;margin-bottom:8px">✨</div>
+  <div style="font-weight:800;font-size:16px;margin-bottom:8px;letter-spacing:-0.01em">✨ Personalize Your UPSC Command Center</div>
+  <div style="font-size:12.5px;line-height:1.55;color:var(--muted-foreground);margin-bottom:18px">
+    Create a free account to add your own notes &amp; PYQs, track daily targets, and sync your preparation across devices.
+  </div>
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+    <button class="btn btn-primary" style="flex:1;min-width:190px" onclick="closeModal('guest-auth-gate-modal');window.openCloudSyncModal();">Sign In / Create Free Account</button>
+    <button class="btn btn-ghost btn-sm" onclick="closeModal('guest-auth-gate-modal')">Keep Exploring</button>
+  </div>
 </div>
 </div>
 
@@ -4492,8 +4771,28 @@ function readSyncGuard(){
   } catch(e){ return null; }
 }
 
+const ADMIN_MASTER_EMAIL = 'whoisdharm@gmail.com';
+let _systemBypassAuth = false;
+
+window.isAdminMasterUser = function(){
+  return Boolean(_sbUser && String(_sbUser.email || '').toLowerCase() === ADMIN_MASTER_EMAIL);
+};
+
+window.openGuestAuthGateModal = function(){
+  if(typeof openModal === 'function') openModal('guest-auth-gate-modal');
+};
+
+window.requireAuth = function(){
+  if(_sbUser || _systemBypassAuth) return true;
+  window.openGuestAuthGateModal();
+  return false;
+};
+
 function saveState(skipCloudSync = false){
   if(!_idbBootstrapped) return;
+  if(!skipCloudSync && !_sbUser && !_systemBypassAuth){
+    return;
+  }
   if(!skipCloudSync){
     setSaveStatusPill('saving');
     const nowMs = Date.now();
@@ -4760,6 +5059,19 @@ function initSortable(el, options = {}){
     try{ prev.destroy(); } catch(e){}
   }
   const handleSel = options.handle || '.drag-handle';
+  if(!_sbUser && !_systemBypassAuth){
+    if(!el._guestDragGuarded){
+      el._guestDragGuarded = true;
+      el.addEventListener('pointerdown', (e) => {
+        if(!_sbUser && !_systemBypassAuth && e.target && e.target.closest && e.target.closest(handleSel)){
+          e.preventDefault();
+          e.stopPropagation();
+          if(typeof window.requireAuth === 'function') window.requireAuth();
+        }
+      }, true);
+    }
+    return null;
+  }
   const draggableSel = options.draggable || null;
 
   if(typeof Sortable !== 'undefined'){
@@ -5838,6 +6150,7 @@ function renderPlanner(){
 }
 
 window.quickAddSession = function(subjId, actType, name, durationMins){
+  if(!requireAuth()) return;
   const dk = dateKey(viewDate);
   if(!ST.slots[dk]) ST.slots[dk] = [];
   const existing = ST.slots[dk];
@@ -5874,15 +6187,18 @@ window.quickAddSession = function(subjId, actType, name, durationMins){
 };
 
 window.planToggleSlot = function(id, checked){
+  if(!requireAuth()) return;
   persistSlotDone(viewDate, id, checked);
   renderPlanner(); renderHeader();
 };
 window.planEditSlot = function(id){
+  if(!requireAuth()) return;
   editSlotId = id;
   const sl = getSlotsForDate(viewDate).find(s=>s.id===id);
   if(sl) openSlotModal(sl);
 };
 window.planDeleteSlot = function(id, customDate){
+  if(!requireAuth()) return;
   const targetDate = customDate ? new Date(customDate) : viewDate;
   const dk = dateKey(targetDate);
 
@@ -5925,6 +6241,7 @@ window.planDeleteSlot = function(id, customDate){
 };
 
 window.clearDayPlan = function(){
+  if(!requireAuth()) return;
   const dk = dateKey(viewDate);
   const allSlots = getSlotsForDate(viewDate);
   if(!allSlots.length){ showToast('No sessions to clear'); return; }
@@ -5972,6 +6289,7 @@ document.getElementById('plan-gen-btn').addEventListener('click',()=>window.open
 //  SLOT MODAL
 // ═══════════════════════════════════════════
 function openSlotModal(slot){
+  if(!requireAuth()) return;
   editSlotId=slot?slot.id:null;
   document.getElementById('slot-modal-title').textContent=slot?'Edit Session':'Add Study Session';
   const delBtn = document.getElementById('del-slot-btn');
@@ -6235,6 +6553,7 @@ function autoCheckAndPopulateDate(){
 }
 
 function openAutoPlanner(){
+  if(!requireAuth()) return;
   const tomorrow = addDays(viewDate, 1);
   const tLabel = tomorrow.toLocaleDateString('en-IN', {weekday:'long', day:'numeric', month:'short'});
   document.getElementById('autoplan-for').textContent = `Generating plan for ${tLabel} based on your weekly rotation`;
@@ -6280,6 +6599,7 @@ window.setSyllPaper = function(paper){
 };
 
 window.cycleTopicStatus = function(key){
+  if(!requireAuth()) return;
   if(!ST.syllabusProgress) ST.syllabusProgress = {};
   const prog = ST.syllabusProgress[key] || {status:'not', notesStatus:'none', revisions:[]};
   const cycle = {not:'inprog',inprog:'r1',r1:'r2',r2:'master',master:'not'};
@@ -6295,6 +6615,7 @@ window.cycleTopicStatus = function(key){
 };
 
 window.cycleTopicNotesStatus = function(key){
+  if(!requireAuth()) return;
   if(!ST.syllabusProgress) ST.syllabusProgress = {};
   const prog = ST.syllabusProgress[key] || {status:'not', notesStatus:'none', revisions:[]};
   const cycle = {none:'coaching', coaching:'self', self:'pending', pending:'not_needed', not_needed:'none'};
@@ -6313,6 +6634,7 @@ window.cycleTopicNotesStatus = function(key){
 };
 
 window.toggleTopicStage = function(key, stage){
+  if(!requireAuth()) return;
   if(!ST.syllabusProgress) ST.syllabusProgress = {};
   const prog = ST.syllabusProgress[key] || {status:'not', notesStatus:'none', revisions:[]};
   if(stage === 'lect'){
@@ -6338,6 +6660,7 @@ window.toggleTopicStage = function(key, stage){
 // Custom topic addition
 let _atmTrack = 'foundation';
 window.openAddTopicModal = function(secId, secTitle, track = 'foundation'){
+  if(!requireAuth()) return;
   _atmTrack = track || 'foundation';
   document.getElementById('atm-section-id').value = secId;
   document.getElementById('atm-section-label').textContent = _atmTrack === 'mains' ? `${secTitle} (Mains*)` : secTitle;
@@ -6346,6 +6669,7 @@ window.openAddTopicModal = function(secId, secTitle, track = 'foundation'){
 };
 
 window.confirmAddCustomTopic = function(){
+  if(!requireAuth()) return;
   const secId = document.getElementById('atm-section-id').value;
   const name = document.getElementById('atm-topic-name').value.trim();
   if(!name){ showToast('Please enter a topic name', true); return; }
@@ -6401,6 +6725,7 @@ window.confirmRenameModalAction = function(){
 };
 
 window.confirmClearSectionTopics = function(){
+  if(!requireAuth()) return;
   const secId = document.getElementById('rim-sec-id').value;
   const oldName = document.getElementById('rim-old-name').value;
   markScopeCleared(secId);
@@ -6487,6 +6812,7 @@ window.confirmClearSectionTopics = function(){
 
 let _rimTrack = 'foundation';
 window.openRenameTopicModal = function(secId, oldTopic, track = 'foundation'){
+  if(!requireAuth()) return;
   _rimTrack = track || 'foundation';
   document.getElementById('rim-kind').value = 'topic';
   document.getElementById('rim-sec-id').value = secId;
@@ -6503,6 +6829,7 @@ window.openRenameTopicModal = function(secId, oldTopic, track = 'foundation'){
 };
 
 window.openRenameSectionModal = function(secId, oldTitle){
+  if(!requireAuth()) return;
   document.getElementById('rim-kind').value = 'section';
   document.getElementById('rim-sec-id').value = secId;
   document.getElementById('rim-old-name').value = oldTitle;
@@ -6518,6 +6845,7 @@ window.openRenameSectionModal = function(secId, oldTitle){
 };
 
 window.confirmDeleteRenamedItem = function(){
+  if(!requireAuth()) return;
   const kind = document.getElementById('rim-kind').value;
   const secId = document.getElementById('rim-sec-id').value;
   const oldName = document.getElementById('rim-old-name').value;
@@ -6627,6 +6955,7 @@ window.confirmDeleteRenamedItem = function(){
 };
 
 window.confirmRenameItem = function(){
+  if(!requireAuth()) return;
   const kind = document.getElementById('rim-kind').value;
   const secId = document.getElementById('rim-sec-id').value;
   const oldName = document.getElementById('rim-old-name').value;
@@ -6797,7 +7126,7 @@ function getMainsTrackTopics(secId){
 window.setSectionTrack = function(secId, track){
   if(!ST.sectionTrack) ST.sectionTrack = {};
   ST.sectionTrack[secId] = track;
-  saveState();
+  if(_sbUser) saveState();
   renderSyllabus();
 };
 function isChapterCollapsed(chapId){
@@ -6811,13 +7140,13 @@ function isSectionCollapsed(secId){
 window.toggleMainsChapterCollapse = function(chapId){
   if(!ST.collapsedMainsChapters) ST.collapsedMainsChapters = {};
   ST.collapsedMainsChapters[chapId] = !isChapterCollapsed(chapId);
-  saveState();
+  if(_sbUser) saveState();
   renderSyllabus();
 };
 window.toggleSectionCollapse = function(secId){
   if(!ST.collapsedSyllabusSections) ST.collapsedSyllabusSections = {};
   ST.collapsedSyllabusSections[secId] = !isSectionCollapsed(secId);
-  saveState();
+  if(_sbUser) saveState();
   renderSyllabus();
 };
 window.setAllSectionsCollapsed = function(collapse){
@@ -6832,7 +7161,7 @@ window.setAllSectionsCollapsed = function(collapse){
       sec.subChapters.forEach(ch => { ST.collapsedMainsChapters[ch.id] = !!collapse; });
     }
   });
-  saveState();
+  if(_sbUser) saveState();
   renderSyllabus();
 };
 function getChaptersForSection(sec, field = 'mainsChapters', orderSuffix = '::MAINS_CHAPS'){
@@ -7255,6 +7584,7 @@ function renderSyllabusTopicRow(secId, topic, keyPrefix, paperColor, trackMode){
 
 // ── ADD CHAPTER / UNIT HANDLERS ──
 window.openAddChapterModal = function(paperKey){
+  if(!requireAuth()) return;
   const paper = SYLLABUS_DATA[paperKey];
   if(!paper) return;
   document.getElementById('acm-paper-key').value = paperKey;
@@ -7266,6 +7596,7 @@ window.openAddChapterModal = function(paperKey){
 };
 
 window.confirmAddCustomChapter = function(){
+  if(!requireAuth()) return;
   const paperKey = document.getElementById('acm-paper-key').value;
   const title = document.getElementById('acm-title').value.trim();
   const rawTopics = document.getElementById('acm-topics').value.trim();
@@ -7293,6 +7624,7 @@ window.confirmAddCustomChapter = function(){
 
 // ── CHAPTER PRELIMS PYQ MODAL ──
 window.togglePrePyqForm = function(forceShow){
+  if(!requireAuth()) return;
   const form = document.getElementById('prepyq-add-form');
   if(!form) return;
   const show = typeof forceShow === 'boolean' ? forceShow : form.classList.contains('hidden');
@@ -7362,6 +7694,7 @@ function renderPrePyqList(key){
 }
 
 window.savePrePyqItem = function(){
+  if(!requireAuth()) return;
   const key = document.getElementById('prepyq-key').value;
   const year = document.getElementById('prepyq-year').value.trim();
   const question = document.getElementById('prepyq-q').value.trim();
@@ -7383,6 +7716,7 @@ window.savePrePyqItem = function(){
 };
 
 window.deletePrePyqItem = function(key, id){
+  if(!requireAuth()) return;
   if(!ST.chapterPrePyqs || !ST.chapterPrePyqs[key]) return;
   markItemTombstoned('pyq:' + id);
   ST.chapterPrePyqs[key] = ST.chapterPrePyqs[key].filter(x => x.id !== id);
@@ -7402,6 +7736,7 @@ window.setMainsBankSlotFilter = function(slotVal){
 };
 
 window.cycleBankPyqStatus = function(pyqId, modalKey){
+  if(!requireAuth()) return;
   if(!ST.bankPyqMeta) ST.bankPyqMeta = {};
   const cur = normalizePyqStatus((ST.bankPyqMeta[pyqId] && ST.bankPyqMeta[pyqId].status) || 'Pending');
   const next = { Pending:'Outlined', Outlined:'Written', Written:'Mastered', Mastered:'Pending' }[cur] || 'Outlined';
@@ -7413,6 +7748,7 @@ window.cycleBankPyqStatus = function(pyqId, modalKey){
 };
 
 window.toggleMainsPyqForm = function(forceShow){
+  if(!requireAuth()) return;
   const form = document.getElementById('mainspyq-add-form');
   if(!form) return;
   const show = typeof forceShow === 'boolean' ? forceShow : form.classList.contains('hidden');
@@ -7549,6 +7885,7 @@ function renderMainsPyqList(key, title){
 }
 
 window.saveMainsPyqItem = function(){
+  if(!requireAuth()) return;
   const key = document.getElementById('mainspyq-key').value;
   const year = document.getElementById('mainspyq-year').value.trim();
   const marks = document.getElementById('mainspyq-marks').value;
@@ -7570,6 +7907,7 @@ window.saveMainsPyqItem = function(){
 };
 
 window.cycleMainsPyqStatus = function(key, id){
+  if(!requireAuth()) return;
   const list = ST.chapterMainsPyqs && ST.chapterMainsPyqs[key];
   if(!list) return;
   const item = list.find(x => x.id === id);
@@ -7583,6 +7921,7 @@ window.cycleMainsPyqStatus = function(key, id){
 };
 
 window.deleteMainsPyqItem = function(key, id){
+  if(!requireAuth()) return;
   if(!ST.chapterMainsPyqs || !ST.chapterMainsPyqs[key]) return;
   markItemTombstoned('pyq:' + id);
   ST.chapterMainsPyqs[key] = ST.chapterMainsPyqs[key].filter(x => x.id !== id);
@@ -7707,6 +8046,7 @@ window.revealPracticePyq = function(ctx, id){
 };
 
 window.cycleMasterPyqStatus = function(id){
+  if(!requireAuth()) return;
   const item = PYQ_MASTER_DB.find(x => x.id === id);
   if(!item) return;
   const next = { Pending:'Outlined', Outlined:'Written', Written:'Mastered', Mastered:'Pending' }[item.status] || 'Outlined';
@@ -7728,6 +8068,7 @@ window.cycleMasterPyqStatus = function(id){
 };
 
 window.deletePyqMasterItem = function(id){
+  if(!requireAuth()) return;
   const item = PYQ_MASTER_DB.find(x => x.id === id);
   if(!item) return;
   markItemTombstoned('pyq:' + id);
@@ -7749,6 +8090,7 @@ window.deletePyqMasterItem = function(id){
 };
 
 window.openEditPyqModal = function(id){
+  if(!requireAuth()) return;
   const item = PYQ_MASTER_DB.find(x => x.id === id);
   if(!item) return;
   document.getElementById('epyq-id').value = id;
@@ -7762,6 +8104,7 @@ window.openEditPyqModal = function(id){
 };
 
 window.saveEditedPyq = function(){
+  if(!requireAuth()) return;
   const id = document.getElementById('epyq-id').value;
   const item = PYQ_MASTER_DB.find(x => x.id === id);
   if(!item) return;
@@ -7797,6 +8140,7 @@ window.saveEditedPyq = function(){
 };
 
 window.openGlobalAddPyqModal = function(ctx){
+  if(!requireAuth()) return;
   const f = PYQ_FILTERS[ctx] || {};
   const paperSel = document.getElementById('gapyq-paper');
   const papers = Object.entries(PAPER_DISPLAY_LABELS).sort(([a], [b]) => {
@@ -7851,6 +8195,7 @@ window.onGlobalAddPyqSubjectChange = function(){
 };
 
 window.saveGlobalAddPyq = function(){
+  if(!requireAuth()) return;
   const examType = document.getElementById('gapyq-exam').value;
   const secId = document.getElementById('gapyq-subject').value;
   const chapter = document.getElementById('gapyq-chapter').value;
@@ -8405,6 +8750,7 @@ window.renderTopicTestsView = function(){
 
 // ── TOPIC TEST MODAL LOGIC ──
 window.openTopicTestModal = function(key){
+  if(!requireAuth()) return;
   if(!ST.topicTests) ST.topicTests = {};
   const tData = ST.topicTests[key] || {};
   document.getElementById('ttm-key').value = key;
@@ -8450,6 +8796,7 @@ window.toggleTTTakenState = function(){
 };
 
 window.saveTopicTestRecord = function(){
+  if(!requireAuth()) return;
   const key = document.getElementById('ttm-key').value;
   if(!key) return;
   const taken = document.getElementById('ttm-taken').checked;
@@ -8488,6 +8835,7 @@ window.saveTopicTestRecord = function(){
 };
 
 window.deleteTopicTestRecord = function(){
+  if(!requireAuth()) return;
   const key = document.getElementById('ttm-key').value;
   if(!key || !ST.topicTests) return;
   delete ST.topicTests[key];
@@ -8500,6 +8848,7 @@ window.deleteTopicTestRecord = function(){
 
 // ── SUB-VIEW 2: SUBJECT SECTIONAL MOCKS ──
 window.openSubjectTestModal = function(id){
+  if(!requireAuth()) return;
   document.getElementById('stm-edit-id').value = id || '';
   document.getElementById('stm-modal-title').textContent = id ? '✏️ Edit Subject Mock Test' : '📚 Log Subject / Sectional Mock Test';
   const existing = (ST.subjectTests || []).find(x => x.id === id);
@@ -8543,6 +8892,7 @@ window.calcSubjScore = function(){
 };
 
 window.saveSubjectTestRecord = function(){
+  if(!requireAuth()) return;
   const id = document.getElementById('stm-edit-id').value;
   const subject = document.getElementById('stm-subject').value;
   const name = document.getElementById('stm-name').value.trim();
@@ -8588,6 +8938,7 @@ window.saveSubjectTestRecord = function(){
 };
 
 window.deleteSubjectTestRecord = function(){
+  if(!requireAuth()) return;
   const id = document.getElementById('stm-edit-id').value;
   if(!id || !ST.subjectTests) return;
   ST.subjectTests = ST.subjectTests.filter(x => x.id !== id);
@@ -8666,6 +9017,7 @@ window.adjustFLTMaxMarks = function(){
 };
 
 window.openFLTModal = function(id){
+  if(!requireAuth()) return;
   document.getElementById('fltm-edit-id').value = id || '';
   document.getElementById('fltm-modal-title').textContent = id ? '✏️ Edit Full-Length Mock' : '🏛️ Log Full-Length Mock Paper (FLT)';
   const existing = (ST.fltTests || []).find(x => x.id === id);
@@ -8694,6 +9046,7 @@ window.openFLTModal = function(id){
 };
 
 window.saveFLTRecord = function(){
+  if(!requireAuth()) return;
   const id = document.getElementById('fltm-edit-id').value;
   const paper = document.getElementById('fltm-paper').value;
   const series = document.getElementById('fltm-series').value.trim();
@@ -8738,6 +9091,7 @@ window.saveFLTRecord = function(){
 };
 
 window.deleteFLTRecord = function(){
+  if(!requireAuth()) return;
   const id = document.getElementById('fltm-edit-id').value;
   if(!id || !ST.fltTests) return;
   ST.fltTests = ST.fltTests.filter(x => x.id !== id);
@@ -9167,6 +9521,7 @@ function populatePdfSubjectSelects(){
 }
 
 window.handlePdfUpload = async function(files){
+  if(!requireAuth()) return;
   if(!files || !files.length) return;
   const subj = document.getElementById('pdf-upload-subj')?.value || 'general';
   const topic = document.getElementById('pdf-upload-topic')?.value.trim() || '';
@@ -9286,6 +9641,7 @@ window.renderPdfVault = function(){
 };
 
 window.togglePdfRev = function(id, revKey){
+  if(!requireAuth()) return;
   const item = (ST.pdfVault || []).find(p => p.id === id);
   if(!item) return;
   item[revKey] = !item[revKey];
@@ -9341,6 +9697,7 @@ window.closePdfViewer = function(){
 };
 
 window.deletePdfItem = async function(id){
+  if(!requireAuth()) return;
   ST.pdfVault = (ST.pdfVault || []).filter(p => p.id !== id);
   saveState();
   await deletePdfBlob(id);
@@ -9350,6 +9707,7 @@ window.deletePdfItem = async function(id){
 
 let editingNoteId = null;
 window.openNoteModal = function(note){
+  if(!requireAuth()) return;
   editingNoteId = note ? note.id : null;
   document.getElementById('note-title').value = note ? (note.title || '') : '';
   document.getElementById('note-topic').value = note ? (note.topic || '') : '';
@@ -9362,6 +9720,7 @@ window.openNoteModal = function(note){
   openModal('note-modal');
 };
 window.editNote = function(id){
+  if(!requireAuth()) return;
   const n = (ST.notes || []).find(x => x.id === id);
   if(n) window.openNoteModal(n);
 };
@@ -9443,7 +9802,7 @@ function renderNotes(){
   }
 }
 
-window.deleteNote=(id)=>{ markItemTombstoned('note:' + id); ST.notes=(ST.notes||[]).filter(n=>n.id!==id); saveState(); renderNotes(); showToast('🗑 Note deleted'); };
+window.deleteNote=(id)=>{ if(!requireAuth()) return; markItemTombstoned('note:' + id); ST.notes=(ST.notes||[]).filter(n=>n.id!==id); saveState(); renderNotes(); showToast('🗑 Note deleted'); };
 document.getElementById('note-search').addEventListener('input',renderNotes);
 
 // ═══════════════════════════════════════════
@@ -9497,6 +9856,7 @@ function renderSettings(){
 }
 
 window.toggleRotationDay = function(day, subj){
+  if(!requireAuth()) return;
   if(!ST.settings.weeklyRotation) ST.settings.weeklyRotation = {};
   if(!ST.settings.weeklyRotation[day]) ST.settings.weeklyRotation[day] = [];
   const idx = ST.settings.weeklyRotation[day].indexOf(subj);
@@ -9507,12 +9867,14 @@ window.toggleRotationDay = function(day, subj){
 };
 
 window.openSettingsModal = function(){
+  if(!requireAuth()) return;
   renderSettings();
   openModal('settings-modal');
   if(typeof window.refreshLucideIcons === 'function') window.refreshLucideIcons();
 };
 
 window.saveSettings = function(){
+  if(!requireAuth()) return;
   const nameEl   = document.getElementById('set-name');
   const userEl   = document.getElementById('set-username');
   const examEl   = document.getElementById('set-exam-date');
@@ -9555,6 +9917,7 @@ window.saveSettings = function(){
 };
 
 window.resetAllData = function(){
+  if(!requireAuth()) return;
   if(!confirm('⚠️ This will delete ALL data. Are you absolutely sure?')) return;
   if(!confirm('This is irreversible. Last chance!')) return;
   localStorage.removeItem(SK);
@@ -9586,6 +9949,7 @@ window.exportBackupJson = function(){
 };
 
 window.importBackupJson = function(file){
+  if(!requireAuth()) return;
   if(!file) return;
   const reader = new FileReader();
   reader.onload = e => {
@@ -9638,7 +10002,7 @@ const rdb = document.getElementById('reset-data-btn');
 if(rdb) rdb.addEventListener('click', window.resetAllData);
 
 // Add subject modal
-document.getElementById('open-add-subject-btn').addEventListener('click',()=>{ openModal('add-subject-modal'); });
+document.getElementById('open-add-subject-btn').addEventListener('click',()=>{ if(!requireAuth()) return; openModal('add-subject-modal'); });
 let newSubjColor='#6366f1';
 document.querySelectorAll('.color-opt').forEach(el=>{ el.addEventListener('click',()=>{ document.querySelectorAll('.color-opt').forEach(o=>o.style.borderColor='transparent'); el.style.borderColor=el.dataset.c; newSubjColor=el.dataset.c; }); });
 document.getElementById('save-new-subject-btn').addEventListener('click',()=>{
@@ -9647,7 +10011,7 @@ document.getElementById('save-new-subject-btn').addEventListener('click',()=>{
   ST.customSubjects.push({ id, name, icon:document.getElementById('new-subj-icon').value||'📚', color:newSubjColor, paper:document.getElementById('new-subj-paper').value, dailyTarget:parseFloat(document.getElementById('new-subj-target').value)||1, custom:true });
   saveState(); closeModal('add-subject-modal'); renderSettings();
 });
-window.deleteCustomSubj=(id)=>{ if(!confirm('Remove?'))return; ST.customSubjects=ST.customSubjects.filter(s=>s.id!==id); saveState(); renderSettings(); };
+window.deleteCustomSubj=(id)=>{ if(!requireAuth()) return; if(!confirm('Remove?'))return; ST.customSubjects=ST.customSubjects.filter(s=>s.id!==id); saveState(); renderSettings(); };
 
 // ═══════════════════════════════════════════
 //  HINDU EDITORIAL VOCAB ENGINE  (fixed v2)
@@ -9903,6 +10267,7 @@ window.renderLexiconCategoryPills = function(){
 };
 
 window.startRenameLexiconCategory = function(id){
+  if(!requireAuth()) return;
   _hvEditingCatId = id;
   _hvAddingCat = false;
   window.renderLexiconCategoryPills();
@@ -9918,6 +10283,7 @@ window.cancelLexiconCategoryRename = function(){
 };
 
 window.saveLexiconCategoryRename = function(id){
+  if(!requireAuth()) return;
   const inp = document.getElementById('hv-edit-cat-inp');
   const nextLabel = (inp ? inp.value : '').trim();
   if(!nextLabel){ showToast('Filter name cannot be empty', true); return; }
@@ -9935,6 +10301,7 @@ window.saveLexiconCategoryRename = function(id){
 };
 
 window.deleteLexiconCategory = function(id){
+  if(!requireAuth()) return;
   markItemTombstoned('lexcat:' + id);
   ST.lexiconCategories = getLexiconCategories().filter(c => c.id !== id);
   if(hvEntryTypeFilter === id) hvEntryTypeFilter = 'all';
@@ -9946,6 +10313,7 @@ window.deleteLexiconCategory = function(id){
 };
 
 window.toggleAddLexiconCategory = function(forceShow){
+  if(!requireAuth()) return;
   _hvAddingCat = typeof forceShow === 'boolean' ? forceShow : !_hvAddingCat;
   _hvEditingCatId = null;
   window.renderLexiconCategoryPills();
@@ -9955,6 +10323,7 @@ window.toggleAddLexiconCategory = function(forceShow){
 };
 
 window.confirmAddLexiconCategory = function(){
+  if(!requireAuth()) return;
   const inp = document.getElementById('hv-new-cat-inp');
   const label = (inp ? inp.value : '').trim();
   if(!label){ showToast('Enter a filter name', true); return; }
@@ -9979,11 +10348,13 @@ window.hvSetEntryType = function(etype){
 
 /* ── All action fns on window so onclick="" works in iframe ── */
 window.vcDelete = function(id){
+  if(!requireAuth()) return;
   markItemTombstoned('vocab:' + id);
   ST.vocab = (ST.vocab||[]).filter(v=>v.id!==id);
   saveState(); renderHindu();
 };
 window.vcCycleStatus = function(id){
+  if(!requireAuth()) return;
   const i=(ST.vocab||[]).findIndex(v=>v.id===id); if(i<0) return;
   const cur = normalizeVocabStatus(ST.vocab[i].status);
   ST.vocab[i].status = NEXT_STATUS[cur]||'review';
@@ -10015,6 +10386,7 @@ function populateVocabChapterSelect(selectedId=''){
 }
 
 window.vcEdit = function(id){
+  if(!requireAuth()) return;
   const raw=(ST.vocab||[]).find(x=>x.id===id); if(!raw) return;
   const v = normalizeVocabEntry(raw);
   populateVocabSubjectControls();
@@ -10234,6 +10606,7 @@ function buildVocabCard(raw){
 
 /* ── OPEN ADD modal ── */
 window.vcOpenAddModal = function(){
+  if(!requireAuth()) return;
   populateVocabSubjectControls();
   document.getElementById('vc-edit-id').value  ='';
   document.getElementById('vc-word').value     ='';
@@ -10259,11 +10632,13 @@ window.vcOpenAddModal = function(){
 
 /* ── BULK QUICK-IMPORT ── */
 window.openVocabBulkImportModal = function(){
+  if(!requireAuth()) return;
   document.getElementById('vc-bulk-input').value = '';
   openModal('vocab-bulk-modal');
 };
 
 window.runVocabBulkImport = function(){
+  if(!requireAuth()) return;
   const raw = (document.getElementById('vc-bulk-input')?.value || '').trim();
   if(!raw){ showToast('Paste JSON or pipe-separated entries first', true); return; }
   if(!ST.vocab) ST.vocab = [];
@@ -10870,7 +11245,7 @@ function setCloudPillState(state, customText){
   const emailPrefix = email.includes('@') ? email.split('@')[0] : email;
   const displayHandle = profileUser || profileFull || emailPrefix;
   const styles = {
-    logged_out: { dot:'👤', label:'Account',    bg:'transparent',              col:'var(--foreground)', brd:'var(--card-border)' },
+    logged_out: { dot:'👤', label:'Sign In',    bg:'transparent',              col:'var(--foreground)', brd:'var(--card-border)' },
     syncing:    { dot:'🟡', label:'Syncing...', bg:'rgba(245,158,11,0.16)',   col:'#fbbf24',           brd:'rgba(245,158,11,0.38)' },
     synced:     { dot:'🟢', label:'Synced',     bg:'rgba(34,197,94,0.16)',    col:'#4ade80',           brd:'rgba(34,197,94,0.38)' },
     error:      { dot:'🔴', label:'Sync Error', bg:'rgba(239,68,68,0.16)',    col:'#fca5a5',           brd:'rgba(239,68,68,0.38)' },
@@ -10885,7 +11260,7 @@ function setCloudPillState(state, customText){
     pill.title = `${profileFull ? profileFull + ' • ' : ''}${email} • ${s.label}`;
   } else {
     pill.textContent = `${s.dot} ${s.label}`;
-    pill.title = 'UPSC Cloud Sync & Account';
+    pill.title = 'Exploring as Guest — Sign in to save your progress';
   }
   pill.style.background = s.bg;
   pill.style.color = s.col;
@@ -10898,6 +11273,11 @@ window.addEventListener('resize', () => {
 function updateCloudModalUi(){
   const authPanel = document.getElementById('cs-auth-panel');
   const accPanel = document.getElementById('cs-account-panel');
+  const adminBtn = document.getElementById('cs-admin-publish-btn');
+  const adminHdrBtn = document.getElementById('admin-publish-hdr-btn');
+  const isAdmin = typeof window.isAdminMasterUser === 'function' && window.isAdminMasterUser();
+  if(adminBtn) adminBtn.style.display = isAdmin ? 'flex' : 'none';
+  if(adminHdrBtn) adminHdrBtn.style.display = isAdmin ? 'inline-flex' : 'none';
   const cfg = getSupabaseConfig();
   const urlInp = document.getElementById('cs-cfg-url');
   const keyInp = document.getElementById('cs-cfg-key');
@@ -11074,6 +11454,7 @@ function applyCloudAppState(cloudState, cloudUpdatedAt){
   writeStateMirror();
   writeSyncGuard();
   if(typeof window.applyAppTheme === 'function') window.applyAppTheme((ST.settings && ST.settings.theme) || 'dark');
+  if(typeof window.applyDeskClockState === 'function') window.applyDeskClockState();
   renderHeader();
   renderDashboard();
   if(typeof window.renderRecallTicker === 'function') window.renderRecallTicker();
@@ -11148,6 +11529,249 @@ window.pullCloudBackup = async function(isAuto = false){
   }
 };
 
+function buildMasterCatalogSnapshot(){
+  const cleanSyllabus = {};
+  if(ST.syllabus && typeof ST.syllabus === 'object'){
+    Object.entries(ST.syllabus).forEach(([paper, subjs]) => {
+      if(!subjs || typeof subjs !== 'object') return;
+      cleanSyllabus[paper] = {};
+      Object.entries(subjs).forEach(([subj, topics]) => {
+        if(!Array.isArray(topics)) return;
+        cleanSyllabus[paper][subj] = topics.map(t => ({
+          id: t.id,
+          name: t.name,
+          isDefault: !!t.isDefault,
+          status: 'Not Started',
+          notesStatus: 'No Notes',
+          prePyq: false,
+          mainsPyq: false,
+          revisions: 0,
+          lastStudied: null
+        }));
+      });
+    });
+  }
+  const cleanVocab = Array.isArray(ST.vocabList)
+    ? ST.vocabList.map(v => ({ ...JSON.parse(JSON.stringify(v)), mastery: 'New' }))
+    : [];
+  const rt = ST.recallTicker && typeof ST.recallTicker === 'object' ? ST.recallTicker : {};
+  return {
+    publishedAt: Date.now(),
+    syllabus: cleanSyllabus,
+    syllabusSections: JSON.parse(JSON.stringify(ST.syllabusSections || {})),
+    customPyqBank: JSON.parse(JSON.stringify(ST.customPyqBank || [])),
+    pyqs: JSON.parse(JSON.stringify(ST.pyqs || [])),
+    vocabList: cleanVocab,
+    lexiconCategories: JSON.parse(JSON.stringify(ST.lexiconCategories || [])),
+    recallTickerDefaults: {
+      customItems: JSON.parse(JSON.stringify(rt.customItems || [])),
+      speedSec: rt.speedSec || 80,
+      accent: rt.accent || 'indigo',
+      textColor: rt.textColor || 'gradient',
+      textSize: rt.textSize || 'normal',
+      showSubject: rt.showSubject !== false
+    },
+    deletedSyllabusSections: [...(ST.deletedSyllabusSections || [])],
+    deletedSyllabusTopics: JSON.parse(JSON.stringify(ST.deletedSyllabusTopics || {})),
+    deletedBankPyqIds: [...(ST.deletedBankPyqIds || [])],
+    _deletedIds: [...(ST._deletedIds || [])]
+  };
+}
+
+window.publishMasterCatalog = async function(){
+  if(!window.isAdminMasterUser()){
+    showToast('🔒 Only Admin (whoisdharm@gmail.com) can publish Master Content.', true);
+    return;
+  }
+  if(!_sbClient){
+    showToast('Supabase client not initialized.', true);
+    return;
+  }
+  setCloudPillState('syncing');
+  try {
+    const catalog = buildMasterCatalogSnapshot();
+    const nowIso = new Date().toISOString();
+    const { error } = await _sbClient
+      .from('master_catalog')
+      .upsert({
+        id: 'live_master',
+        catalog,
+        updated_at: nowIso,
+        updated_by: _sbUser.email
+      }, { onConflict: 'id' });
+    if(error){
+      setCloudPillState('error');
+      showToast(`Master publish failed: ${error.message}. Run the updated SQL in Config if needed.`, true);
+      return;
+    }
+    _systemBypassAuth = true;
+    try {
+      ST._masterAppliedAt = catalog.publishedAt;
+      saveState(true);
+    } finally {
+      _systemBypassAuth = false;
+    }
+    setCloudPillState('synced');
+    showToast('👑 Master Content published live for all users!');
+  } catch(e){
+    setCloudPillState('error');
+    showToast(`Master publish error: ${e.message}`, true);
+  }
+};
+
+async function fetchLiveMasterCatalog(){
+  if(!_sbClient) return null;
+  try {
+    const { data, error } = await _sbClient
+      .from('master_catalog')
+      .select('catalog, updated_at')
+      .eq('id', 'live_master')
+      .maybeSingle();
+    if(error || !data || !data.catalog) return null;
+    return data.catalog;
+  } catch(e){
+    return null;
+  }
+}
+
+function mergeNewMasterItemsNonDestructively(catalog, isBrandNewUser){
+  if(!catalog || typeof catalog !== 'object') return false;
+  let changed = false;
+  _systemBypassAuth = true;
+  try {
+    if(isBrandNewUser){
+      if(catalog.syllabus) ST.syllabus = JSON.parse(JSON.stringify(catalog.syllabus));
+      if(catalog.syllabusSections) ST.syllabusSections = JSON.parse(JSON.stringify(catalog.syllabusSections));
+      if(Array.isArray(catalog.customPyqBank)) ST.customPyqBank = JSON.parse(JSON.stringify(catalog.customPyqBank));
+      if(Array.isArray(catalog.pyqs)) ST.pyqs = JSON.parse(JSON.stringify(catalog.pyqs));
+      if(Array.isArray(catalog.vocabList)) ST.vocabList = JSON.parse(JSON.stringify(catalog.vocabList));
+      if(Array.isArray(catalog.lexiconCategories)) ST.lexiconCategories = JSON.parse(JSON.stringify(catalog.lexiconCategories));
+      if(Array.isArray(catalog.deletedSyllabusSections)) ST.deletedSyllabusSections = [...catalog.deletedSyllabusSections];
+      if(catalog.deletedSyllabusTopics) ST.deletedSyllabusTopics = JSON.parse(JSON.stringify(catalog.deletedSyllabusTopics));
+      if(Array.isArray(catalog.deletedBankPyqIds)) ST.deletedBankPyqIds = [...catalog.deletedBankPyqIds];
+      if(Array.isArray(catalog._deletedIds)) ST._deletedIds = Array.from(new Set([...(ST._deletedIds || []), ...catalog._deletedIds]));
+      if(catalog.recallTickerDefaults && typeof catalog.recallTickerDefaults === 'object'){
+        ST.recallTicker = Object.assign({}, ST.recallTicker || {}, JSON.parse(JSON.stringify(catalog.recallTickerDefaults)));
+      }
+      ST._masterAppliedAt = catalog.publishedAt || Date.now();
+      ST._initialized = true;
+      ST._seeded = true;
+      changed = true;
+    } else {
+      // Existing user: ONLY merge newly added Master items whose IDs are NOT in user's tombstones/deletions
+      if(catalog.syllabus && typeof catalog.syllabus === 'object'){
+        if(!ST.syllabus) ST.syllabus = {};
+        Object.entries(catalog.syllabus).forEach(([paper, subjs]) => {
+          if(isScopeCleared('syll_paper:' + paper) || !subjs || typeof subjs !== 'object') return;
+          if(!ST.syllabus[paper]) ST.syllabus[paper] = {};
+          Object.entries(subjs).forEach(([subj, topics]) => {
+            if(isScopeCleared('syll_subj:' + paper + '::' + subj) || !Array.isArray(topics)) return;
+            if(!Array.isArray(ST.syllabus[paper][subj])) ST.syllabus[paper][subj] = [];
+            const existingIds = new Set(ST.syllabus[paper][subj].map(t => String(t.id)));
+            const delTopicList = (ST.deletedSyllabusTopics && ST.deletedSyllabusTopics[paper + '::' + subj]) || [];
+            topics.forEach(t => {
+              const tid = String(t.id);
+              if(existingIds.has(tid)) return;
+              if(delTopicList.includes(t.id) || delTopicList.includes(tid) || isTombstoned('syll_topic:' + tid) || isTombstoned(tid)) return;
+              ST.syllabus[paper][subj].push(JSON.parse(JSON.stringify(t)));
+              existingIds.add(tid);
+              changed = true;
+            });
+          });
+        });
+      }
+      if(Array.isArray(catalog.vocabList)){
+        if(!Array.isArray(ST.vocabList)) ST.vocabList = [];
+        const existingVocab = new Set(ST.vocabList.map(v => String(v.id)));
+        catalog.vocabList.forEach(v => {
+          const vid = String(v.id);
+          if(existingVocab.has(vid)) return;
+          if(isTombstoned('vocab:' + vid) || isTombstoned(vid)) return;
+          ST.vocabList.push(JSON.parse(JSON.stringify(v)));
+          existingVocab.add(vid);
+          changed = true;
+        });
+      }
+      if(Array.isArray(catalog.lexiconCategories)){
+        if(!Array.isArray(ST.lexiconCategories)) ST.lexiconCategories = [];
+        const existingCats = new Set(ST.lexiconCategories.map(c => String(c.id)));
+        catalog.lexiconCategories.forEach(c => {
+          const cid = String(c.id);
+          if(existingCats.has(cid)) return;
+          if(isTombstoned('lexcat:' + cid) || isTombstoned(cid)) return;
+          ST.lexiconCategories.push(JSON.parse(JSON.stringify(c)));
+          existingCats.add(cid);
+          changed = true;
+        });
+      }
+      if(Array.isArray(catalog.customPyqBank)){
+        if(!Array.isArray(ST.customPyqBank)) ST.customPyqBank = [];
+        const existingBank = new Set(ST.customPyqBank.map(p => String(p.id)));
+        const delBank = new Set((ST.deletedBankPyqIds || []).map(String));
+        catalog.customPyqBank.forEach(p => {
+          const pid = String(p.id);
+          if(existingBank.has(pid) || delBank.has(pid) || isTombstoned('bankpyq:' + pid) || isTombstoned(pid)) return;
+          ST.customPyqBank.push(JSON.parse(JSON.stringify(p)));
+          existingBank.add(pid);
+          changed = true;
+        });
+      }
+      if(Array.isArray(catalog.pyqs)){
+        if(!Array.isArray(ST.pyqs)) ST.pyqs = [];
+        const existingPyqs = new Set(ST.pyqs.map(p => String(p.id)));
+        catalog.pyqs.forEach(p => {
+          const pid = String(p.id);
+          if(existingPyqs.has(pid) || isTombstoned('pyq:' + pid) || isTombstoned(pid)) return;
+          ST.pyqs.push(JSON.parse(JSON.stringify(p)));
+          existingPyqs.add(pid);
+          changed = true;
+        });
+      }
+      ST._masterAppliedAt = catalog.publishedAt || Date.now();
+    }
+    initSyllabusCatalog();
+    enforceAllTombstonesAndClearedScopes();
+    rebuildPyqMasterDb();
+    if(_sbUser && changed){
+      saveState(true);
+      writeStateMirror();
+      writeSyncGuard();
+    }
+    if(changed){
+      renderHeader();
+      renderDashboard();
+      if(typeof window.renderRecallTicker === 'function') window.renderRecallTicker();
+      if(typeof renderPlanner === 'function') renderPlanner();
+      if(typeof renderSyllabus === 'function') renderSyllabus();
+      if(typeof renderTestsHub === 'function') renderTestsHub();
+      if(typeof renderNotes === 'function') renderNotes();
+      if(typeof renderHindu === 'function') renderHindu();
+    }
+  } finally {
+    _systemBypassAuth = false;
+  }
+  return changed;
+}
+
+(function installGuestReadOnlyGuard(){
+  if(window._guestReadOnlyGuardInstalled) return;
+  window._guestReadOnlyGuardInstalled = true;
+  document.addEventListener('submit', (e) => {
+    if(_sbUser || _systemBypassAuth) return;
+    if(e.target && e.target.closest('#cloud-sync-modal')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    window.openGuestAuthGateModal();
+  }, true);
+  document.addEventListener('dragstart', (e) => {
+    if(_sbUser || _systemBypassAuth) return;
+    if(e.target && e.target.closest && e.target.closest('[draggable="true"]')){
+      e.preventDefault();
+      window.openGuestAuthGateModal();
+    }
+  }, true);
+})();
+
 async function syncWithCloudOnStart(){
   if(!_sbClient || !_sbUser) return;
   setCloudPillState('syncing');
@@ -11161,17 +11785,46 @@ async function syncWithCloudOnStart(){
       setCloudPillState('error');
       return;
     }
+    const masterCatalog = await fetchLiveMasterCatalog();
+    if(!data || !data.app_state){
+      // Brand-new user: initialize from Master Catalog (if published) and save to their isolated user_backups
+      if(masterCatalog){
+        mergeNewMasterItemsNonDestructively(masterCatalog, true);
+      }
+      await window.pushCloudBackup(true);
+      updateCloudModalUi();
+      return;
+    }
     const localTs = toEpochMs(ST.updated_at) || ST._updatedAtMs || 0;
     const cloudTs = data && data.updated_at ? (new Date(data.updated_at).getTime() || 0) : 0;
-    if(ST._dirtyLocal || localTs > cloudTs || !data){
+    if(ST._dirtyLocal || localTs > cloudTs){
+      if(masterCatalog && (!ST._masterAppliedAt || masterCatalog.publishedAt > ST._masterAppliedAt)){
+        mergeNewMasterItemsNonDestructively(masterCatalog, false);
+      }
       await window.pushCloudBackup(true);
     } else if(data && data.app_state && cloudTs > localTs){
       applyCloudAppState(data.app_state, data.updated_at);
-      setCloudPillState('synced');
+      let mergedMaster = false;
+      if(masterCatalog && (!ST._masterAppliedAt || masterCatalog.publishedAt > ST._masterAppliedAt)){
+        mergedMaster = mergeNewMasterItemsNonDestructively(masterCatalog, false);
+      }
+      if(mergedMaster){
+        await window.pushCloudBackup(true);
+      } else {
+        setCloudPillState('synced');
+      }
       updateCloudModalUi();
       showToast('☁️ Loaded newer backup from Cloud!');
     } else {
-      setCloudPillState('synced');
+      let mergedMaster = false;
+      if(masterCatalog && (!ST._masterAppliedAt || masterCatalog.publishedAt > ST._masterAppliedAt)){
+        mergedMaster = mergeNewMasterItemsNonDestructively(masterCatalog, false);
+      }
+      if(mergedMaster){
+        await window.pushCloudBackup(true);
+      } else {
+        setCloudPillState('synced');
+      }
       updateCloudModalUi();
     }
   } catch(e){
@@ -11190,6 +11843,10 @@ async function initCloudSyncSession(){
       await syncWithCloudOnStart();
     } else {
       setCloudPillState('logged_out');
+      const masterCatalog = await fetchLiveMasterCatalog();
+      if(masterCatalog){
+        mergeNewMasterItemsNonDestructively(masterCatalog, true);
+      }
     }
   } catch(e){
     setCloudPillState('offline');
@@ -11260,6 +11917,7 @@ async function bootstrapIndexedDbAndCloud(){
 
   if(typeof autoCheckAndPopulateDate === 'function') autoCheckAndPopulateDate();
   if(typeof window.applyAppTheme === 'function') window.applyAppTheme((ST.settings && ST.settings.theme) || 'dark');
+  if(typeof window.applyDeskClockState === 'function') window.applyDeskClockState();
   if(typeof renderHeader === 'function') renderHeader();
   if(typeof renderDashboard === 'function') renderDashboard();
   if(typeof window.renderRecallTicker === 'function') window.renderRecallTicker();
@@ -11290,12 +11948,250 @@ window.toggleAppTheme = function(){
 
 window.applyAppTheme((ST.settings && ST.settings.theme) || 'dark');
 
+/* ── 7 Full-Display Laptop Screensaver & Desktop Widget Themes (60fps rAF) ── */
+const WATCH_THEMES = [
+  {
+    id:'fliqlo-2card', name:'Fliqlo Giant Laptop Flip-Clock', kind:'fliqlo-2'
+  },
+  {
+    id:'flip-3card', name:'3-Card Full-Screen Flip-Clock', kind:'flip-3'
+  },
+  {
+    id:'retro-green-led', name:'Retro Green 7-Segment LED Screensaver', kind:'green-led'
+  },
+  {
+    id:'oled-prelims', name:'Ultra-Clean OLED Giant Digital + Prelims Pulse', kind:'oled-prelims'
+  },
+  {
+    id:'quartz-black', name:'Quartz Black Desktop RoundClock', kind:'analog',
+    bezStops:['#27272a','#18181b','#09090b'],
+    dialStops:['#050505','#000000','#000000'],
+    numColor:'#ffffff', tickHour:'#ffffff', tickMin:'rgba(255,255,255,0.82)',
+    trackOuter:'rgba(255,255,255,0.12)',
+    hrColor:'#a855f7', minColor:'#9333ea', secColor:'#ef4444',
+    capOuter:'#9333ea', capInner:'#ef4444',
+    sub:'QUARTZ', subColor:'rgba(255,255,255,0.58)', showDateBox:false
+  },
+  {
+    id:'classic-white', name:'Classic White Studio RoundClock', kind:'analog',
+    bezStops:['#3f3f46','#27272a','#18181b'],
+    dialStops:['#ffffff','#ffffff','#f8fafc'],
+    numColor:'#111827', tickHour:'#111827', tickMin:'#18181b',
+    trackOuter:'rgba(17,24,39,0.14)',
+    hrColor:'#111827', minColor:'#111827', secColor:'#dc2626',
+    capOuter:'#dc2626', capInner:'#dc2626',
+    sub:'', subColor:'transparent', showDateBox:false
+  },
+  {
+    id:'neon-pink-cyan', name:'Neon Pink & Cyan Cyber RoundClock', kind:'analog',
+    bezStops:['#ec4899','#831843','#ec4899'],
+    dialStops:['#030305','#000000','#000000'],
+    numColor:'#ffffff', tickHour:'#ec4899', tickMin:'#ec4899',
+    trackOuter:'rgba(236,72,153,0.35)',
+    hrColor:'#ec4899', minColor:'#ec4899', secColor:'#22d3ee',
+    capOuter:'#ec4899', capInner:'#22d3ee',
+    sub:'', subColor:'transparent', showDateBox:true, glowNeon:true
+  }
+];
+
+function getActiveWatchTheme(){
+  const id = (ST && ST.watchTheme) || 'fliqlo-2card';
+  return WATCH_THEMES.find(t => t.id === id) || WATCH_THEMES[0];
+}
+
+function renderRoundClockNumeralsSvg(t){
+  let out = '';
+  for(let i = 1; i <= 12; i++){
+    const ang = (i * 30 - 90) * Math.PI / 180;
+    const r = 64.5;
+    const x = (100 + r * Math.cos(ang)).toFixed(2);
+    const y = (100 + r * Math.sin(ang)).toFixed(2);
+    out += `<text x="${x}" y="${y}" font-size="14.5" font-weight="700" fill="${t.numColor}">${i}</text>`;
+  }
+  return out;
+}
+
+function buildRoundClockHandsSvg(t){
+  const hrG = document.getElementById('dc-clk-hour');
+  const minG = document.getElementById('dc-clk-min');
+  const secG = document.getElementById('dc-clk-sec');
+  if(!hrG || !minG || !secG) return;
+  const glow = t.glowNeon ? ' style="filter:drop-shadow(0 0 4px rgba(236,72,153,0.85))"' : '';
+  const secGlow = t.glowNeon ? ' style="filter:drop-shadow(0 0 4px rgba(34,211,238,0.85))"' : '';
+  hrG.innerHTML = `<polygon points="100,45 103.8,95 102.5,112 97.5,112 96.2,95" fill="${t.hrColor}"${glow}/>`;
+  minG.innerHTML = `<polygon points="100,22 102.8,95 102,114 98,114 97.2,95" fill="${t.minColor}"${glow}/>`;
+  secG.innerHTML = `<line x1="100" y1="119" x2="100" y2="18" stroke="${t.secColor}" stroke-width="1.35" stroke-linecap="round"${secGlow}/><circle cx="100" cy="113" r="2.2" fill="${t.secColor}"/>`;
+}
+
+function renderWatchThemeVisuals(){
+  const t = getActiveWatchTheme();
+  const idx = WATCH_THEMES.indexOf(t);
+  const lbl = document.getElementById('dc-theme-label');
+  if(lbl) lbl.textContent = `${t.name} (${idx + 1}/${WATCH_THEMES.length})`;
+
+  // 1. Header Clean Widget (#hdr-analog-clock)
+  const hdrSvg = document.getElementById('hdr-analog-clock');
+  if(hdrSvg){
+    if(t.kind === 'analog'){
+      let hdrTicks = '';
+      for(let i = 0; i < 12; i++){
+        const isCard = i % 3 === 0;
+        hdrTicks += `<line x1="32" y1="6.5" x2="32" y2="${isCard ? 11.5 : 9.5}" stroke="${t.tickHour}" stroke-width="${isCard ? 1.8 : 1.1}" stroke-linecap="round" transform="rotate(${i * 30} 32 32)"/>`;
+      }
+      hdrSvg.innerHTML = `
+        <defs>
+          <linearGradient id="clk-bezel-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${t.bezStops[0]}"/>
+            <stop offset="50%" stop-color="${t.bezStops[1]}"/>
+            <stop offset="100%" stop-color="${t.bezStops[2]}"/>
+          </linearGradient>
+          <radialGradient id="clk-dial-grad" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="${t.dialStops[0]}"/>
+            <stop offset="100%" stop-color="${t.dialStops[2]}"/>
+          </radialGradient>
+        </defs>
+        <circle cx="32" cy="32" r="29.5" fill="url(#clk-dial-grad)" stroke="url(#clk-bezel-grad)" stroke-width="2.8"/>
+        <g>${hdrTicks}</g>
+        <line id="clk-hour" x1="32" y1="34" x2="32" y2="18.5" stroke="${t.hrColor}" stroke-width="2.4" stroke-linecap="round"/>
+        <line id="clk-min" x1="32" y1="35" x2="32" y2="12" stroke="${t.minColor}" stroke-width="1.8" stroke-linecap="round"/>
+        <line id="clk-sec" x1="32" y1="37" x2="32" y2="10" stroke="${t.secColor}" stroke-width="1.1" stroke-linecap="round"/>
+        <circle cx="32" cy="32" r="2.2" fill="${t.capInner}"/>
+      `;
+    } else if(t.kind === 'fliqlo-2' || t.kind === 'flip-3'){
+      hdrSvg.innerHTML = `
+        <rect x="3" y="12" width="58" height="40" rx="8" fill="#1c1c1e" stroke="#3f3f46" stroke-width="1.8"/>
+        <rect x="7" y="18" width="23" height="28" rx="4" fill="#09090b" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+        <rect x="34" y="18" width="23" height="28" rx="4" fill="#09090b" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+        <line x1="7" y1="32" x2="57" y2="32" stroke="#000" stroke-width="1.2"/>
+        <text id="hdr-flip-h" x="18.5" y="36" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#f8fafc">--</text>
+        <text id="hdr-flip-m" x="45.5" y="36" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#f8fafc">--</text>
+      `;
+    } else if(t.kind === 'oled-prelims'){
+      hdrSvg.innerHTML = `
+        <circle cx="32" cy="32" r="29.5" fill="#000000" stroke="#1e293b" stroke-width="2"/>
+        <circle id="hdr-oled-ring" cx="32" cy="32" r="26" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="163.36" stroke-dashoffset="0" transform="rotate(-90 32 32)"/>
+        <text id="hdr-oled-hm" x="32" y="31.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="300" fill="#f8fafc">--:--</text>
+        <text id="hdr-oled-s" x="32" y="42" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.5" font-weight="700" fill="#fbbf24">:00</text>
+      `;
+    } else {
+      hdrSvg.innerHTML = `
+        <rect x="3" y="12" width="58" height="40" rx="8" fill="#000000" stroke="rgba(34,197,94,0.5)" stroke-width="1.8"/>
+        <text id="hdr-led-hm" x="32" y="33" text-anchor="middle" font-family="monospace" font-size="12" font-weight="800" fill="#22c55e">--:--</text>
+        <text id="hdr-led-s" x="32" y="45" text-anchor="middle" font-family="monospace" font-size="6.5" font-weight="700" fill="#4ade80">:00</text>
+      `;
+    }
+  }
+
+  // 2. Full-Screen Desktop Widget / Screensaver Stage
+  const dcSvg = document.getElementById('dc-analog-clock');
+  const dcDig = document.getElementById('dc-digital-watch');
+  if(!dcSvg || !dcDig) return;
+
+  if(t.kind === 'analog'){
+    dcSvg.style.display = 'block';
+    dcDig.style.display = 'none';
+    for(let i = 0; i < 3; i++){
+      const bs = document.getElementById(`dc-bez-s${i}`);
+      if(bs) bs.setAttribute('stop-color', t.bezStops[i]);
+      const ds = document.getElementById(`dc-dial-s${i}`);
+      if(ds) ds.setAttribute('stop-color', t.dialStops[i]);
+    }
+    const trO = document.getElementById('dc-track-outer');
+    if(trO) trO.setAttribute('stroke', t.trackOuter);
+
+    const ticksG = document.getElementById('dc-ticks');
+    if(ticksG){
+      let s = '';
+      for(let i = 0; i < 60; i++){
+        const isH = i % 5 === 0;
+        const r1 = isH ? 79 : 82.5;
+        const r2 = 88;
+        const col = isH ? t.tickHour : t.tickMin;
+        const w = isH ? '2' : '0.9';
+        s += `<line x1="100" y1="${100 - r2}" x2="100" y2="${100 - r1}" stroke="${col}" stroke-width="${w}" stroke-linecap="butt" transform="rotate(${i * 6} 100 100)"/>`;
+      }
+      ticksG.innerHTML = s;
+    }
+    const numsG = document.getElementById('dc-numerals');
+    if(numsG) numsG.innerHTML = renderRoundClockNumeralsSvg(t);
+
+    const db = document.getElementById('dc-date-box');
+    if(db) db.style.display = t.showDateBox ? 'block' : 'none';
+
+    const sb = document.getElementById('dc-dial-sub');
+    if(sb){ sb.textContent = t.sub || ''; sb.setAttribute('fill', t.subColor); }
+
+    buildRoundClockHandsSvg(t);
+    const po = document.getElementById('dc-pinion-outer');
+    const pi = document.getElementById('dc-pinion-inner');
+    if(po) po.setAttribute('fill', t.capOuter);
+    if(pi) pi.setAttribute('fill', t.capInner);
+  } else {
+    dcSvg.style.display = 'none';
+    dcDig.style.display = 'flex';
+    if(t.kind === 'fliqlo-2'){
+      dcDig.innerHTML = `
+        <div class="dc-fliqlo-2-wrap">
+          <div class="dc-fliqlo-2-card"><span class="dc-fliqlo-ampm" id="dc-flq-ampm">AM</span><span id="dc-flq-h">--</span></div>
+          <div class="dc-fliqlo-2-card"><span id="dc-flq-m">--</span></div>
+        </div>
+      `;
+    } else if(t.kind === 'flip-3'){
+      dcDig.innerHTML = `
+        <div class="dc-flip-3-wrap">
+          <div class="dc-flip-3-col">
+            <div class="dc-flip-3-card" id="dc-fl3-h">--</div>
+            <div class="dc-flip-caption">HOURS</div>
+          </div>
+          <div class="dc-flip-3-col">
+            <div class="dc-flip-3-card" id="dc-fl3-m">--</div>
+            <div class="dc-flip-caption">MINUTES</div>
+          </div>
+          <div class="dc-flip-3-col">
+            <div class="dc-flip-3-card" id="dc-fl3-s">--</div>
+            <div class="dc-flip-caption">SECONDS</div>
+          </div>
+        </div>
+      `;
+    } else if(t.kind === 'oled-prelims'){
+      dcDig.innerHTML = `
+        <div class="dc-oled-giant">
+          <div class="dc-oled-time" id="dc-oled-hm">--:--</div>
+          <div class="dc-oled-line-wrap"><div class="dc-oled-line-fill" id="dc-oled-line"></div></div>
+          <div class="dc-oled-footer" id="dc-oled-footer">— · UPSC Prelims Countdown</div>
+        </div>
+      `;
+    } else {
+      dcDig.innerHTML = `
+        <div class="dc-led-wrap">
+          <div class="dc-led-hm" id="dc-led-hm">--:--</div>
+          <div class="dc-led-side">
+            <div class="dc-led-ampm" id="dc-led-ampm">AM</div>
+            <div class="dc-led-sec" id="dc-led-s">00</div>
+          </div>
+        </div>
+      `;
+    }
+  }
+  updateHeaderAnalogClock();
+}
+
+window.cycleWatchTheme = function(delta = 1){
+  const cur = getActiveWatchTheme();
+  const idx = WATCH_THEMES.indexOf(cur);
+  const nextIdx = (idx + delta + WATCH_THEMES.length) % WATCH_THEMES.length;
+  ST.watchTheme = WATCH_THEMES[nextIdx].id;
+  if(_sbUser) saveState();
+  renderWatchThemeVisuals();
+  const cfg = getDeskClockConfig();
+  const ov = document.getElementById('desk-clock-overlay');
+  if(ov && ov.classList.contains('open') && !cfg.pinned){
+    window.openQuickClock();
+  }
+};
+
 function updateHeaderAnalogClock(){
   const svg = document.getElementById('hdr-analog-clock');
-  const hrEl = document.getElementById('clk-hour');
-  const minEl = document.getElementById('clk-min');
-  const secEl = document.getElementById('clk-sec');
-  if(!hrEl || !minEl || !secEl) return;
   const now = new Date();
   const istMs = now.getTime() + (now.getTimezoneOffset() * 60000) + (330 * 60000);
   const ist = new Date(istMs);
@@ -11303,19 +12199,209 @@ function updateHeaderAnalogClock(){
   const s = ist.getSeconds() + ms / 1000;
   const m = ist.getMinutes() + s / 60;
   const h = (ist.getHours() % 12) + m / 60;
-  hrEl.setAttribute('transform', `rotate(${h * 30} 32 32)`);
-  minEl.setAttribute('transform', `rotate(${m * 6} 32 32)`);
-  secEl.setAttribute('transform', `rotate(${s * 6} 32 32)`);
-  if(svg){
-    const hh = String(ist.getHours() % 12 || 12).padStart(2, '0');
-    const mm = String(ist.getMinutes()).padStart(2, '0');
-    const ss = String(ist.getSeconds()).padStart(2, '0');
-    const ampm = ist.getHours() >= 12 ? 'PM' : 'AM';
-    svg.setAttribute('title', `Live IST: ${hh}:${mm}:${ss} ${ampm}`);
+
+  const hh = String(ist.getHours() % 12 || 12).padStart(2, '0');
+  const mm = String(ist.getMinutes()).padStart(2, '0');
+  const ss = String(ist.getSeconds()).padStart(2, '0');
+  const ampm = ist.getHours() >= 12 ? 'PM' : 'AM';
+  const timeStr = `${hh}:${mm}:${ss} ${ampm} IST`;
+
+  const hrEl = document.getElementById('clk-hour');
+  const minEl = document.getElementById('clk-min');
+  const secEl = document.getElementById('clk-sec');
+  if(hrEl && minEl && secEl){
+    hrEl.setAttribute('transform', `rotate(${h * 30} 32 32)`);
+    minEl.setAttribute('transform', `rotate(${m * 6} 32 32)`);
+    secEl.setAttribute('transform', `rotate(${s * 6} 32 32)`);
+  } else {
+    const hfh = document.getElementById('hdr-flip-h');
+    const hfm = document.getElementById('hdr-flip-m');
+    const hlhm = document.getElementById('hdr-led-hm');
+    const hls = document.getElementById('hdr-led-s');
+    const hohm = document.getElementById('hdr-oled-hm');
+    const hos = document.getElementById('hdr-oled-s');
+    const hor = document.getElementById('hdr-oled-ring');
+    if(hfh) hfh.textContent = hh;
+    if(hfm) hfm.textContent = mm;
+    if(hlhm) hlhm.textContent = `${hh}:${mm}`;
+    if(hls) hls.textContent = `:${ss} ${ampm}`;
+    if(hohm) hohm.textContent = `${hh}:${mm}`;
+    if(hos) hos.textContent = `:${ss} ${ampm}`;
+    if(hor) hor.setAttribute('stroke-dashoffset', String(163.36 * (1 - s / 60)));
   }
+
+  if(svg) svg.setAttribute('title', `Live IST: ${timeStr} (Click for Quick-Glance Clock)`);
+
+  const dcH = document.getElementById('dc-clk-hour');
+  const dcM = document.getElementById('dc-clk-min');
+  const dcS = document.getElementById('dc-clk-sec');
+  if(dcH && dcM && dcS){
+    dcH.setAttribute('transform', `rotate(${h * 30} 100 100)`);
+    dcM.setAttribute('transform', `rotate(${m * 6} 100 100)`);
+    dcS.setAttribute('transform', `rotate(${s * 6} 100 100)`);
+  }
+  const dbTxt = document.getElementById('dc-date-box-txt');
+  if(dbTxt) dbTxt.textContent = String(ist.getDate()).padStart(2, '0');
+
+  const flqH = document.getElementById('dc-flq-h');
+  const flqM = document.getElementById('dc-flq-m');
+  const flqA = document.getElementById('dc-flq-ampm');
+  if(flqH && flqM){
+    flqH.textContent = hh;
+    flqM.textContent = mm;
+    if(flqA) flqA.textContent = ampm;
+  }
+
+  const fl3H = document.getElementById('dc-fl3-h');
+  const fl3M = document.getElementById('dc-fl3-m');
+  const fl3S = document.getElementById('dc-fl3-s');
+  if(fl3H && fl3M && fl3S){
+    fl3H.textContent = hh;
+    fl3M.textContent = mm;
+    fl3S.textContent = ss;
+  }
+
+  const oledHm = document.getElementById('dc-oled-hm');
+  const oledLine = document.getElementById('dc-oled-line');
+  const oledFoot = document.getElementById('dc-oled-footer');
+  if(oledHm){
+    oledHm.textContent = `${hh}:${mm}`;
+    if(oledLine) oledLine.style.width = `${((s / 60) * 100).toFixed(2)}%`;
+    if(oledFoot){
+      const dStr = ist.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short',year:'numeric'});
+      const pDate = (ST && ST.settings && ST.settings.prelimsDate) ? new Date(ST.settings.prelimsDate) : null;
+      const daysLeft = pDate && !isNaN(pDate) ? Math.max(0, Math.ceil((pDate - now) / 86400000)) : null;
+      oledFoot.textContent = daysLeft !== null ? `${dStr} · UPSC Prelims Countdown: ${daysLeft}d` : `${dStr} · UPSC Prelims Countdown`;
+    }
+  }
+
+  const ledHm = document.getElementById('dc-led-hm');
+  const ledS = document.getElementById('dc-led-s');
+  const ledA = document.getElementById('dc-led-ampm');
+  if(ledHm && ledS){
+    ledHm.textContent = `${hh}:${mm}`;
+    ledS.textContent = ss;
+    if(ledA) ledA.textContent = ampm;
+  }
+
+  const dcT = document.getElementById('dc-digital-time');
+  const dcD = document.getElementById('dc-digital-date');
+  if(dcT) dcT.textContent = timeStr;
+  if(dcD) dcD.textContent = ist.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short',year:'numeric'});
 }
-setInterval(updateHeaderAnalogClock, 100);
-updateHeaderAnalogClock();
+
+renderWatchThemeVisuals();
+(function startWatchRafLoop(){
+  function tick(){
+    updateHeaderAnalogClock();
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+
+/* ── Quick-Glance (5s) & Permanent Desk Clock Engine ── */
+let _quickClockTimer = null;
+let _quickClockAnim = null;
+
+function getDeskClockConfig(){
+  if(!ST.deskClock || typeof ST.deskClock !== 'object'){
+    ST.deskClock = { pinned: false, mode: 'center' };
+  }
+  if(!ST.deskClock.mode) ST.deskClock.mode = 'center';
+  return ST.deskClock;
+}
+
+window.applyDeskClockState = function(){
+  renderWatchThemeVisuals();
+  const cfg = getDeskClockConfig();
+  const ov = document.getElementById('desk-clock-overlay');
+  const pinChk = document.getElementById('dc-pin-chk');
+  const modeBtn = document.getElementById('dc-mode-btn');
+  const progWrap = document.getElementById('dc-prog-wrap');
+
+  if(pinChk) pinChk.checked = !!cfg.pinned;
+  if(modeBtn){
+    modeBtn.textContent = cfg.mode === 'corner' ? '🖥️ Center' : '↘️ Corner';
+  }
+  if(ov){
+    ov.classList.toggle('corner-mode', cfg.pinned && cfg.mode === 'corner');
+    if(cfg.pinned){
+      clearTimeout(_quickClockTimer);
+      ov.classList.add('open');
+      if(progWrap) progWrap.style.display = 'none';
+    } else if(progWrap){
+      progWrap.style.display = 'block';
+    }
+  }
+};
+
+window.openQuickClock = function(){
+  const cfg = getDeskClockConfig();
+  const ov = document.getElementById('desk-clock-overlay');
+  const progWrap = document.getElementById('dc-prog-wrap');
+  const progBar = document.getElementById('dc-prog-bar');
+  if(!ov) return;
+  window.applyDeskClockState();
+  ov.classList.add('open');
+
+  clearTimeout(_quickClockTimer);
+  if(_quickClockAnim){ try { _quickClockAnim.cancel(); } catch(e){} }
+
+  if(!cfg.pinned){
+    if(progWrap) progWrap.style.display = 'block';
+    if(progBar && progBar.animate){
+      _quickClockAnim = progBar.animate(
+        [{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }],
+        { duration: 5000, easing: 'linear', fill: 'forwards' }
+      );
+    }
+    _quickClockTimer = setTimeout(() => {
+      if(!getDeskClockConfig().pinned) window.closeQuickClock();
+    }, 5000);
+  }
+};
+
+window.closeQuickClock = function(forceUnpin = false){
+  const cfg = getDeskClockConfig();
+  if(forceUnpin && cfg.pinned){
+    cfg.pinned = false;
+    if(_sbUser) saveState();
+  }
+  clearTimeout(_quickClockTimer);
+  if(_quickClockAnim){ try { _quickClockAnim.cancel(); } catch(e){} }
+  const ov = document.getElementById('desk-clock-overlay');
+  if(ov) ov.classList.remove('open');
+  window.applyDeskClockState();
+};
+
+window.toggleDeskClockPin = function(forceVal){
+  const cfg = getDeskClockConfig();
+  cfg.pinned = typeof forceVal === 'boolean' ? forceVal : !cfg.pinned;
+  if(_sbUser) saveState();
+  if(cfg.pinned){
+    window.openQuickClock();
+    showToast('📌 Desk Clock Mode pinned!');
+  } else {
+    window.closeQuickClock();
+    showToast('Desk Clock unpinned');
+  }
+};
+
+window.toggleDeskClockMode = function(){
+  const cfg = getDeskClockConfig();
+  cfg.mode = cfg.mode === 'corner' ? 'center' : 'corner';
+  if(!cfg.pinned) cfg.pinned = true;
+  if(_sbUser) saveState();
+  window.applyDeskClockState();
+};
+
+document.addEventListener('keydown', (e) => {
+  const ov = document.getElementById('desk-clock-overlay');
+  if(!ov || !ov.classList.contains('open')) return;
+  if(e.key === 'ArrowLeft'){ e.preventDefault(); window.cycleWatchTheme(-1); }
+  else if(e.key === 'ArrowRight'){ e.preventDefault(); window.cycleWatchTheme(1); }
+  else if(e.key === 'Escape' && !(ST.deskClock && ST.deskClock.pinned)){ window.closeQuickClock(); }
+});
 
 /* ── Subconscious Recall Marquee Ticker Engine ── */
 const DEFAULT_RECALL_ITEMS = [
@@ -11524,6 +12610,7 @@ function renderCustomRecallManagerList(){
 }
 
 window.openRecallTickerModal = function(){
+  if(!requireAuth()) return;
   const cfg = window.getRecallTickerConfig();
   const subjects = (typeof UPSC_VOCAB_SUBJECTS !== 'undefined' && Array.isArray(UPSC_VOCAB_SUBJECTS))
     ? UPSC_VOCAB_SUBJECTS
@@ -11561,6 +12648,7 @@ window.openRecallTickerModal = function(){
 };
 
 window.addCustomRecallItem = function(){
+  if(!requireAuth()) return;
   const txtEl = document.getElementById('rt-new-text');
   const tagEl = document.getElementById('rt-new-tag');
   const subjEl = document.getElementById('rt-new-subject');
@@ -11596,6 +12684,7 @@ window.addCustomRecallItem = function(){
 };
 
 window.toggleCustomRecallItem = function(id){
+  if(!requireAuth()) return;
   const cfg = window.getRecallTickerConfig();
   const item = cfg.customItems.find(it => it.id === id);
   if(!item) return;
@@ -11606,6 +12695,7 @@ window.toggleCustomRecallItem = function(id){
 };
 
 window.deleteCustomRecallItem = function(id){
+  if(!requireAuth()) return;
   const cfg = window.getRecallTickerConfig();
   cfg.customItems = cfg.customItems.filter(it => it.id !== id);
   if(typeof markItemTombstoned === 'function') markItemTombstoned('ticker:' + id);
@@ -11622,6 +12712,7 @@ window.deleteCustomRecallItem = function(id){
 };
 
 window.saveRecallTickerSettings = function(){
+  if(!requireAuth()) return;
   const cfg = window.getRecallTickerConfig();
   const subjEl = document.getElementById('rt-subject-filter');
   const customEnEl = document.getElementById('rt-custom-enabled');
