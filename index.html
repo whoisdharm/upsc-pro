@@ -51,33 +51,57 @@
 :root, [data-theme="dark"] {
   --background: #0b0f19;
   --card: #131926;
-  --card-border: rgba(255,255,255,0.09);
+  --card-border: rgba(148,163,184,0.22);
   --foreground: #f1f5f9;
   --muted-foreground: #94a3b8;
   --primary: #6366f1;
   --primary-foreground: #ffffff;
-  --border: rgba(255,255,255,0.12);
+  --border: rgba(148,163,184,0.26);
   --accent: rgba(255,255,255,0.045);
   --success: #10b981;
   --warning: #f59e0b;
   --error: #ef4444;
   color-scheme: dark;
 }
-[data-theme="light"] {
-  --background: #f8fafc;
+[data-theme="light"], body.light {
+  --background: #e7e3da;
   --card: #ffffff;
-  --card-border: rgba(15,23,42,0.13);
-  --foreground: #0f172a;
-  --muted-foreground: #475569;
+  --card-border: rgba(15,23,42,0.32);
+  --foreground: #1e293b;
+  --muted-foreground: #526071;
   --primary: #4f46e5;
   --primary-foreground: #ffffff;
-  --border: rgba(15,23,42,0.18);
+  --border: rgba(15,23,42,0.36);
   --accent: rgba(15,23,42,0.045);
   --success: #059669;
   --warning: #d97706;
   --error: #dc2626;
   color-scheme: light;
 }
+[data-theme="light"] .s-not,
+[data-theme="light"] .btn-ghost,
+body.light .s-not,
+body.light .btn-ghost {
+  background: rgba(15,23,42,0.045);
+  color: #1e293b;
+}
+[data-theme="light"] .card-sm,
+body.light .card-sm {
+  background: rgba(15,23,42,0.045);
+}
+[data-theme="light"] :is(.card,.card-sm,.slot-row,.topic-pill,.s-not,.btn-ghost,.vocab-card,.note-card,.test-row-card,.syll-topic-row,input:not([type=checkbox]):not([type=range]),select,textarea),
+body.light :is(.card,.card-sm,.slot-row,.topic-pill,.s-not,.btn-ghost,.vocab-card,.note-card,.test-row-card,.syll-topic-row,input:not([type=checkbox]):not([type=range]),select,textarea) {
+  border: 1.2px solid rgba(15,23,42,0.30) !important;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.08);
+}
+[data-theme="light"] :is(.card-sm,.slot-row,.topic-pill,.btn-ghost,.vocab-card,.note-card,.test-row-card,.syll-topic-row,input:not([type=checkbox]):not([type=range]),select,textarea):hover,
+body.light :is(.card-sm,.slot-row,.topic-pill,.btn-ghost,.vocab-card,.note-card,.test-row-card,.syll-topic-row,input:not([type=checkbox]):not([type=range]),select,textarea):hover {
+  border-color: rgba(79,70,229,0.7) !important;
+}
+[data-theme="light"] .s-prog{color:#b45309;background:rgba(245,158,11,0.14);border-color:rgba(217,119,6,0.32)}
+[data-theme="light"] .s-r1{color:#1d4ed8;background:rgba(59,130,246,0.13);border-color:rgba(37,99,235,0.3)}
+[data-theme="light"] .s-r2{color:#7e22ce;background:rgba(147,51,234,0.12);border-color:rgba(126,34,206,0.3)}
+[data-theme="light"] .s-master{color:#047857;background:rgba(16,185,129,0.14);border-color:rgba(5,150,105,0.32)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:clamp(13px,0.35vw + 12px,16px);overflow-x:hidden}
 body{background:var(--background);color:var(--foreground);font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:1rem;line-height:1.5;min-height:100vh;overflow-x:hidden;transition:background .2s ease,color .2s ease}
@@ -87,10 +111,27 @@ body{background:var(--background);color:var(--foreground);font-family:'Inter',sy
 
 /* Layout */
 .app-header{position:sticky;top:0;z-index:50;background:var(--background);border-bottom:1px solid var(--card-border);backdrop-filter:blur(8px)}
-.hdr-inner{padding:clamp(8px,1.2vw,14px) clamp(10px,1.5vw,22px) 0;display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,1vw,14px);flex-wrap:wrap}
-.hdr-brand{font-size:clamp(1.1rem,1vw + 0.85rem,1.45rem);font-weight:800;background:linear-gradient(135deg,#6366f1,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hdr-inner{padding:clamp(8px,1.2vw,14px) clamp(10px,1.5vw,22px) 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(8px,1vw,14px)}
+.hdr-zone-left{justify-self:start;display:flex;align-items:center;gap:clamp(6px,0.8vw,10px);min-width:0}
+.hdr-zone-center{justify-self:center;display:flex;align-items:center;justify-content:center;position:relative}
+.hdr-zone-right{justify-self:end;display:flex;align-items:center;gap:clamp(8px,1vw,14px);min-width:0}
+.hdr-stats-group{display:flex;align-items:center;gap:clamp(8px,0.9vw,14px)}
+.hdr-utility-group{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.hdr-mobile-break{display:none}
+.hdr-focus-popover-pos{left:50%;transform:translateX(-50%);max-width:92vw;z-index:999}
+.hdr-brand{font-size:clamp(1.1rem,1vw + 0.85rem,1.45rem);font-weight:800;background:linear-gradient(135deg,#6366f1,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap}
 .hdr-actions{display:flex;align-items:center;gap:clamp(6px,1vw,14px);flex-wrap:wrap;position:relative}
 .hdr-stat-val{font-size:clamp(0.95rem,0.5vw + 0.82rem,1.2rem);font-weight:800;line-height:1.15}
+@media (max-width: 767px){
+  .hdr-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;row-gap:8px;column-gap:8px}
+  .hdr-zone-left{order:1}
+  .hdr-zone-right{display:contents}
+  .hdr-utility-group{order:2;margin-left:auto}
+  .hdr-mobile-break{display:block;flex-basis:100%;height:0;order:3}
+  .hdr-zone-center{order:4;justify-self:start}
+  .hdr-stats-group{order:5;flex:1;justify-content:space-around;gap:6px}
+  .hdr-focus-popover-pos{left:0;transform:none}
+}
 .tab-nav{display:flex;gap:4px;overflow-x:auto;padding:4px clamp(10px,1.5vw,22px) 0;scrollbar-width:none}
 .tab-nav::-webkit-scrollbar{height:0}
 .tab-btn{padding:clamp(7px,0.8vw,10px) clamp(10px,1.1vw,16px);font-size:clamp(0.76rem,0.2vw + 0.72rem,0.86rem);font-weight:600;border:none;background:transparent;color:var(--muted-foreground);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s}
@@ -104,6 +145,7 @@ body{background:var(--background);color:var(--foreground);font-family:'Inter',sy
 .card-sm{background:var(--card);border:1px solid var(--card-border);border-radius:8px;padding:clamp(10px,1.1vw,15px)}
 .fluid-auto-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(10px,1.2vw,16px)}
 .test-row-card,.syll-topic-row{background:var(--card);border:1px solid var(--card-border);border-radius:9px;padding:clamp(10px,1.1vw,14px) clamp(12px,1.4vw,18px);display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,1vw,14px);flex-wrap:wrap;transition:border-color .15s,background .15s}
+.test-row-card:hover,.syll-topic-row:hover,.vocab-card:hover{border-color:rgba(99,102,241,0.5)}
 .syll-topic-title{font-size:clamp(0.84rem,0.25vw + 0.8rem,0.95rem) !important;font-weight:500 !important;line-height:1.5 !important}
 
 /* Buttons */
@@ -111,7 +153,7 @@ body{background:var(--background);color:var(--foreground);font-family:'Inter',sy
 .btn-primary{background:var(--primary);color:var(--primary-foreground);border-color:rgba(99,102,241,0.5)}
 .btn-primary:hover{opacity:.9}
 .btn-ghost{background:var(--accent);color:var(--foreground);border:1px solid var(--border)}
-.btn-ghost:hover{background:rgba(99,102,241,0.12);border-color:var(--primary);color:var(--foreground)}
+.btn-ghost:hover{background:rgba(99,102,241,0.12);border-color:rgba(99,102,241,0.5);color:var(--foreground)}
 .btn-danger{background:var(--error);color:#fff;border-color:var(--error)}
 .btn-sm{padding:clamp(4px,0.5vw,6px) clamp(8px,0.9vw,12px);font-size:clamp(0.74rem,0.15vw + 0.7rem,0.82rem)}
 .btn-xs{padding:3px 9px;font-size:clamp(0.68rem,0.15vw + 0.65rem,0.75rem);border-radius:6px}
@@ -121,6 +163,7 @@ input[type=text],input[type=time],input[type=number],input[type=date],input[type
   background:var(--card);border:1px solid var(--card-border);color:var(--foreground);
   border-radius:6px;padding:7px 10px;font-size:0.85rem;outline:none;width:100%;transition:border-color .2s
 }
+input[type=text]:hover,input[type=time]:hover,input[type=number]:hover,input[type=date]:hover,input[type=email]:hover,input[type=password]:hover,textarea:hover,select:hover{border-color:rgba(99,102,241,0.5)}
 input:focus,textarea:focus,select:focus{border-color:var(--primary)}
 input[type=checkbox]{accent-color:var(--primary);width:16px;height:16px;cursor:pointer}
 input[type=range]{accent-color:var(--primary);width:100%}
@@ -130,7 +173,7 @@ input[type=range]{accent-color:var(--primary);width:100%}
 .prog-fill{border-radius:999px;transition:width .6s ease}
 
 /* Badges */
-.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:clamp(0.65rem,0.15vw + 0.62rem,0.75rem);font-weight:700}
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:clamp(0.65rem,0.15vw + 0.62rem,0.75rem);font-weight:700;border:1px solid var(--card-border)}
 
 /* Ring Chart */
 .ring-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center}
@@ -149,7 +192,7 @@ input[type=range]{accent-color:var(--primary);width:100%}
 
 /* Slot Row */
 .slot-row{border-left:4px solid transparent;border-radius:8px;padding:10px 12px;background:var(--card);border:1px solid var(--card-border);margin-bottom:6px;transition:all .15s}
-.slot-row:hover{box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.slot-row:hover{border-color:rgba(99,102,241,0.5);box-shadow:0 2px 8px rgba(0,0,0,.1)}
 .slot-done{opacity:.5}
 
 /* Syllabus */
@@ -406,6 +449,101 @@ input[type=range]{accent-color:var(--primary);width:100%}
   background:rgba(168,85,247,0.1);flex-shrink:0;
   cursor:default;user-select:none;
 }
+/* ── Subconscious Recall Marquee Ticker ── */
+.recall-ticker-strip{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 14px;border-radius:12px;
+  margin-bottom:14px;border:1px solid rgba(129,140,248,0.45);
+  background:linear-gradient(90deg,rgba(99,102,241,0.16),rgba(236,72,153,0.10),rgba(245,158,11,0.14),rgba(16,185,129,0.12));
+  box-shadow:0 4px 18px -4px rgba(99,102,241,0.28),0 0 0 1px rgba(245,158,11,0.14) inset;
+  overflow:hidden;position:relative;
+  transition:background .2s,border-color .2s,box-shadow .2s;
+}
+.recall-ticker-item{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:0.84rem;font-weight:500;color:var(--foreground);
+  --rc-color:var(--rc-dark,#fbbf24);
+}
+[data-theme="light"] .recall-ticker-item{
+  --rc-color:var(--rc-light,#b45309);
+}
+.recall-ticker-item .recall-ticker-tag{
+  background:color-mix(in srgb,var(--rc-color) 16%,transparent);
+  border-color:color-mix(in srgb,var(--rc-color) 42%,transparent);
+  color:var(--rc-color);
+  font-weight:800;
+}
+.recall-lead{
+  font-weight:800;letter-spacing:.01em;color:var(--rc-color);
+}
+.recall-sep{
+  color:var(--rc-color);opacity:.65;font-size:.72rem;margin-left:8px;
+}
+.recall-ticker-strip[data-ticker-theme="emerald"]{
+  border-color:rgba(16,185,129,0.38);
+  background:linear-gradient(90deg,rgba(16,185,129,0.14),rgba(20,184,166,0.08));
+}
+.recall-ticker-strip[data-ticker-theme="amber"]{
+  border-color:rgba(245,158,11,0.4);
+  background:linear-gradient(90deg,rgba(245,158,11,0.14),rgba(234,88,12,0.08));
+}
+.recall-ticker-strip[data-ticker-theme="slate"]{
+  border-color:var(--border);
+  background:var(--card);
+}
+.recall-ticker-badge{
+  display:inline-flex;align-items:center;gap:6px;flex-shrink:0;
+  font-size:0.68rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;
+  padding:3px 9px;border-radius:999px;
+  background:rgba(99,102,241,0.18);color:#818cf8;border:1px solid rgba(99,102,241,0.35);
+}
+.recall-ticker-strip[data-ticker-theme="emerald"] .recall-ticker-badge{
+  background:rgba(16,185,129,0.18);color:#34d399;border-color:rgba(16,185,129,0.38);
+}
+.recall-ticker-strip[data-ticker-theme="amber"] .recall-ticker-badge{
+  background:rgba(245,158,11,0.18);color:#fbbf24;border-color:rgba(245,158,11,0.4);
+}
+.recall-ticker-strip[data-ticker-theme="slate"] .recall-ticker-badge{
+  background:var(--accent);color:var(--foreground);border-color:var(--border);
+}
+[data-theme="light"] .recall-ticker-strip[data-ticker-theme="indigo"] .recall-ticker-badge{color:#4f46e5}
+[data-theme="light"] .recall-ticker-strip[data-ticker-theme="emerald"] .recall-ticker-badge{color:#059669}
+[data-theme="light"] .recall-ticker-strip[data-ticker-theme="amber"] .recall-ticker-badge{color:#b45309}
+.recall-live-dot{
+  width:7px;height:7px;border-radius:999px;background:currentColor;
+  animation:recallPulse 1.8s ease-in-out infinite;
+}
+@keyframes recallPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(0.82)}}
+.recall-ticker-viewport{
+  flex:1;min-width:0;overflow:hidden;position:relative;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 3%,#000 97%,transparent 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 3%,#000 97%,transparent 100%);
+}
+.recall-ticker-track{
+  display:flex;align-items:center;gap:28px;width:max-content;
+  white-space:nowrap;will-change:transform;
+  animation:recallMarquee var(--ticker-duration,38s) linear infinite;
+}
+.recall-ticker-strip:hover .recall-ticker-track,
+.recall-ticker-strip.recall-paused .recall-ticker-track{
+  animation-play-state:paused;
+}
+@keyframes recallMarquee{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+.recall-ticker-item{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:0.82rem;font-weight:500;color:var(--foreground);
+}
+.recall-ticker-strip[data-ticker-size="compact"] .recall-ticker-item{font-size:0.72rem}
+.recall-ticker-strip[data-ticker-size="normal"] .recall-ticker-item{font-size:0.82rem}
+.recall-ticker-strip[data-ticker-size="large"] .recall-ticker-item{font-size:0.94rem}
+.recall-ticker-tag{
+  font-size:0.65rem;font-weight:700;padding:2px 7px;border-radius:6px;
+  background:var(--accent);border:1px solid var(--border);color:var(--muted-foreground);
+}
+.recall-ticker-controls{display:flex;align-items:center;gap:5px;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -415,36 +553,61 @@ input[type=range]{accent-color:var(--primary);width:100%}
 ══════════════════════════════════════════════ -->
 <div class="app-header">
   <div class="hdr-inner">
-    <div class="flex items-center gap-2.5 flex-wrap">
+    <!-- Left Zone: Logo + Colored Roman Analog Watch + Date -->
+    <div class="hdr-zone-left flex-wrap">
       <div class="flex items-center gap-2">
-        <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg" style="background:linear-gradient(135deg,#6366f1,#ec4899);color:#fff">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg shrink-0" style="background:linear-gradient(135deg,#6366f1,#ec4899);color:#fff">
           <i data-lucide="book-open-check"></i>
         </span>
         <div class="hdr-brand">UPSC Pro</div>
       </div>
       <div style="display:flex;align-items:center;gap:8px">
-        <svg id="hdr-analog-clock" viewBox="0 0 40 40" style="width:clamp(28px,2.2vw,34px);height:clamp(28px,2.2vw,34px);flex-shrink:0" title="Live IST Clock">
-          <circle cx="20" cy="20" r="18" fill="var(--card)" stroke="var(--border)" stroke-width="1.8"/>
-          <circle cx="20" cy="20" r="15.5" fill="none" stroke="var(--card-border)" stroke-width="0.6" stroke-dasharray="1 7.1"/>
-          <line id="clk-hour" x1="20" y1="20" x2="20" y2="10.5" stroke="var(--foreground)" stroke-width="2.2" stroke-linecap="round"/>
-          <line id="clk-min" x1="20" y1="20" x2="20" y2="7" stroke="var(--primary)" stroke-width="1.6" stroke-linecap="round"/>
-          <line id="clk-sec" x1="20" y1="22.5" x2="20" y2="5.5" stroke="#ec4899" stroke-width="1.0" stroke-linecap="round"/>
-          <circle cx="20" cy="20" r="1.8" fill="var(--foreground)"/>
+        <svg id="hdr-analog-clock" viewBox="0 0 64 64" style="width:clamp(40px,3vw,46px);height:clamp(40px,3vw,46px);flex-shrink:0;filter:drop-shadow(0 2px 6px rgba(99,102,241,0.22))" title="Live IST Clock">
+          <defs>
+            <linearGradient id="clk-bezel-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="55%" stop-color="#a855f7"/>
+              <stop offset="100%" stop-color="#f59e0b"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="29.5" fill="var(--card)" stroke="url(#clk-bezel-grad)" stroke-width="2.8"/>
+          <circle cx="32" cy="32" r="26.2" fill="none" stroke="var(--border)" stroke-width="0.7"/>
+          <g font-family="Georgia,serif" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">
+            <text x="32" y="10.5" font-size="5.6" font-weight="800" fill="#f59e0b">XII</text>
+            <text x="42.75" y="13.38" font-size="4.8" font-weight="700">I</text>
+            <text x="50.62" y="21.25" font-size="4.8" font-weight="700">II</text>
+            <text x="53.5" y="32" font-size="5.4" font-weight="800" fill="#818cf8">III</text>
+            <text x="50.62" y="42.75" font-size="4.8" font-weight="700">IV</text>
+            <text x="42.75" y="50.62" font-size="4.8" font-weight="700">V</text>
+            <text x="32" y="53.5" font-size="5.4" font-weight="800" fill="#f59e0b">VI</text>
+            <text x="21.25" y="50.62" font-size="4.7" font-weight="700">VII</text>
+            <text x="13.38" y="42.75" font-size="4.5" font-weight="700">VIII</text>
+            <text x="10.5" y="32" font-size="5.4" font-weight="800" fill="#818cf8">IX</text>
+            <text x="13.38" y="21.25" font-size="4.8" font-weight="700">X</text>
+            <text x="21.25" y="13.38" font-size="4.8" font-weight="700">XI</text>
+          </g>
+          <line id="clk-hour" x1="32" y1="32" x2="32" y2="18.5" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"/>
+          <line id="clk-min" x1="32" y1="32" x2="32" y2="12.5" stroke="#22d3ee" stroke-width="2.0" stroke-linecap="round"/>
+          <line id="clk-sec" x1="32" y1="36.5" x2="32" y2="10.5" stroke="#fb7185" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="2.4" fill="#f59e0b" stroke="var(--card)" stroke-width="0.9"/>
         </svg>
         <div style="font-size:0.75rem;color:var(--muted-foreground)" id="hdr-date"></div>
       </div>
     </div>
-    <div class="hdr-actions">
-      <!-- Compact Header Focus Timer Widget -->
+
+    <div class="hdr-mobile-break"></div>
+
+    <!-- Center Zone: Focus Timer Pill & Symmetrical Popover -->
+    <div class="hdr-zone-center">
       <div class="relative">
-        <button id="hdr-focus-btn" onclick="window.toggleFocusPopover()" class="btn btn-ghost btn-xs flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg" style="border-color:rgba(99,102,241,0.4);background:rgba(99,102,241,0.1);color:var(--foreground)" title="Open Focus Timer & Distraction Scratchpad">
+        <button id="hdr-focus-btn" onclick="window.toggleFocusPopover()" class="btn btn-ghost btn-xs flex items-center gap-1.5 px-3 py-1.5 rounded-full" style="border-color:rgba(99,102,241,0.45);background:rgba(99,102,241,0.12);color:var(--foreground)" title="Open Focus Timer & Distraction Scratchpad">
           <i data-lucide="timer" style="color:var(--primary);width:14px;height:14px"></i>
           <span id="hdr-focus-label" class="font-extrabold text-xs tabular-nums">50:00</span>
           <span id="hdr-focus-dot" class="w-1.5 h-1.5 rounded-full hidden" style="background:#10b981"></span>
         </button>
 
         <!-- Focus Timer & Distraction Scratchpad Popover -->
-        <div id="focus-timer-popover" class="hidden absolute right-0 mt-2 w-80 max-w-[92vw] rounded-xl p-3.5 shadow-2xl z-[120]" style="background:var(--card);border:1px solid var(--card-border)">
+        <div id="focus-timer-popover" class="hidden absolute mt-2 w-80 rounded-xl p-3.5 shadow-2xl hdr-focus-popover-pos" style="background:var(--card);border:1px solid var(--card-border)">
           <div class="flex items-center justify-between mb-2">
             <div class="font-extrabold text-xs flex items-center gap-1.5">
               <i data-lucide="timer" style="color:var(--primary);width:14px;height:14px"></i>
@@ -454,10 +617,16 @@ input[type=range]{accent-color:var(--primary);width:100%}
           </div>
 
           <!-- Presets -->
-          <div class="grid grid-cols-3 gap-1.5 mb-2.5">
+          <div class="grid grid-cols-3 gap-1.5 mb-2">
             <button class="btn btn-primary btn-xs justify-center focus-preset-btn" data-mins="50" onclick="window.setFocusPreset(50, '50m Deep Focus')">50m Deep</button>
             <button class="btn btn-ghost btn-xs justify-center focus-preset-btn" data-mins="120" onclick="window.setFocusPreset(120, '2h Prelims Exam Slot')">2h Prelims</button>
             <button class="btn btn-ghost btn-xs justify-center focus-preset-btn" data-mins="180" onclick="window.setFocusPreset(180, '3h Mains Slot')">3h Mains</button>
+          </div>
+
+          <!-- Custom Minutes Input -->
+          <div class="flex items-center gap-1.5 mb-2.5">
+            <input type="number" id="ft-custom-mins" min="1" max="360" placeholder="Custom mins (1–360)" class="!py-1 !px-2 text-xs flex-1" onkeydown="if(event.key==='Enter')window.applyCustomFocusTimer()">
+            <button class="btn btn-ghost btn-xs shrink-0" onclick="window.applyCustomFocusTimer()" style="border-color:var(--border)">Set</button>
           </div>
 
           <!-- Timer Display -->
@@ -487,21 +656,30 @@ input[type=range]{accent-color:var(--primary);width:100%}
           </div>
         </div>
       </div>
+    </div>
 
-      <button id="theme-toggle-btn" onclick="window.toggleAppTheme()" class="btn btn-ghost btn-xs" style="border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700" title="Switch Dark / Light Theme">🌙 Dark</button>
-      <button id="cloud-sync-pill" onclick="window.openCloudSyncModal()" class="btn btn-ghost btn-xs" style="border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;gap:5px" title="UPSC Cloud Sync &amp; Account">☁️ Cloud Sync</button>
+    <!-- Right Zone: Stats -> Theme Toggle -> Account/Login ID -> Settings -->
+    <div class="hdr-zone-right">
+      <div class="hdr-stats-group">
+        <div class="text-center hdr-stat-box">
+          <div class="flex items-center justify-center gap-1" style="font-size:0.7rem;color:var(--muted-foreground)"><i data-lucide="flame" style="color:#f97316;width:12px;height:12px"></i> Streak</div>
+          <div class="streak-num hdr-stat-val" id="hdr-streak">0</div>
+        </div>
+        <div class="text-center hdr-stat-box">
+          <div class="flex items-center justify-center gap-1" style="font-size:0.7rem;color:var(--muted-foreground)"><i data-lucide="clock" style="color:var(--primary);width:12px;height:12px"></i> Today</div>
+          <div class="hdr-stat-val" style="color:var(--primary)" id="hdr-hours">0.0h</div>
+        </div>
+        <div class="text-center hdr-stat-box">
+          <div class="flex items-center justify-center gap-1" style="font-size:0.7rem;color:var(--muted-foreground)"><i data-lucide="calendar-clock" style="color:var(--warning);width:12px;height:12px"></i> To Prelims</div>
+          <div class="hdr-stat-val" style="color:var(--warning)" id="hdr-exam">—</div>
+        </div>
+      </div>
 
-      <div class="text-center hdr-stat-box">
-        <div class="flex items-center justify-center gap-1" style="font-size:0.7rem;color:var(--muted-foreground)"><i data-lucide="flame" style="color:#f97316;width:12px;height:12px"></i> Streak</div>
-        <div class="streak-num hdr-stat-val" id="hdr-streak">0</div>
-      </div>
-      <div class="text-center hdr-stat-box">
-        <div class="flex items-center justify-center gap-1" style="font-size:0.7rem;color:var(--muted-foreground)"><i data-lucide="clock" style="color:var(--primary);width:12px;height:12px"></i> Today</div>
-        <div class="hdr-stat-val" style="color:var(--primary)" id="hdr-hours">0.0h</div>
-      </div>
-      <div class="text-center hdr-stat-box">
-        <div class="flex items-center justify-center gap-1" style="font-size:0.7rem;color:var(--muted-foreground)"><i data-lucide="calendar-clock" style="color:var(--warning);width:12px;height:12px"></i> To Prelims</div>
-        <div class="hdr-stat-val" style="color:var(--warning)" id="hdr-exam">—</div>
+      <div class="hdr-utility-group">
+        <button id="theme-toggle-btn" onclick="window.toggleAppTheme()" class="btn btn-ghost btn-xs" style="border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700" title="Switch Dark / Light Theme">🌙 Dark</button>
+        <span id="save-status-pill" style="font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;color:#34d399;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.28);white-space:nowrap" title="Local &amp; Cloud Save Status">Saved ✓</span>
+        <button id="cloud-sync-pill" onclick="window.openCloudSyncModal()" class="btn btn-ghost btn-xs" style="border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;gap:5px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block" title="UPSC Cloud Sync &amp; Account">👤 Account</button>
+        <button onclick="window.openSettingsModal()" class="btn btn-ghost btn-xs" style="border-radius:999px;padding:5px 8px;font-size:13px" title="Open Settings">⚙️</button>
       </div>
     </div>
   </div>
@@ -513,7 +691,6 @@ input[type=range]{accent-color:var(--primary);width:100%}
     <button class="tab-btn" data-tab="analytics" onclick="window.switchTab('analytics')"><i data-lucide="bar-chart-3"></i> Analytics</button>
     <button class="tab-btn" data-tab="notes" onclick="window.switchTab('notes')"><i data-lucide="notebook-pen"></i> Notes</button>
     <button class="tab-btn" data-tab="hindu" onclick="window.switchTab('hindu')"><i data-lucide="book-a"></i> UPSC Lexicon</button>
-    <button class="tab-btn" data-tab="settings" onclick="window.switchTab('settings')"><i data-lucide="settings"></i> Settings</button>
   </nav>
 </div>
 
@@ -521,6 +698,21 @@ input[type=range]{accent-color:var(--primary);width:100%}
      DASHBOARD TAB
 ══════════════════════════════════════════════ -->
 <div class="tab-panel active" id="tab-dashboard">
+  <!-- Subconscious Recall Marquee / News Ticker -->
+  <div class="recall-ticker-strip fade-in" id="recall-ticker-strip" data-ticker-theme="indigo" data-ticker-size="normal">
+    <span class="recall-ticker-badge" title="Subconscious Recall Stream (Hover to pause)">
+      <span class="recall-live-dot"></span>
+      <span id="recall-ticker-count" style="opacity:.85">0</span>
+    </span>
+    <div class="recall-ticker-viewport">
+      <div class="recall-ticker-track" id="recall-ticker-track"></div>
+    </div>
+    <div class="recall-ticker-controls">
+      <button class="btn btn-ghost btn-xs" id="recall-play-btn" onclick="window.toggleRecallTickerPlay()" title="Play / Pause Ticker">⏸️</button>
+      <button class="btn btn-ghost btn-xs" onclick="window.openRecallTickerModal()" title="Customize Recall Ticker">⚙️</button>
+    </div>
+  </div>
+
   <!-- Motivation Banner -->
   <div class="moti-banner fade-in mb-3.5" id="moti-banner">
     <div class="flex items-center gap-1.5 text-[11px] opacity-85 mb-1 font-semibold tracking-wide"><i data-lucide="sparkles" style="width:13px;height:13px"></i> DAILY MOTIVATION</div>
@@ -1127,15 +1319,8 @@ input[type=range]{accent-color:var(--primary);width:100%}
     </div>
   </div>
 
-  <!-- Sub-Mode Entry Type Switcher -->
-  <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;align-items:center" id="hv-entrytype-pills">
-    <button class="btn btn-primary btn-xs hv-etype-btn" data-etype="all" onclick="window.hvSetEntryType('all')">🌐 All Entries</button>
-    <button class="btn btn-ghost btn-xs hv-etype-btn" data-etype="hindu" onclick="window.hvSetEntryType('hindu')">📰 The Hindu</button>
-    <button class="btn btn-ghost btn-xs hv-etype-btn" data-etype="vocab" onclick="window.hvSetEntryType('vocab')">📖 Pure Vocabulary</button>
-    <button class="btn btn-ghost btn-xs hv-etype-btn" data-etype="keyword" onclick="window.hvSetEntryType('keyword')">🔑 Technical Keywords</button>
-    <button class="btn btn-ghost btn-xs hv-etype-btn" data-etype="quote" onclick="window.hvSetEntryType('quote')">💬 Quotes &amp; Thinkers</button>
-    <button class="btn btn-ghost btn-xs hv-etype-btn" data-etype="committee" onclick="window.hvSetEntryType('committee')">🏛️ Committees, Commissions &amp; Cases</button>
-  </div>
+  <!-- Sub-Mode Entry Type Switcher (Dynamic Filter Pills) -->
+  <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;align-items:center" id="hv-entrytype-pills"></div>
 
   <!-- Mode Switcher -->
   <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;align-items:center">
@@ -1171,9 +1356,6 @@ input[type=range]{accent-color:var(--primary);width:100%}
         <option value="status">Sort: By Mastery</option>
       </select>
     </div>
-
-    <!-- Primary Subject quick chips -->
-    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px" id="hv-topic-chips"></div>
 
     <!-- Word count info -->
     <div style="font-size:11px;color:var(--muted-foreground);margin-bottom:10px" id="hv-count-info"></div>
@@ -1273,20 +1455,37 @@ input[type=range]{accent-color:var(--primary);width:100%}
 </div>
 
 <!-- ══════════════════════════════════════════════
-     SETTINGS TAB
+     SETTINGS & PROFILE MODAL
 ══════════════════════════════════════════════ -->
-<div class="tab-panel" id="tab-settings">
-  <div style="max-width:520px;margin:auto">
+<div class="modal-overlay" id="settings-modal">
+<div class="modal-box" style="max-width:600px;max-height:90vh;overflow-y:auto">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+    <div style="font-weight:800;font-size:15px">⚙️ Settings, Profile &amp; Backups</div>
+    <button class="btn btn-ghost btn-xs" onclick="closeModal('settings-modal')">✕</button>
+  </div>
+  <div>
     <div class="card" style="margin-bottom:12px">
-      <div style="font-weight:700;font-size:14px;margin-bottom:12px">👤 Profile & Goal</div>
+      <div style="font-weight:700;font-size:14px;margin-bottom:12px">👤 Profile &amp; Exam Targets</div>
       <div style="display:grid;gap:12px">
-        <div>
-          <label style="font-size:12px;color:var(--muted-foreground);display:block;margin-bottom:4px">Your Name</label>
-          <input type="text" id="set-name" placeholder="Your name">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px">
+          <div>
+            <label style="font-size:12px;color:var(--muted-foreground);display:block;margin-bottom:4px">Full Name (Dashboard Greeting)</label>
+            <input type="text" id="set-name" placeholder="e.g. Dharmendra Kumar">
+          </div>
+          <div>
+            <label style="font-size:12px;color:var(--muted-foreground);display:block;margin-bottom:4px">Username (Header Pill)</label>
+            <input type="text" id="set-username" placeholder="e.g. Dharm">
+          </div>
         </div>
-        <div>
-          <label style="font-size:12px;color:var(--muted-foreground);display:block;margin-bottom:4px">UPSC Prelims Exam Date</label>
-          <input type="date" id="set-exam-date">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px">
+          <div>
+            <label style="font-size:12px;color:var(--muted-foreground);display:block;margin-bottom:4px">Target Prelims Date</label>
+            <input type="date" id="set-exam-date">
+          </div>
+          <div>
+            <label style="font-size:12px;color:var(--muted-foreground);display:block;margin-bottom:4px">Target Mains Date</label>
+            <input type="date" id="set-mains-date">
+          </div>
         </div>
         <div>
           <label style="font-size:12px;color:var(--muted-foreground);display:block;margin-bottom:4px">🎯 Optional Subject Name</label>
@@ -1323,9 +1522,9 @@ input[type=range]{accent-color:var(--primary);width:100%}
       <button class="btn btn-ghost btn-sm" id="open-add-subject-btn" onclick="window.openModal('add-subject-modal')">＋ Add Custom Subject</button>
     </div>
 
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px">
       <button class="btn btn-primary" style="flex:1;min-width:140px" id="save-settings-btn" onclick="window.saveSettings()">💾 Save Settings</button>
-      <button class="btn btn-ghost btn-sm" onclick="window.exportBackupJson()">📤 Export Data Backup (.json)</button>
+      <button class="btn btn-ghost btn-sm" onclick="window.exportBackupJson()">📤 Export Backup (.json)</button>
       <label class="btn btn-ghost btn-sm cursor-pointer">
         📥 Import Backup
         <input type="file" id="import-backup-input" accept=".json,application/json" class="hidden" onchange="window.importBackupJson(this.files[0]); this.value=''">
@@ -1333,6 +1532,7 @@ input[type=range]{accent-color:var(--primary);width:100%}
       <button class="btn btn-danger btn-sm" id="reset-data-btn" onclick="window.resetAllData()">🗑 Reset All</button>
     </div>
   </div>
+</div>
 </div>
 
 <!-- ══════════════════════════════════════════════
@@ -1577,6 +1777,119 @@ input[type=range]{accent-color:var(--primary);width:100%}
     <div style="display:flex;gap:8px">
       <button class="btn btn-primary" style="flex:1" onclick="window.runVocabBulkImport()">📥 Import All Entries</button>
       <button class="btn btn-ghost btn-sm" onclick="closeModal('vocab-bulk-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CUSTOMIZE RECALL TICKER MODAL -->
+<div class="modal-overlay" id="recall-ticker-modal">
+<div class="modal-box" style="max-width:660px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+    <div style="font-weight:800;font-size:15px">⚙️ Customize Subconscious Recall Ticker</div>
+    <button class="btn btn-ghost btn-xs" onclick="closeModal('recall-ticker-modal')">✕</button>
+  </div>
+  <div style="display:grid;gap:12px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px">
+      <div>
+        <label>Subject / Lexicon Source</label>
+        <select id="rt-subject-filter"></select>
+      </div>
+      <div>
+        <label>Custom Ticker Items</label>
+        <select id="rt-custom-enabled">
+          <option value="on">✅ Show Custom Items</option>
+          <option value="off">🚫 None (Hide Custom)</option>
+        </select>
+      </div>
+      <div>
+        <label>Lexicon Category Filter</label>
+        <select id="rt-category-filter">
+          <option value="ALL">All Categories</option>
+          <option value="hindu">🗞️ The Hindu / Editorial</option>
+          <option value="vocab">📖 Pure Vocabulary</option>
+          <option value="keyword">🔑 Technical Keywords</option>
+          <option value="quote">💬 Quotes &amp; Thinkers</option>
+          <option value="committee">🏛️ Committees &amp; Cases</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px">
+      <div>
+        <label>Scroll Speed</label>
+        <select id="rt-speed">
+          <option value="ultra_slow">🐢 Ultra Slow (180s)</option>
+          <option value="very_slow">🐌 Very Slow (120s)</option>
+          <option value="slow">🚶 Slow (80s)</option>
+          <option value="medium">⚡ Medium (45s)</option>
+          <option value="fast">🚀 Fast (22s)</option>
+        </select>
+      </div>
+      <div>
+        <label>Visual Theme</label>
+        <select id="rt-theme">
+          <option value="indigo">Royal Indigo</option>
+          <option value="emerald">Emerald Focus</option>
+          <option value="amber">Amber Gold</option>
+          <option value="slate">Minimal Slate</option>
+        </select>
+      </div>
+      <div>
+        <label>Text Coloring</label>
+        <select id="rt-text-color">
+          <option value="mixed">🎨 Mixed Focus Colors</option>
+          <option value="gold">✨ Amber Gold</option>
+          <option value="cyan">💎 Sky Cyan</option>
+          <option value="emerald">🌿 Emerald Green</option>
+          <option value="rose">🌸 Rose Coral</option>
+          <option value="mono">⚪ Clean Slate / White</option>
+        </select>
+      </div>
+      <div>
+        <label>Text Size</label>
+        <select id="rt-size">
+          <option value="compact">Compact</option>
+          <option value="normal">Normal</option>
+          <option value="large">Large</option>
+        </select>
+      </div>
+      <div>
+        <label>Subject Name Tag</label>
+        <select id="rt-show-subject">
+          <option value="off">Hidden (Clean Text)</option>
+          <option value="on">Show Subject Pill</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid var(--border);padding-top:10px">
+      <div style="font-weight:700;font-size:13px;margin-bottom:8px">➕ Add Custom Ticker Item (Quote / Keyword / Mantra)</div>
+      <div style="display:grid;grid-template-columns:1fr 140px 150px auto;gap:8px;align-items:end">
+        <div>
+          <label>Text / Quote / Keyword</label>
+          <input type="text" id="rt-new-text" placeholder="e.g. Weber: Bureaucracy is rational-legal authority"/>
+        </div>
+        <div>
+          <label>Tag</label>
+          <input type="text" id="rt-new-tag" placeholder="Mantra / Quote"/>
+        </div>
+        <div>
+          <label>Subject</label>
+          <select id="rt-new-subject"></select>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="window.addCustomRecallItem()">Add</button>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-weight:700;font-size:13px;margin-bottom:6px">📋 Custom Ticker Items Manager</div>
+      <div id="rt-custom-list" style="max-height:190px;overflow-y:auto;display:grid;gap:6px;padding-right:4px"></div>
+    </div>
+
+    <div style="display:flex;gap:8px;padding-top:4px">
+      <button class="btn btn-primary" style="flex:1" onclick="window.saveRecallTickerSettings()">💾 Apply &amp; Save Ticker Settings</button>
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('recall-ticker-modal')">Close</button>
     </div>
   </div>
 </div>
@@ -2083,6 +2396,16 @@ input[type=range]{accent-color:var(--primary);width:100%}
       <button class="btn btn-ghost btn-sm" id="cs-tab-signup" style="flex:1" onclick="window.setCloudAuthTab('signup')">✨ Sign Up</button>
     </div>
     <div style="display:grid;gap:10px">
+      <div id="cs-signup-profile-fields" style="display:none;grid-template-columns:1fr 1fr;gap:8px">
+        <div>
+          <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">Full Name</label>
+          <input type="text" id="cs-fullname" placeholder="e.g. Dharmendra Kumar" onkeydown="if(event.key==='Enter')window.submitCloudAuth()">
+        </div>
+        <div>
+          <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">Username</label>
+          <input type="text" id="cs-username" placeholder="e.g. Dharm" onkeydown="if(event.key==='Enter')window.submitCloudAuth()">
+        </div>
+      </div>
       <div>
         <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">Email *</label>
         <input type="email" id="cs-email" placeholder="you@example.com" onkeydown="if(event.key==='Enter')window.submitCloudAuth()">
@@ -4024,7 +4347,7 @@ function dateKey(d){
 }
 function todayKey(){ return dateKey(new Date()); }
 function addDays(d,n){ const r=new Date(d); r.setDate(r.getDate()+n); return r; }
-function esc(s){ return s?String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'):''; }
+function esc(s){ return s?String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'):''; }
 function parseTime(t){ if(!t)return 0; const[h,m]=t.split(':').map(Number); return h*60+m; }
 function minsToHrs(m){ return (m/60).toFixed(1); }
 function slotMinutes(sl){ if(!sl.start||!sl.end)return 0; const d=parseTime(sl.end)-parseTime(sl.start); return d>0?d:0; }
@@ -4035,6 +4358,7 @@ const IDB_NAME = 'UPSC_PRO_DB';
 const IDB_STORE = 'app_state';
 const IDB_KEY = 'ST';
 let _idbPromise = null;
+let _idbBootstrapped = false;
 
 function openUpscProDb(){
   if(_idbPromise) return _idbPromise;
@@ -4067,6 +4391,7 @@ async function idbReadState(){
 }
 
 async function idbWriteState(stateObj){
+  if(!_idbBootstrapped) return;
   try {
     const db = await openUpscProDb();
     await new Promise((resolve, reject) => {
@@ -4080,9 +4405,109 @@ async function idbWriteState(stateObj){
   }
 }
 
+const STATE_V9_LS_KEY = 'UPSC_PRO_STATE_V9';
+const SYNC_GUARD_LS_KEY = 'upsc_pro_sync_guard_v1';
+const STATE_MIRROR_LS_KEY = 'upsc_pro_state_mirror_v1';
+let _lastIdbWritePromise = Promise.resolve();
+
+function toEpochMs(val){
+  if(typeof val === 'number' && !isNaN(val)) return val;
+  if(typeof val === 'string' && val){
+    const n = Number(val);
+    if(!isNaN(n) && n > 100000000000) return n;
+    const p = Date.parse(val);
+    if(!isNaN(p)) return p;
+  }
+  return 0;
+}
+
+function setSaveStatusPill(state){
+  const el = document.getElementById('save-status-pill');
+  if(!el) return;
+  if(state === 'saving'){
+    el.textContent = 'Saving...';
+    el.style.color = '#fbbf24';
+    el.style.background = 'rgba(245,158,11,0.14)';
+    el.style.borderColor = 'rgba(245,158,11,0.35)';
+  } else {
+    el.textContent = 'Saved ✓';
+    el.style.color = '#34d399';
+    el.style.background = 'rgba(16,185,129,0.12)';
+    el.style.borderColor = 'rgba(16,185,129,0.28)';
+  }
+}
+
+function stripLargeBlobs(obj){
+  const clone = Object.assign({}, obj || {});
+  if(Array.isArray(clone.pdfVault)){
+    clone.pdfVault = clone.pdfVault.map(p => {
+      if(!p || typeof p !== 'object') return p;
+      const { dataUrl, blob, ...rest } = p;
+      return rest;
+    });
+  }
+  return clone;
+}
+
+function writeSyncGuard(){
+  if(!_idbBootstrapped) return;
+  try {
+    const guard = {
+      _updatedAtMs: toEpochMs(ST.updated_at) || Date.now(),
+      _deletedIds: ST._deletedIds || [],
+      _clearedScopes: ST._clearedScopes || [],
+      deletedSyllabusSections: ST.deletedSyllabusSections || [],
+      deletedSyllabusTopics: ST.deletedSyllabusTopics || {},
+      deletedBankPyqIds: ST.deletedBankPyqIds || []
+    };
+    localStorage.setItem(SYNC_GUARD_LS_KEY, JSON.stringify(guard));
+  } catch(e){}
+}
+
+function writeStateMirror(){
+  if(!_idbBootstrapped) return;
+  try {
+    const clean = stripLargeBlobs(ST);
+    const json = JSON.stringify(clean);
+    localStorage.setItem(STATE_V9_LS_KEY, json);
+    localStorage.setItem(STATE_MIRROR_LS_KEY, json);
+  } catch(e){
+    console.warn('localStorage mirror write failed:', e);
+  }
+}
+
+function readStateMirror(){
+  try {
+    const rawV9 = localStorage.getItem(STATE_V9_LS_KEY);
+    if(rawV9) return JSON.parse(rawV9);
+    const rawLegacy = localStorage.getItem(STATE_MIRROR_LS_KEY);
+    return rawLegacy ? JSON.parse(rawLegacy) : null;
+  } catch(e){ return null; }
+}
+
+function readSyncGuard(){
+  try {
+    const raw = localStorage.getItem(SYNC_GUARD_LS_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch(e){ return null; }
+}
+
 function saveState(skipCloudSync = false){
-  if(!skipCloudSync) ST.updated_at = new Date().toISOString();
-  idbWriteState(ST);
+  if(!_idbBootstrapped) return;
+  if(!skipCloudSync){
+    setSaveStatusPill('saving');
+    const nowMs = Date.now();
+    ST.updated_at = nowMs;
+    ST._updatedAtMs = nowMs;
+    ST._dirtyLocal = true;
+    writeSyncGuard();
+    writeStateMirror();
+  }
+  _lastIdbWritePromise = idbWriteState(ST).then(() => {
+    if(!skipCloudSync) setSaveStatusPill('saved');
+  }).catch(() => {
+    if(!skipCloudSync) setSaveStatusPill('saved');
+  });
   if(!skipCloudSync && typeof window.scheduleCloudAutoSync === 'function'){
     window.scheduleCloudAutoSync();
   }
@@ -4091,30 +4516,50 @@ function markItemTombstoned(tombId){
   if(!tombId) return;
   if(!Array.isArray(ST._deletedIds)) ST._deletedIds = [];
   if(!ST._deletedIds.includes(tombId)) ST._deletedIds.push(tombId);
+  writeSyncGuard();
 }
 function isTombstoned(tombId){
   return Array.isArray(ST._deletedIds) && ST._deletedIds.includes(tombId);
 }
-
-function initSyllabusCatalog(){
+function markScopeCleared(scopeId){
+  if(!scopeId) return;
+  if(!Array.isArray(ST._clearedScopes)) ST._clearedScopes = [];
+  if(!ST._clearedScopes.includes(scopeId)) ST._clearedScopes.push(scopeId);
+  writeSyncGuard();
+}
+function isScopeCleared(scopeId){
+  return Array.isArray(ST._clearedScopes) && ST._clearedScopes.includes(scopeId);
+}
+function enforceAllTombstonesAndClearedScopes(){
   if(!Array.isArray(ST._deletedIds)) ST._deletedIds = [];
-  if(!ST.seededSyllabusIds) ST.seededSyllabusIds = [];
+  if(!Array.isArray(ST._clearedScopes)) ST._clearedScopes = [];
   const delSecs = new Set(ST.deletedSyllabusSections || []);
   const delTopics = ST.deletedSyllabusTopics || {};
-  const filterTopicsForSec = (secId, arr) => {
+  const filterTopics = (secId, arr) => {
     const dSet = new Set(delTopics[secId] || []);
     return (arr || []).filter(t => !dSet.has(t) && !isTombstoned('topic:' + secId + '::' + t));
   };
-  if(!ST.syllabusCatalog){
-    const cat = JSON.parse(JSON.stringify(DEFAULT_SYLLABUS_DATA));
-    Object.values(cat).forEach(paper => {
-      paper.sections = (paper.sections || []).filter(sec => !delSecs.has(sec.id) && !isTombstoned('sec:' + sec.id)).map(sec => {
-        if(Array.isArray(sec.topics)) sec.topics = filterTopicsForSec(sec.id, sec.topics);
-        if(Array.isArray(sec.mainsTopics)) sec.mainsTopics = filterTopicsForSec(sec.id + '::MAINS', sec.mainsTopics);
-        ['mainsChapters','subChapters'].forEach(field => {
-          if(Array.isArray(sec[field])){
-            sec[field] = sec[field].filter(ch => !delSecs.has(ch.id) && !isTombstoned('sec:' + ch.id)).map(ch => {
-              if(Array.isArray(ch.topics)) ch.topics = filterTopicsForSec(ch.id, ch.topics);
+  if(ST.syllabusCatalog){
+    Object.values(ST.syllabusCatalog).forEach(paper => {
+      if(!paper || !Array.isArray(paper.sections)) return;
+      paper.sections = paper.sections.filter(sec => !delSecs.has(sec.id) && !isTombstoned('sec:' + sec.id)).map(sec => {
+        if(isScopeCleared(sec.id)){
+          sec.topics = [];
+          if(ST.customSyllabusTopics) ST.customSyllabusTopics[sec.id] = [];
+        } else if(Array.isArray(sec.topics)){
+          sec.topics = filterTopics(sec.id, sec.topics);
+        }
+        if(isScopeCleared(sec.id + '::MAINS')){
+          if(Array.isArray(sec.mainsTopics)) sec.mainsTopics = [];
+          if(ST.mainsOnlyTopics) ST.mainsOnlyTopics[sec.id] = [];
+        } else if(Array.isArray(sec.mainsTopics)){
+          sec.mainsTopics = filterTopics(sec.id + '::MAINS', sec.mainsTopics);
+        }
+        ['mainsChapters','subChapters'].forEach(f => {
+          if(Array.isArray(sec[f])){
+            sec[f] = sec[f].filter(ch => !delSecs.has(ch.id) && !isTombstoned('sec:' + ch.id)).map(ch => {
+              if(isScopeCleared(ch.id)) ch.topics = [];
+              else if(Array.isArray(ch.topics)) ch.topics = filterTopics(ch.id, ch.topics);
               return ch;
             });
           }
@@ -4122,65 +4567,62 @@ function initSyllabusCatalog(){
         return sec;
       });
     });
-    ST.syllabusCatalog = cat;
-    const allIds = [];
-    Object.values(DEFAULT_SYLLABUS_DATA).forEach(p => {
-      (p.sections || []).forEach(sec => {
-        allIds.push(sec.id);
-        ['mainsChapters','subChapters'].forEach(f => (sec[f] || []).forEach(ch => allIds.push(ch.id)));
-      });
-    });
-    ST.seededSyllabusIds = Array.from(new Set([...ST.seededSyllabusIds, ...allIds]));
-  } else {
-    Object.entries(DEFAULT_SYLLABUS_DATA).forEach(([pk, defPaper]) => {
-      if(!ST.syllabusCatalog[pk]) ST.syllabusCatalog[pk] = JSON.parse(JSON.stringify(defPaper));
-      const targetPaper = ST.syllabusCatalog[pk];
-      if(!Array.isArray(targetPaper.sections)) targetPaper.sections = [];
-      (defPaper.sections || []).forEach(defSec => {
-        const existingSec = targetPaper.sections.find(s => s.id === defSec.id);
-        if(!existingSec){
-          if(!ST._initialized && !ST.seededSyllabusIds.includes(defSec.id) && !delSecs.has(defSec.id) && !isTombstoned('sec:' + defSec.id)){
-            targetPaper.sections.push(JSON.parse(JSON.stringify(defSec)));
-            ST.seededSyllabusIds.push(defSec.id);
-            ['mainsChapters','subChapters'].forEach(f => (defSec[f] || []).forEach(ch => {
-              if(!ST.seededSyllabusIds.includes(ch.id)) ST.seededSyllabusIds.push(ch.id);
-            }));
-          }
-        } else {
-          ['mainsChapters','subChapters'].forEach(f => {
-            if(Array.isArray(defSec[f])){
-              if(!Array.isArray(existingSec[f])) existingSec[f] = [];
-              defSec[f].forEach(defCh => {
-                if(!existingSec[f].some(c => c.id === defCh.id) && !ST._initialized && !ST.seededSyllabusIds.includes(defCh.id) && !delSecs.has(defCh.id) && !isTombstoned('sec:' + defCh.id)){
-                  existingSec[f].push(JSON.parse(JSON.stringify(defCh)));
-                  ST.seededSyllabusIds.push(defCh.id);
-                }
-              });
-            }
-          });
-        }
-      });
+  }
+  if(Array.isArray(ST.vocab)) ST.vocab = ST.vocab.filter(v => v && !isTombstoned('vocab:' + v.id));
+  if(Array.isArray(ST.notes)) ST.notes = ST.notes.filter(n => n && !isTombstoned('note:' + n.id));
+  if(Array.isArray(ST.subjects)) ST.subjects = ST.subjects.filter(s => s && !isTombstoned('subj:' + s.id));
+  if(ST.chapterPrePyqs){
+    Object.keys(ST.chapterPrePyqs).forEach(k => {
+      if(Array.isArray(ST.chapterPrePyqs[k])) ST.chapterPrePyqs[k] = ST.chapterPrePyqs[k].filter(p => p && !isTombstoned('pyq:' + p.id));
     });
   }
-  SYLLABUS_DATA = ST.syllabusCatalog;
-  // Always strip any user-deleted or tombstoned sections/topics from live ST.syllabusCatalog
-  Object.values(SYLLABUS_DATA).forEach(paper => {
-    paper.sections = (paper.sections || []).filter(sec => !delSecs.has(sec.id) && !isTombstoned('sec:' + sec.id)).map(sec => {
-      if(Array.isArray(sec.topics)) sec.topics = filterTopicsForSec(sec.id, sec.topics);
-      if(Array.isArray(sec.mainsTopics)) sec.mainsTopics = filterTopicsForSec(sec.id + '::MAINS', sec.mainsTopics);
-      ['mainsChapters','subChapters'].forEach(f => {
-        if(Array.isArray(sec[f])){
-          sec[f] = sec[f].filter(ch => !delSecs.has(ch.id) && !isTombstoned('sec:' + ch.id)).map(ch => {
-            if(Array.isArray(ch.topics)) ch.topics = filterTopicsForSec(ch.id, ch.topics);
-            return ch;
-          });
-        }
-      });
-      return sec;
+  if(ST.chapterMainsPyqs){
+    Object.keys(ST.chapterMainsPyqs).forEach(k => {
+      if(Array.isArray(ST.chapterMainsPyqs[k])) ST.chapterMainsPyqs[k] = ST.chapterMainsPyqs[k].filter(p => p && !isTombstoned('pyq:' + p.id));
+    });
+  }
+  if(ST.recallTicker && Array.isArray(ST.recallTicker.customItems)){
+    ST.recallTicker.customItems = ST.recallTicker.customItems.filter(it => it && !isTombstoned('ticker:' + it.id));
+  }
+  if(Array.isArray(ST.lexiconCategories)){
+    ST.lexiconCategories = ST.lexiconCategories.filter(c => c && !isTombstoned('lexcat:' + c.id));
+  }
+}
+
+function buildInitialSeedState(){
+  const cat = JSON.parse(JSON.stringify(DEFAULT_SYLLABUS_DATA));
+  const allIds = [];
+  Object.values(cat).forEach(p => {
+    (p.sections || []).forEach(sec => {
+      allIds.push(sec.id);
+      ['mainsChapters','subChapters'].forEach(f => (sec[f] || []).forEach(ch => allIds.push(ch.id)));
     });
   });
+  ST.syllabusCatalog = cat;
+  ST.seededSyllabusIds = allIds;
+  ST.subjects = JSON.parse(JSON.stringify(DEFAULT_SUBJECTS));
+  ST.seededSubjectIds = DEFAULT_SUBJECTS.map(d => d.id);
   ST._initialized = true;
-  saveState(true);
+  ST._seeded = true;
+  SYLLABUS_DATA = ST.syllabusCatalog;
+}
+
+function initSyllabusCatalog(){
+  if(!Array.isArray(ST._deletedIds)) ST._deletedIds = [];
+  if(!Array.isArray(ST._clearedScopes)) ST._clearedScopes = [];
+  if(!ST.seededSyllabusIds) ST.seededSyllabusIds = [];
+  // Strict one-time seeding: ONLY seed defaults if ST has never been seeded/saved yet
+  if(!ST.syllabusCatalog && !ST._seeded && !ST._initialized){
+    buildInitialSeedState();
+  } else if(!ST.syllabusCatalog){
+    ST.syllabusCatalog = {};
+  }
+  SYLLABUS_DATA = ST.syllabusCatalog;
+  enforceAllTombstonesAndClearedScopes();
+  if(_idbBootstrapped){
+    ST._initialized = true;
+    ST._seeded = true;
+  }
 }
 
 let SYLLABUS_DATA = DEFAULT_SYLLABUS_DATA;
@@ -4215,7 +4657,7 @@ function loadState(){
       0:['revision','answer_writing','current'],
     };
   }
-  if(!ST._initialized){
+  if(!ST._seeded && !ST._initialized){
     if(!ST.seededSubjectIds) ST.seededSubjectIds = (ST.subjects && ST.subjects.length) ? DEFAULT_SUBJECTS.map(d => d.id) : [];
     if(!ST.subjects || !ST.subjects.length){
       ST.subjects = JSON.parse(JSON.stringify(DEFAULT_SUBJECTS));
@@ -4297,7 +4739,7 @@ function getAllPaperSections(paperKey){
   const deletedSecs = new Set(ST.deletedSyllabusSections || []);
   const renames = ST.syllabusSectionRenames || {};
   const all = [...base, ...custom]
-    .filter(sec => !deletedSecs.has(sec.id))
+    .filter(sec => !deletedSecs.has(sec.id) && !isTombstoned('sec:' + sec.id))
     .map(sec => renames[sec.id] ? { ...sec, title: renames[sec.id] } : sec);
   const order = ST.syllabusSectionOrder && ST.syllabusSectionOrder[paperKey];
   if(!Array.isArray(order) || !order.length) return all;
@@ -4535,6 +4977,10 @@ function getSyllabusCompletion(){
 //  TABS
 // ═══════════════════════════════════════════
 function switchTab(id){
+  if(id==='settings'){
+    if(typeof window.openSettingsModal==='function') window.openSettingsModal();
+    return;
+  }
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+id));
   if(id==='dashboard') renderDashboard();
@@ -4543,7 +4989,6 @@ function switchTab(id){
   if(id==='tests') renderTestsHub();
   if(id==='analytics') renderAnalytics(analyticsDays || 7);
   if(id==='notes') renderNotes();
-  if(id==='settings') renderSettings();
   if(id==='hindu'){ if(!ST.vocab)ST.vocab=[]; renderHindu(); }
   const activePanel = document.getElementById('tab-'+id);
   if(activePanel){
@@ -5068,10 +5513,11 @@ function renderDashSubjectCharts(){
 // ═══════════════════════════════════════════
 function renderDashboard(){
   renderHeader();
-  // Quote
+  // Quote & Personalized Greeting
   const q=QUOTES[Math.floor(Date.now()/3600000)%QUOTES.length];
   document.getElementById('moti-quote').textContent=q.q;
-  document.getElementById('moti-author').textContent=q.a;
+  const fullName = (ST.profile && ST.profile.fullName) || (ST.settings && ST.settings.name) || '';
+  document.getElementById('moti-author').textContent = (fullName && fullName !== 'Aspirant') ? `${q.a}  •  Welcome back, ${fullName}` : q.a;
 
   // Ring
   const target=ST.settings.dailyTarget*60;
@@ -5903,6 +6349,14 @@ window.confirmAddCustomTopic = function(){
   const secId = document.getElementById('atm-section-id').value;
   const name = document.getElementById('atm-topic-name').value.trim();
   if(!name){ showToast('Please enter a topic name', true); return; }
+  const scopeId = _atmTrack === 'mains' ? (secId + '::MAINS') : secId;
+  if(Array.isArray(ST._clearedScopes)) ST._clearedScopes = ST._clearedScopes.filter(x => x !== scopeId);
+  if(ST.deletedSyllabusTopics && Array.isArray(ST.deletedSyllabusTopics[scopeId])){
+    ST.deletedSyllabusTopics[scopeId] = ST.deletedSyllabusTopics[scopeId].filter(t => t !== name);
+  }
+  if(Array.isArray(ST._deletedIds)){
+    ST._deletedIds = ST._deletedIds.filter(id => id !== ('topic:' + scopeId + '::' + name));
+  }
   if(_atmTrack === 'mains'){
     if(!ST.mainsOnlyTopics) ST.mainsOnlyTopics = {};
     if(!ST.mainsOnlyTopics[secId]) ST.mainsOnlyTopics[secId] = [];
@@ -5949,11 +6403,23 @@ window.confirmRenameModalAction = function(){
 window.confirmClearSectionTopics = function(){
   const secId = document.getElementById('rim-sec-id').value;
   const oldName = document.getElementById('rim-old-name').value;
+  markScopeCleared(secId);
+  markScopeCleared(secId + '::MAINS');
   if(!ST.deletedSyllabusTopics) ST.deletedSyllabusTopics = {};
   if(!ST.deletedSyllabusTopics[secId]) ST.deletedSyllabusTopics[secId] = [];
   if(!ST.customSyllabusTopics) ST.customSyllabusTopics = {};
+  (ST.customSyllabusTopics[secId] || []).forEach(t => {
+    if(!ST.deletedSyllabusTopics[secId].includes(t)) ST.deletedSyllabusTopics[secId].push(t);
+    markItemTombstoned('topic:' + secId + '::' + t);
+  });
   ST.customSyllabusTopics[secId] = [];
   if(!ST.mainsOnlyTopics) ST.mainsOnlyTopics = {};
+  (ST.mainsOnlyTopics[secId] || []).forEach(t => {
+    const mKey = secId + '::MAINS';
+    if(!ST.deletedSyllabusTopics[mKey]) ST.deletedSyllabusTopics[mKey] = [];
+    if(!ST.deletedSyllabusTopics[mKey].includes(t)) ST.deletedSyllabusTopics[mKey].push(t);
+    markItemTombstoned('topic:' + mKey + '::' + t);
+  });
   ST.mainsOnlyTopics[secId] = [];
 
   const markBaseTopicsDeleted = (targetSec, suffix = '') => {
@@ -6002,11 +6468,17 @@ window.confirmClearSectionTopics = function(){
     });
   });
 
+  if(ST.syllabusTopicRenames){
+    delete ST.syllabusTopicRenames[secId];
+    delete ST.syllabusTopicRenames[secId + '::MAINS'];
+  }
   if(ST.syllabusTopicOrder){
     delete ST.syllabusTopicOrder[secId];
     delete ST.syllabusTopicOrder[secId + '::MAINS'];
   }
+  enforceAllTombstonesAndClearedScopes();
   saveState();
+  if(typeof window.flushCloudAutoSyncNow === 'function') window.flushCloudAutoSyncNow();
   closeModal('rename-item-modal');
   renderSyllabus();
   renderDashboard();
@@ -6080,6 +6552,7 @@ window.confirmDeleteRenamedItem = function(){
       ST.syllabusSectionOrder[activeSyllPaper] = ST.syllabusSectionOrder[activeSyllPaper].filter(id => id !== secId);
     }
     saveState();
+    if(typeof window.flushCloudAutoSyncNow === 'function') window.flushCloudAutoSyncNow();
     closeModal('rename-item-modal');
     renderSyllabus();
     renderDashboard();
@@ -6146,6 +6619,7 @@ window.confirmDeleteRenamedItem = function(){
   if(ST.chapterMainsPyqs) delete ST.chapterMainsPyqs[key];
 
   saveState();
+  if(typeof window.flushCloudAutoSyncNow === 'function') window.flushCloudAutoSyncNow();
   closeModal('rename-item-modal');
   renderSyllabus();
   renderDashboard();
@@ -6166,11 +6640,20 @@ window.confirmRenameItem = function(){
       const found = (list || []).find(s => s.id === secId);
       if(found){ found.title = newName; updatedCustom = true; }
     });
+    Object.values(ST.syllabusCatalog || {}).forEach(paper => {
+      (paper.sections || []).forEach(sec => {
+        if(sec.id === secId) sec.title = newName;
+        ['mainsChapters','subChapters'].forEach(f => {
+          (sec[f] || []).forEach(ch => { if(ch.id === secId) ch.title = newName; });
+        });
+      });
+    });
     if(!updatedCustom){
       if(!ST.syllabusSectionRenames) ST.syllabusSectionRenames = {};
       ST.syllabusSectionRenames[secId] = newName;
     }
     saveState();
+    if(typeof window.flushCloudAutoSyncNow === 'function') window.flushCloudAutoSyncNow();
     closeModal('rename-item-modal');
     renderSyllabus();
     renderDashboard();
@@ -6181,6 +6664,12 @@ window.confirmRenameItem = function(){
   // Renaming a topic/chapter: migrate all keyed data cleanly
   const prefix = _rimTrack === 'mains' ? (secId + '::MAINS::') : (secId + '::');
   const orderKey = _rimTrack === 'mains' ? (secId + '::MAINS') : secId;
+  if(ST.deletedSyllabusTopics && Array.isArray(ST.deletedSyllabusTopics[orderKey])){
+    ST.deletedSyllabusTopics[orderKey] = ST.deletedSyllabusTopics[orderKey].filter(t => t !== newName);
+  }
+  if(Array.isArray(ST._deletedIds)){
+    ST._deletedIds = ST._deletedIds.filter(id => id !== ('topic:' + orderKey + '::' + newName));
+  }
   const oldKey = prefix + oldName;
   const newKey = prefix + newName;
   if(ST.syllabusProgress && ST.syllabusProgress[oldKey] !== undefined){
@@ -6232,7 +6721,27 @@ window.confirmRenameItem = function(){
     }
   }
 
+  Object.values(ST.syllabusCatalog || {}).forEach(paper => {
+    (paper.sections || []).forEach(sec => {
+      if(sec.id === secId){
+        if(_rimTrack === 'mains' && Array.isArray(sec.mainsTopics)){
+          sec.mainsTopics = sec.mainsTopics.map(t => t === oldName ? newName : t);
+        } else if(_rimTrack !== 'mains' && Array.isArray(sec.topics)){
+          sec.topics = sec.topics.map(t => t === oldName ? newName : t);
+        }
+      }
+      ['mainsChapters','subChapters'].forEach(f => {
+        (sec[f] || []).forEach(ch => {
+          if(ch.id === secId && Array.isArray(ch.topics)){
+            ch.topics = ch.topics.map(t => t === oldName ? newName : t);
+          }
+        });
+      });
+    });
+  });
+
   saveState();
+  if(typeof window.flushCloudAutoSyncNow === 'function') window.flushCloudAutoSyncNow();
   closeModal('rename-item-modal');
   renderSyllabus();
   renderDashboard();
@@ -6275,10 +6784,10 @@ function getMainsTrackTopics(secId){
   const renames = (ST.syllabusTopicRenames && ST.syllabusTopicRenames[mKey]) || {};
   const deleted = new Set((ST.deletedSyllabusTopics && ST.deletedSyllabusTopics[mKey]) || []);
   const baseMains = ((sec && sec.mainsTopics) || [])
-    .filter(t => !deleted.has(t) && !deleted.has(renames[t] || t))
+    .filter(t => !deleted.has(t) && !deleted.has(renames[t] || t) && !isTombstoned('topic:' + mKey + '::' + t))
     .map(t => renames[t] || t);
   const customMains = ((ST.mainsOnlyTopics && ST.mainsOnlyTopics[secId]) || [])
-    .filter(t => !deleted.has(t));
+    .filter(t => !deleted.has(t) && !isTombstoned('topic:' + mKey + '::' + t));
   const list = [...baseMains, ...customMains];
   const order = ST.syllabusTopicOrder && ST.syllabusTopicOrder[mKey];
   if(!Array.isArray(order) || !order.length) return list;
@@ -6331,7 +6840,7 @@ function getChaptersForSection(sec, field = 'mainsChapters', orderSuffix = '::MA
   const deletedSecs = new Set(ST.deletedSyllabusSections || []);
   const renames = ST.syllabusSectionRenames || {};
   const list = base
-    .filter(ch => !deletedSecs.has(ch.id))
+    .filter(ch => !deletedSecs.has(ch.id) && !isTombstoned('sec:' + ch.id))
     .map(ch => renames[ch.id] ? { ...ch, title: renames[ch.id] } : ch);
   const order = ST.syllabusSectionOrder && ST.syllabusSectionOrder[sec.id + orderSuffix];
   if(!Array.isArray(order) || !order.length) return list;
@@ -6345,11 +6854,11 @@ function getMainsChaptersForSection(sec){
 function getAllSectionTopics(sec){
   const renames = (ST.syllabusTopicRenames && ST.syllabusTopicRenames[sec.id]) || {};
   const deleted = new Set((ST.deletedSyllabusTopics && ST.deletedSyllabusTopics[sec.id]) || []);
-  const renamedBase = (sec.topics || [])
-    .filter(t => !deleted.has(t) && !deleted.has(renames[t] || t))
+  const renamedBase = isScopeCleared(sec.id) ? [] : (sec.topics || [])
+    .filter(t => !deleted.has(t) && !deleted.has(renames[t] || t) && !isTombstoned('topic:' + sec.id + '::' + t))
     .map(t => renames[t] || t);
   const customs = ((ST.customSyllabusTopics && ST.customSyllabusTopics[sec.id]) || [])
-    .filter(t => !deleted.has(t));
+    .filter(t => !deleted.has(t) && !isTombstoned('topic:' + sec.id + '::' + t));
   const all = [...renamedBase, ...customs];
   const order = ST.syllabusTopicOrder && ST.syllabusTopicOrder[sec.id];
   if(!Array.isArray(order) || !order.length) return all;
@@ -6361,14 +6870,24 @@ function getAllSectionTopics(sec){
   });
 }
 
+const PAPER_ORDER = ['csat', 'gs1', 'gs2', 'gs3', 'gs4', 'essay', 'optional1', 'optional2'];
+function getOrderedPaperEntries(catalog = SYLLABUS_DATA){
+  const entries = Object.entries(catalog || {});
+  return entries.sort(([a], [b]) => {
+    const ia = PAPER_ORDER.indexOf(a);
+    const ib = PAPER_ORDER.indexOf(b);
+    return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+  });
+}
+
 function renderSyllabus(){
   document.getElementById('syll-overall-pct').textContent = getSyllabusCompletion() + '% Complete';
   const syllBadge = document.getElementById('syll-pyq-total-badge');
   if(syllBadge) syllBadge.textContent = `${PYQ_MASTER_DB.length} PYQs`;
 
-  // Paper tabs with dynamic optional name
+  // Paper tabs with dynamic optional name (CSAT first, then GS1..GS4, Essay, Optional 1 & 2)
   const optName = ST.settings.optionalSubject || 'Optional';
-  document.getElementById('syll-paper-tabs').innerHTML = Object.entries(SYLLABUS_DATA).map(([k,v])=>{
+  document.getElementById('syll-paper-tabs').innerHTML = getOrderedPaperEntries(SYLLABUS_DATA).map(([k,v])=>{
     let tot=0, done=0;
     getAllPaperSections(k).forEach(sec => {
       const topics = getAllSectionTopics(sec);
@@ -6865,6 +7384,7 @@ window.savePrePyqItem = function(){
 
 window.deletePrePyqItem = function(key, id){
   if(!ST.chapterPrePyqs || !ST.chapterPrePyqs[key]) return;
+  markItemTombstoned('pyq:' + id);
   ST.chapterPrePyqs[key] = ST.chapterPrePyqs[key].filter(x => x.id !== id);
   saveState();
   renderPrePyqList(key);
@@ -7064,6 +7584,7 @@ window.cycleMainsPyqStatus = function(key, id){
 
 window.deleteMainsPyqItem = function(key, id){
   if(!ST.chapterMainsPyqs || !ST.chapterMainsPyqs[key]) return;
+  markItemTombstoned('pyq:' + id);
   ST.chapterMainsPyqs[key] = ST.chapterMainsPyqs[key].filter(x => x.id !== id);
   saveState();
   renderMainsPyqList(key);
@@ -7278,7 +7799,11 @@ window.saveEditedPyq = function(){
 window.openGlobalAddPyqModal = function(ctx){
   const f = PYQ_FILTERS[ctx] || {};
   const paperSel = document.getElementById('gapyq-paper');
-  const papers = Object.entries(PAPER_DISPLAY_LABELS);
+  const papers = Object.entries(PAPER_DISPLAY_LABELS).sort(([a], [b]) => {
+    const ia = PAPER_ORDER.indexOf(a);
+    const ib = PAPER_ORDER.indexOf(b);
+    return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+  });
   paperSel.innerHTML = papers.map(([pk, lbl]) => `<option value="${pk}">${esc(lbl)}</option>`).join('');
   if(f.paper && f.paper !== 'all'){
     const foundPk = papers.find(([, lbl]) => lbl === f.paper)?.[0];
@@ -7363,7 +7888,13 @@ function renderPyqExplorer(ctx){
     return sortFn ? vals.sort(sortFn) : vals.sort((a,b) => String(a).localeCompare(String(b)));
   };
 
-  const paperOpts   = uniqOpts('paper');
+  const orderedPaperLabels = PAPER_ORDER.map(k => PAPER_DISPLAY_LABELS[k]).filter(Boolean);
+  const paperOpts   = uniqOpts('paper', (a, b) => {
+    const ia = orderedPaperLabels.indexOf(a);
+    const ib = orderedPaperLabels.indexOf(b);
+    if(ia !== -1 || ib !== -1) return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+    return String(a).localeCompare(String(b));
+  });
   const subjOpts    = uniqOpts('subject');
   const chapOpts    = uniqOpts('chapter');
   const themeOpts   = uniqOpts('theme');
@@ -8912,15 +9443,20 @@ function renderNotes(){
   }
 }
 
-window.deleteNote=(id)=>{ ST.notes=ST.notes.filter(n=>n.id!==id); saveState(); renderNotes(); showToast('🗑 Note deleted'); };
+window.deleteNote=(id)=>{ markItemTombstoned('note:' + id); ST.notes=(ST.notes||[]).filter(n=>n.id!==id); saveState(); renderNotes(); showToast('🗑 Note deleted'); };
 document.getElementById('note-search').addEventListener('input',renderNotes);
 
 // ═══════════════════════════════════════════
 //  SETTINGS
 // ═══════════════════════════════════════════
 function renderSettings(){
-  document.getElementById('set-name').value=ST.settings.name||'';
+  if(!ST.profile) ST.profile = { fullName: (ST.settings && ST.settings.name) || 'Aspirant', username: '' };
+  document.getElementById('set-name').value = ST.profile.fullName || ST.settings.name || '';
+  const userEl = document.getElementById('set-username');
+  if(userEl) userEl.value = ST.profile.username || '';
   document.getElementById('set-exam-date').value=ST.settings.examDate||'';
+  const mainsEl = document.getElementById('set-mains-date');
+  if(mainsEl) mainsEl.value = ST.settings.mainsDate || '';
   const optEl = document.getElementById('set-optional-name');
   if(optEl) optEl.value = ST.settings.optionalSubject || '';
   document.getElementById('set-target').value=ST.settings.dailyTarget||12;
@@ -8970,16 +9506,30 @@ window.toggleRotationDay = function(day, subj){
   renderSettings();
 };
 
+window.openSettingsModal = function(){
+  renderSettings();
+  openModal('settings-modal');
+  if(typeof window.refreshLucideIcons === 'function') window.refreshLucideIcons();
+};
+
 window.saveSettings = function(){
   const nameEl   = document.getElementById('set-name');
+  const userEl   = document.getElementById('set-username');
   const examEl   = document.getElementById('set-exam-date');
+  const mainsEl  = document.getElementById('set-mains-date');
   const optEl    = document.getElementById('set-optional-name');
   const targetEl = document.getElementById('set-target');
   const autoEl   = document.getElementById('set-auto-plan');
 
   if(!ST.settings) ST.settings = {};
-  if(nameEl)   ST.settings.name = nameEl.value.trim() || 'Aspirant';
+  if(!ST.profile) ST.profile = {};
+  const fullName = (nameEl ? nameEl.value.trim() : '') || 'Aspirant';
+  const username = userEl ? userEl.value.trim() : (ST.profile.username || '');
+  ST.profile.fullName = fullName;
+  ST.profile.username = username;
+  ST.settings.name = fullName;
   if(examEl)   ST.settings.examDate = examEl.value;
+  if(mainsEl)  ST.settings.mainsDate = mainsEl.value;
   if(optEl)    ST.settings.optionalSubject = optEl.value.trim() || 'Optional Subject';
   if(targetEl) ST.settings.dailyTarget = parseFloat(targetEl.value) || 12;
   if(autoEl)   ST.settings.autoDailyPlan = autoEl.checked;
@@ -8999,6 +9549,8 @@ window.saveSettings = function(){
   renderHeader();
   renderDashboard();
   renderPlanner();
+  if(typeof setCloudPillState === 'function') setCloudPillState(_lastCloudPillState);
+  closeModal('settings-modal');
   showToast('✅ Settings saved successfully!');
 };
 
@@ -9118,6 +9670,14 @@ const TOPIC_COLORS={
   'PubAd Paper 1':'#0284c7','PubAd Paper 2':'#7c3aed',General:'#64748b'
 };
 
+const DEFAULT_LEXICON_CATEGORIES = [
+  { id: 'hindu',     icon: '📰', label: 'The Hindu' },
+  { id: 'vocab',     icon: '📖', label: 'Pure Vocabulary' },
+  { id: 'keyword',   icon: '🔑', label: 'Technical Keywords' },
+  { id: 'quote',     icon: '💬', label: 'Quotes & Thinkers' },
+  { id: 'committee', icon: '🏛️', label: 'Committees, Commissions & Cases' }
+];
+
 const ENTRY_TYPE_META = {
   hindu:     { icon:'📰', label:'The Hindu' },
   vocab:     { icon:'📖', label:'Vocabulary' },
@@ -9126,12 +9686,30 @@ const ENTRY_TYPE_META = {
   committee: { icon:'🏛️', label:'Committee / Case' }
 };
 
+function getLexiconCategories(){
+  if(!Array.isArray(ST.lexiconCategories)){
+    ST.lexiconCategories = DEFAULT_LEXICON_CATEGORIES
+      .filter(c => !isTombstoned('lexcat:' + c.id))
+      .map(c => ({ ...c }));
+  } else {
+    ST.lexiconCategories = ST.lexiconCategories.filter(c => c && !isTombstoned('lexcat:' + c.id));
+  }
+  return ST.lexiconCategories;
+}
+
+function getLexiconCategoryMeta(id){
+  const found = getLexiconCategories().find(c => c.id === id);
+  if(found) return found;
+  return ENTRY_TYPE_META[id] || { icon:'🏷️', label: id || 'General' };
+}
+
 function normalizeEntryType(t){
-  if(t === 'hindu') return 'hindu';
-  if(t === 'keyword' || t === 'term') return 'keyword';
-  if(t === 'quote') return 'quote';
-  if(t === 'committee') return 'committee';
-  return 'vocab';
+  if(!t) return 'vocab';
+  if(t === 'term') return 'keyword';
+  const cats = getLexiconCategories();
+  if(cats.some(c => c.id === t)) return t;
+  if(ENTRY_TYPE_META[t]) return t;
+  return String(t);
 }
 
 function normalizeVocabStatus(s){
@@ -9140,8 +9718,21 @@ function normalizeVocabStatus(s){
   return 'new';
 }
 
+function normalizeVocabSubjectName(s){
+  return String(s || '')
+    .replace(/^(?:gs\s*[1-4]|paper\s*[1-4]|optional\s*[1-2]?)\s*[·:\-–—|]+\s*/i, '')
+    .trim()
+    .toLowerCase();
+}
+
+function subjectsMatch(a, b){
+  const na = normalizeVocabSubjectName(a);
+  const nb = normalizeVocabSubjectName(b);
+  return !!na && !!nb && na === nb;
+}
+
 function normalizeVocabEntry(v){
-  const primarySubject = v.primarySubject || v.topic || 'The Hindu / Editorial';
+  const primarySubject = (v.primarySubject || v.subject || v.topic || 'The Hindu / Editorial').trim();
   const connectedSubjects = Array.isArray(v.connectedSubjects) ? v.connectedSubjects : [];
   const entryType = normalizeEntryType(v.entryType || v.type || 'vocab');
   const status = normalizeVocabStatus(v.status);
@@ -9157,8 +9748,82 @@ const NEXT_STATUS={new:'review',review:'mastered',review2:'mastered',review3:'ma
 let _vcSelectedConnected = new Set();
 let hvEntryTypeFilter = 'all';
 
+const INDIAN_SOCIETY_CASTE_KEYWORDS = [
+  { id: 'kw_indsoc_caste_01', word: 'Ascribed vs achieved status' },
+  { id: 'kw_indsoc_caste_02', word: 'Caste as a state of mind (Ambedkar)' },
+  { id: 'kw_indsoc_caste_03', word: 'Secularisation of caste (M.N Srinivas)' },
+  { id: 'kw_indsoc_caste_04', word: 'Mandalisation of politics' },
+  { id: 'kw_indsoc_caste_05', word: 'Subaltern counterpublics' },
+  { id: 'kw_indsoc_caste_06', word: 'Labour market segmentation' },
+  { id: 'kw_indsoc_caste_07', word: 'Elite capture' },
+  { id: 'kw_indsoc_caste_08', word: 'Tokenism vs transformation' },
+  { id: 'kw_indsoc_caste_09', word: 'Caste-neutral, not caste-blind' },
+  { id: 'kw_indsoc_caste_10', word: 'Annihilation of Caste' },
+  { id: 'kw_indsoc_caste_11', word: 'Caste Ghettoization' },
+  { id: 'kw_indsoc_caste_12', word: 'Caste-Class Overlap' },
+  { id: 'kw_indsoc_caste_13', word: 'Caste in the Boardroom' },
+  { id: 'kw_indsoc_caste_14', word: 'Globalized Caste' }
+];
+
+function seedIndianSocietyCasteKeywords(){
+  if(ST._seededVocabCaste) return false;
+  if(!ST.vocab) ST.vocab = [];
+  if(!Array.isArray(ST._deletedIds)) ST._deletedIds = [];
+  const existingIds = new Set(ST.vocab.map(v => v && v.id));
+  const existingWords = new Set(ST.vocab.map(v => (v && v.word ? v.word.trim().toLowerCase() : '')));
+  let changed = false;
+  INDIAN_SOCIETY_CASTE_KEYWORDS.forEach(item => {
+    const tombId = 'vocab:' + item.id;
+    if(typeof isTombstoned === 'function' && isTombstoned(tombId)) return;
+    if(existingIds.has(item.id) || existingWords.has(item.word.toLowerCase())) return;
+    ST.vocab.push({
+      id: item.id,
+      word: item.word,
+      meaning: '',
+      sentence: '',
+      example: '',
+      synonyms: '',
+      source: '',
+      theme: 'Caste',
+      entryType: 'keyword',
+      type: 'keyword',
+      primarySubject: 'Indian Society',
+      topic: 'Indian Society',
+      connectedSubjects: [],
+      status: 'new',
+      date: todayKey(),
+      reviewDates: [],
+      lastReviewed: null,
+      quizCorrect: 0,
+      quizWrong: 0
+    });
+    changed = true;
+  });
+  if(_idbBootstrapped) ST._seededVocabCaste = true;
+  return changed;
+}
+seedIndianSocietyCasteKeywords();
+
+function getAllVocabSubjectOptions(){
+  const seen = new Map();
+  const addSubj = (raw) => {
+    const clean = String(raw || '').trim();
+    if(!clean) return;
+    const key = normalizeVocabSubjectName(clean);
+    if(key && !seen.has(key)) seen.set(key, clean);
+  };
+  UPSC_VOCAB_SUBJECTS.forEach(addSubj);
+  (ST.vocab || []).forEach(v => {
+    if(!v) return;
+    addSubj(v.primarySubject || v.subject || v.topic);
+    if(Array.isArray(v.connectedSubjects)) v.connectedSubjects.forEach(addSubj);
+  });
+  return Array.from(seen.values());
+}
+
 function populateVocabSubjectControls(){
-  const subjOpts = UPSC_VOCAB_SUBJECTS.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+  const allSubjs = getAllVocabSubjectOptions();
+  const subjOpts = allSubjs.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
   const vcTopic = document.getElementById('vc-topic');
   if(vcTopic) vcTopic.innerHTML = subjOpts;
   const fp = document.getElementById('hv-filter-primary');
@@ -9172,6 +9837,12 @@ function populateVocabSubjectControls(){
     const cur = fc.value || 'all';
     fc.innerHTML = `<option value="all">Connected: All Subjects</option>` + subjOpts;
     if([...fc.options].some(o => o.value === cur)) fc.value = cur;
+  }
+  const vcType = document.getElementById('vc-type');
+  if(vcType){
+    const curType = vcType.value || 'hindu';
+    vcType.innerHTML = getLexiconCategories().map(c => `<option value="${esc(c.id)}">${esc(c.icon || '🏷️')} ${esc(c.label)}</option>`).join('');
+    if([...vcType.options].some(o => o.value === curType)) vcType.value = curType;
   }
 }
 
@@ -9191,11 +9862,117 @@ window.toggleVocabConnectedSubj = function(subj){
   renderVocabConnectedPicker();
 };
 
+let _hvEditingCatId = null;
+let _hvAddingCat = false;
+
+window.renderLexiconCategoryPills = function(){
+  const host = document.getElementById('hv-entrytype-pills');
+  if(!host) return;
+  const cats = getLexiconCategories();
+  const allActive = hvEntryTypeFilter === 'all';
+  let html = `<button class="btn btn-xs hv-etype-btn ${allActive ? 'btn-primary' : 'btn-ghost'}" data-etype="all" onclick="window.hvSetEntryType('all')">🌐 All Entries</button>`;
+
+  cats.forEach(cat => {
+    const isActive = hvEntryTypeFilter === cat.id;
+    if(_hvEditingCatId === cat.id){
+      html += `<div style="display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:999px;background:var(--card);border:1px solid var(--primary)">
+        <input type="text" id="hv-edit-cat-inp" value="${esc(cat.label)}" style="!width:130px;width:130px;padding:2px 6px;font-size:11px;border-radius:6px" onkeydown="if(event.key==='Enter')window.saveLexiconCategoryRename('${esc(cat.id)}');if(event.key==='Escape')window.cancelLexiconCategoryRename();">
+        <button class="btn btn-primary btn-xs" style="padding:1px 6px;font-size:10px" onclick="window.saveLexiconCategoryRename('${esc(cat.id)}')">✓</button>
+        <button class="btn btn-ghost btn-xs" style="padding:1px 5px;font-size:10px" onclick="window.cancelLexiconCategoryRename()">✕</button>
+      </div>`;
+    } else {
+      html += `<div class="btn btn-xs hv-etype-btn ${isActive ? 'btn-primary' : 'btn-ghost'}" data-etype="${esc(cat.id)}" onclick="window.hvSetEntryType('${esc(cat.id)}')" style="display:inline-flex;align-items:center;gap:5px;padding-right:6px">
+        <span>${esc(cat.icon || '🏷️')} ${esc(cat.label)}</span>
+        <span onclick="event.stopPropagation();window.startRenameLexiconCategory('${esc(cat.id)}')" title="Rename filter" style="opacity:.65;cursor:pointer;font-size:10px;padding:0 2px">✏️</span>
+        <span onclick="event.stopPropagation();window.deleteLexiconCategory('${esc(cat.id)}')" title="Delete filter permanently" style="opacity:.75;cursor:pointer;font-size:12px;line-height:1;padding:0 2px;color:#fb7185">×</span>
+      </div>`;
+    }
+  });
+
+  if(_hvAddingCat){
+    html += `<div style="display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:999px;background:var(--card);border:1px solid var(--primary)">
+      <input type="text" id="hv-new-cat-inp" placeholder="New filter name..." style="!width:135px;width:135px;padding:2px 6px;font-size:11px;border-radius:6px" onkeydown="if(event.key==='Enter')window.confirmAddLexiconCategory();if(event.key==='Escape')window.toggleAddLexiconCategory(false);">
+      <button class="btn btn-primary btn-xs" style="padding:1px 7px;font-size:10px" onclick="window.confirmAddLexiconCategory()">Add</button>
+      <button class="btn btn-ghost btn-xs" style="padding:1px 5px;font-size:10px" onclick="window.toggleAddLexiconCategory(false)">✕</button>
+    </div>`;
+  } else {
+    html += `<button class="btn btn-ghost btn-xs" onclick="window.toggleAddLexiconCategory(true)" style="border-style:dashed;opacity:.85" title="Add a custom filter category pill">＋ Add Filter</button>`;
+  }
+
+  host.innerHTML = html;
+};
+
+window.startRenameLexiconCategory = function(id){
+  _hvEditingCatId = id;
+  _hvAddingCat = false;
+  window.renderLexiconCategoryPills();
+  setTimeout(() => {
+    const inp = document.getElementById('hv-edit-cat-inp');
+    if(inp){ inp.focus(); inp.select(); }
+  }, 40);
+};
+
+window.cancelLexiconCategoryRename = function(){
+  _hvEditingCatId = null;
+  window.renderLexiconCategoryPills();
+};
+
+window.saveLexiconCategoryRename = function(id){
+  const inp = document.getElementById('hv-edit-cat-inp');
+  const nextLabel = (inp ? inp.value : '').trim();
+  if(!nextLabel){ showToast('Filter name cannot be empty', true); return; }
+  const cats = getLexiconCategories();
+  const target = cats.find(c => c.id === id);
+  if(target){
+    target.label = nextLabel;
+    _hvEditingCatId = null;
+    saveState();
+    window.renderLexiconCategoryPills();
+    populateVocabSubjectControls();
+    renderVocabBrowse();
+    showToast(`✅ Renamed filter to "${nextLabel}"`);
+  }
+};
+
+window.deleteLexiconCategory = function(id){
+  markItemTombstoned('lexcat:' + id);
+  ST.lexiconCategories = getLexiconCategories().filter(c => c.id !== id);
+  if(hvEntryTypeFilter === id) hvEntryTypeFilter = 'all';
+  saveState();
+  window.renderLexiconCategoryPills();
+  populateVocabSubjectControls();
+  renderHindu();
+  showToast('🗑 Filter pill deleted permanently');
+};
+
+window.toggleAddLexiconCategory = function(forceShow){
+  _hvAddingCat = typeof forceShow === 'boolean' ? forceShow : !_hvAddingCat;
+  _hvEditingCatId = null;
+  window.renderLexiconCategoryPills();
+  if(_hvAddingCat){
+    setTimeout(() => document.getElementById('hv-new-cat-inp')?.focus(), 40);
+  }
+};
+
+window.confirmAddLexiconCategory = function(){
+  const inp = document.getElementById('hv-new-cat-inp');
+  const label = (inp ? inp.value : '').trim();
+  if(!label){ showToast('Enter a filter name', true); return; }
+  const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || ('cat_' + uid());
+  const id = getLexiconCategories().some(c => c.id === slug) ? (slug + '_' + uid().slice(0,4)) : slug;
+  const cats = getLexiconCategories();
+  cats.push({ id, icon: '🏷️', label });
+  ST.lexiconCategories = cats;
+  _hvAddingCat = false;
+  saveState();
+  window.renderLexiconCategoryPills();
+  populateVocabSubjectControls();
+  showToast(`✅ Added filter "${label}"!`);
+};
+
 window.hvSetEntryType = function(etype){
   hvEntryTypeFilter = etype || 'all';
-  document.querySelectorAll('.hv-etype-btn').forEach(b => {
-    b.className = 'btn btn-xs hv-etype-btn ' + (b.dataset.etype === hvEntryTypeFilter ? 'btn-primary' : 'btn-ghost');
-  });
+  window.renderLexiconCategoryPills();
   if(hvActiveMode === 'browse') renderVocabBrowse();
   else if(hvActiveMode === 'quiz') initQuiz();
 };
@@ -9221,7 +9998,7 @@ window.vcToggleBack = function(id){
   if(!back||!btn) return;
   const open = back.style.display==='block';
   back.style.display = open?'none':'block';
-  btn.textContent = open?'👁 Details':'🔼 Hide';
+  btn.textContent = open?'▾':'▴';
 };
 function populateVocabChapterSelect(selectedId=''){
   const sel = document.getElementById('vc-chapter');
@@ -9266,6 +10043,7 @@ window.vcEdit = function(id){
 function renderHindu(){
   if(!ST.vocab) ST.vocab=[];
   populateVocabSubjectControls();
+  if(typeof window.renderLexiconCategoryPills === 'function') window.renderLexiconCategoryPills();
   const today=todayKey();
   const todayEntries=ST.vocab.filter(v=>v.date===today);
   const mastered=ST.vocab.filter(v=>normalizeVocabStatus(v.status)==='mastered');
@@ -9283,7 +10061,15 @@ function renderHindu(){
 }
 
 /* ── BROWSE & MULTI-DIRECTIONAL FILTER ── */
-let hvTopicFilter='all', hvActiveMode='browse';
+let hvSelectedSubjects = new Set(), hvActiveMode='browse', hvRandomSampleIds = [];
+
+function hasActiveVocabFilter(){
+  const q        = (document.getElementById('hv-search')?.value||'').toLowerCase().trim();
+  const statusF  = document.getElementById('hv-filter-status')?.value||'all';
+  const primaryF = document.getElementById('hv-filter-primary')?.value||'all';
+  const connF    = document.getElementById('hv-filter-connected')?.value||'all';
+  return hvSelectedSubjects.size > 0 || hvEntryTypeFilter !== 'all' || primaryF !== 'all' || connF !== 'all' || statusF !== 'all' || q !== '';
+}
 
 function getFilteredVocabEntries(){
   if(!ST.vocab) ST.vocab=[];
@@ -9294,28 +10080,54 @@ function getFilteredVocabEntries(){
 
   let list = ST.vocab.map(normalizeVocabEntry);
   if(hvEntryTypeFilter !== 'all') list = list.filter(v => v.entryType === hvEntryTypeFilter);
-  if(hvTopicFilter !== 'all')     list = list.filter(v => v.primarySubject === hvTopicFilter);
-  if(primaryF !== 'all')          list = list.filter(v => v.primarySubject === primaryF);
-  if(connF !== 'all')             list = list.filter(v => (v.connectedSubjects||[]).includes(connF) || v.primarySubject === connF);
+  if(hvSelectedSubjects.size > 0){
+    const selArr = Array.from(hvSelectedSubjects);
+    list = list.filter(v => selArr.some(s => subjectsMatch(v.primarySubject, s) || (v.connectedSubjects||[]).some(cs => subjectsMatch(cs, s))));
+  }
+  if(primaryF !== 'all')          list = list.filter(v => subjectsMatch(v.primarySubject, primaryF));
+  if(connF !== 'all')             list = list.filter(v => (v.connectedSubjects||[]).some(cs => subjectsMatch(cs, connF)) || subjectsMatch(v.primarySubject, connF));
   if(statusF !== 'all')           list = list.filter(v => v.status === statusF);
-  if(q) list = list.filter(v => ((v.word||'')+' '+(v.meaning||'')+' '+(v.sentence||'')+' '+(v.example||'')+' '+(v.synonyms||'')+' '+(v.source||'')+' '+v.primarySubject+' '+(v.connectedSubjects||[]).join(' ')).toLowerCase().includes(q));
+  if(q) list = list.filter(v => ((v.word||'')+' '+(v.meaning||'')+' '+(v.sentence||'')+' '+(v.example||'')+' '+(v.synonyms||'')+' '+(v.source||'')+' '+(v.theme||'')+' '+v.primarySubject+' '+(v.connectedSubjects||[]).join(' ')).toLowerCase().includes(q));
   return list;
 }
+
+function pickRandomFiveVocab(list, forceReshuffle = false){
+  if(list.length <= 5) return list;
+  const byId = new Map(list.map(v => [v.id, v]));
+  if(!forceReshuffle && hvRandomSampleIds.length === 5 && hvRandomSampleIds.every(id => byId.has(id))){
+    return hvRandomSampleIds.map(id => byId.get(id));
+  }
+  const pool = list.slice();
+  for(let i = pool.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const picked = pool.slice(0, 5);
+  hvRandomSampleIds = picked.map(v => v.id);
+  return picked;
+}
+
+window.hvShuffleRandomFive = function(){
+  hvRandomSampleIds = [];
+  renderVocabBrowse();
+};
+
+window.hvClearAllFilters = function(){
+  hvSelectedSubjects.clear();
+  hvEntryTypeFilter = 'all';
+  if(typeof window.renderLexiconCategoryPills === 'function') window.renderLexiconCategoryPills();
+  const s = document.getElementById('hv-search'); if(s) s.value = '';
+  const fp = document.getElementById('hv-filter-primary'); if(fp) fp.value = 'all';
+  const fc = document.getElementById('hv-filter-connected'); if(fc) fc.value = 'all';
+  const fs = document.getElementById('hv-filter-status'); if(fs) fs.value = 'all';
+  renderVocabBrowse();
+};
 
 function renderVocabBrowse(){
   if(!ST.vocab) ST.vocab=[];
   populateVocabSubjectControls();
+  if(typeof window.renderLexiconCategoryPills === 'function') window.renderLexiconCategoryPills();
   const sortF = document.getElementById('hv-sort')?.value||'newest';
-
-  /* primary subject quick chips */
-  const normalizedAll = ST.vocab.map(normalizeVocabEntry);
-  const allTopics=['all',...new Set(normalizedAll.map(v=>v.primarySubject))];
-  document.getElementById('hv-topic-chips').innerHTML=allTopics.map(t=>{
-    const active=hvTopicFilter===t;
-    const c=TOPIC_COLORS[t]||'#64748b';
-    return `<span class="topic-filter-chip ${active?'active':''}" onclick="window.hvSetTopic('${esc(t)}')"
-      style="${active?'':'border-color:'+c+';color:'+c}">${t==='all'?'🌐 All Subjects':esc(t)}</span>`;
-  }).join('');
 
   let list = getFilteredVocabEntries();
   if(sortF==='newest')      list.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
@@ -9323,7 +10135,24 @@ function renderVocabBrowse(){
   else if(sortF==='alpha')  list.sort((a,b)=>(a.word||'').localeCompare(b.word||''));
   else if(sortF==='status') list.sort((a,b)=>['new','review','mastered'].indexOf(a.status)-['new','review','mastered'].indexOf(b.status));
 
-  document.getElementById('hv-count-info').textContent=`Showing ${list.length} of ${ST.vocab.length} entries`;
+  const isFiltered = hasActiveVocabFilter();
+  const countEl = document.getElementById('hv-count-info');
+  if(!isFiltered && list.length > 5){
+    list = pickRandomFiveVocab(list);
+    if(countEl){
+      countEl.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+        <span>🎲 Showing <strong>5 random</strong> entries of ${ST.vocab.length} total — select single/multi subject(s) or a filter above to view all matching entries</span>
+        <button class="btn btn-ghost btn-xs" onclick="window.hvShuffleRandomFive()">🎲 Shuffle 5</button>
+      </div>`;
+    }
+  } else {
+    if(countEl){
+      countEl.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+        <span>Showing ${list.length} of ${ST.vocab.length} entries</span>
+        ${isFiltered ? `<button class="btn btn-ghost btn-xs" onclick="window.hvClearAllFilters()">✕ Clear Filters (Back to Random 5)</button>` : ''}
+      </div>`;
+    }
+  }
 
   if(!list.length){
     document.getElementById('hv-vocab-grid').innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:40px 0;color:var(--muted-foreground)">
@@ -9336,54 +10165,62 @@ function renderVocabBrowse(){
   document.getElementById('hv-vocab-grid').innerHTML=list.map(v=>buildVocabCard(v)).join('');
 }
 
-window.hvSetTopic=function(t){ hvTopicFilter=t; renderVocabBrowse(); };
+window.hvSetTopic=function(t){
+  if(t === 'all'){
+    hvSelectedSubjects.clear();
+  } else {
+    if(hvSelectedSubjects.has(t)) hvSelectedSubjects.delete(t);
+    else hvSelectedSubjects.add(t);
+  }
+  if(hvActiveMode === 'browse') renderVocabBrowse();
+  else if(hvActiveMode === 'quiz') initQuiz();
+};
 
 function buildVocabCard(raw){
   const v = normalizeVocabEntry(raw);
   const tc = TOPIC_COLORS[v.primarySubject]||'#6366f1';
   const sc = STATUS_CLASS[v.status]||'vc-new';
-  const etMeta = ENTRY_TYPE_META[v.entryType] || ENTRY_TYPE_META.vocab;
+  const etMeta = getLexiconCategoryMeta(v.entryType);
   const bid = esc(v.id);
-  const connHtml = (v.connectedSubjects || []).map(cs => {
-    const cc = TOPIC_COLORS[cs] || '#64748b';
-    return `<span class="word-type-pill" style="background:${cc}18;color:${cc};border:1px dashed ${cc}55">+ ${esc(cs)}</span>`;
-  }).join('');
-  return `<div class="vocab-card card-pop ${sc}" id="vcard-${bid}">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:8px">
+  const hintParts = [
+    `${etMeta.icon} ${etMeta.label}`,
+    esc(v.primarySubject),
+    v.theme ? esc(v.theme) : '',
+    ...(v.connectedSubjects || []).map(cs => `+${esc(cs)}`),
+    STATUS_LABEL[v.status]
+  ].filter(Boolean);
+
+  return `<div class="vocab-card card-pop ${sc}" id="vcard-${bid}" onclick="window.vcToggleBack('${bid}')" style="cursor:pointer;padding:12px 14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
       <div style="flex:1;min-width:0">
-        <div style="font-weight:800;font-size:15px;line-height:1.35;word-break:break-word;margin-bottom:5px">${esc(v.word)}</div>
-        <div style="display:flex;gap:4px;flex-wrap:wrap">
-          <span class="word-type-pill" style="background:rgba(99,102,241,0.16);color:#a5b4fc;border:1px solid rgba(99,102,241,0.3)">${etMeta.icon} ${etMeta.label}</span>
-          <span class="word-type-pill" style="background:${tc}22;color:${tc};border:1px solid ${tc}44">🎯 ${esc(v.primarySubject)}</span>
-          ${connHtml}
-          <span class="word-type-pill" style="background:rgba(255,255,255,0.06);border:1px solid var(--card-border);color:var(--foreground)">${STATUS_LABEL[v.status]}</span>
-        </div>
+        <div style="font-weight:700;font-size:15px;line-height:1.35;word-break:break-word;color:var(--foreground)">${esc(v.word)}</div>
+        <div style="font-size:9.5px;line-height:1.4;color:var(--muted-foreground);opacity:.72;margin-top:3px;letter-spacing:.01em">${hintParts.join(' · ')}</div>
       </div>
-      <div style="display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0">
-        <button id="vcf-${bid}" onclick="window.vcToggleBack('${bid}')"
-          style="background:var(--accent);color:var(--foreground);border:1px solid var(--border);border-radius:5px;padding:3px 7px;font-size:11px;cursor:pointer;font-weight:600">👁 Details</button>
-        <button onclick="window.vcCycleStatus('${bid}')"
-          style="background:${tc};color:#fff;border:none;border-radius:5px;padding:3px 7px;font-size:11px;cursor:pointer;font-weight:600" title="Advance mastery status">▶ Next</button>
-        <button onclick="window.vcEdit('${bid}')"
-          style="background:#6366f1;color:#fff;border:none;border-radius:5px;padding:3px 7px;font-size:11px;cursor:pointer;font-weight:600">✏️</button>
-        <button onclick="window.vcDelete('${bid}')"
-          style="background:var(--error,#ef4444);color:#fff;border:none;border-radius:5px;padding:3px 7px;font-size:11px;cursor:pointer;font-weight:600">🗑</button>
+      <span id="vcf-${bid}" style="font-size:11px;color:var(--muted-foreground);opacity:.6;flex-shrink:0;user-select:none">▾</span>
+    </div>
+    <div id="vcb-${bid}" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--card-border)" onclick="event.stopPropagation()">
+      <div style="font-size:13px;line-height:1.55;padding:9px 10px;background:${tc}11;border-radius:7px;border-left:3px solid ${tc};margin-bottom:8px">
+        <div style="font-size:9.5px;font-weight:800;color:${tc};text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">📖 Meaning / Core Gist</div>
+        ${v.meaning ? esc(v.meaning) : '<span style="color:var(--muted-foreground);font-style:italic;font-size:12px">No meaning added yet — click Edit below to add</span>'}
       </div>
-    </div>
-    <div style="font-size:13.5px;line-height:1.55;padding:9px 10px;background:${tc}11;border-radius:7px;border-left:3px solid ${tc};margin-bottom:0">
-      <div style="font-size:10px;font-weight:800;color:${tc};text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">📖 Meaning / Core Gist</div>
-      ${esc(v.meaning)}
-    </div>
-    <div id="vcb-${bid}" style="display:none;margin-top:8px">
-      ${v.sentence?`<div style="font-size:12.5px;line-height:1.5;padding:8px;background:var(--accent);border:1px solid var(--card-border);border-radius:6px;margin-bottom:6px">
+      ${v.sentence?`<div style="font-size:12px;line-height:1.5;padding:8px;background:var(--accent);border:1px solid var(--card-border);border-radius:6px;margin-bottom:6px">
         <span style="font-size:10px;font-weight:700;color:var(--foreground)">✍️ Context / Mains Usage / Recommendation:</span><br>${esc(v.sentence)}</div>`:''}
-      ${v.example?`<div style="font-size:12.5px;line-height:1.5;padding:8px;background:var(--accent);border:1px solid var(--card-border);border-radius:6px;margin-bottom:6px">
+      ${v.example?`<div style="font-size:12px;line-height:1.5;padding:8px;background:var(--accent);border:1px solid var(--card-border);border-radius:6px;margin-bottom:6px">
         <span style="font-size:10px;font-weight:700;color:var(--foreground)">💡 Extra Example / Fodder:</span><br>${esc(v.example)}</div>`:''}
-      ${v.synonyms?`<div style="font-size:12px;padding:6px 8px;border:1px dashed var(--card-border);border-radius:6px;margin-bottom:6px">🔗 <strong>Related / Synonyms:</strong> ${esc(v.synonyms)}</div>`:''}
-      ${v.source?`<div style="font-size:11px;color:var(--muted-foreground);margin-bottom:4px">📌 ${esc(v.source)}</div>`:''}
-      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted-foreground);flex-wrap:wrap;gap:4px;margin-top:4px">
-        <span>📅 ${v.date||'—'}</span>
-        ${v.lastReviewed?`<span>Last: ${v.lastReviewed}</span>`:'<span>Not reviewed yet</span>'}
+      ${v.synonyms?`<div style="font-size:11.5px;padding:6px 8px;border:1px dashed var(--card-border);border-radius:6px;margin-bottom:6px">🔗 <strong>Related / Synonyms:</strong> ${esc(v.synonyms)}</div>`:''}
+      ${v.source?`<div style="font-size:10.5px;color:var(--muted-foreground);margin-bottom:6px">📌 ${esc(v.source)}</div>`:''}
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--card-border)">
+        <div style="font-size:10px;color:var(--muted-foreground)">
+          📅 ${v.date||'—'}${v.lastReviewed?` · Last: ${v.lastReviewed}`:''}
+        </div>
+        <div style="display:flex;gap:5px;align-items:center">
+          <button onclick="event.stopPropagation();window.vcCycleStatus('${bid}')"
+            style="background:${tc};color:#fff;border:none;border-radius:5px;padding:3px 8px;font-size:10.5px;cursor:pointer;font-weight:600" title="Advance mastery status">▶ Next</button>
+          <button onclick="event.stopPropagation();window.vcEdit('${bid}')"
+            style="background:var(--accent);color:var(--foreground);border:1px solid var(--border);border-radius:5px;padding:3px 8px;font-size:10.5px;cursor:pointer;font-weight:600">✏️ Edit</button>
+          <button onclick="event.stopPropagation();window.vcDelete('${bid}')"
+            style="background:rgba(239,68,68,0.14);color:#fb7185;border:1px solid rgba(239,68,68,0.35);border-radius:5px;padding:3px 8px;font-size:10.5px;cursor:pointer;font-weight:600">🗑️ Delete</button>
+        </div>
       </div>
     </div>
   </div>`;
@@ -9406,7 +10243,8 @@ window.vcOpenAddModal = function(){
   document.getElementById('vc-synonyms').value ='';
   document.getElementById('vc-source').value   ='';
   document.getElementById('vc-type').value      = hvEntryTypeFilter !== 'all' ? hvEntryTypeFilter : 'vocab';
-  document.getElementById('vc-topic').value     = hvTopicFilter !== 'all' ? hvTopicFilter : 'The Hindu / Editorial';
+  const firstSelSubj = hvSelectedSubjects.size > 0 ? [...hvSelectedSubjects][0] : 'The Hindu / Editorial';
+  document.getElementById('vc-topic').value     = firstSelSubj;
   const stSel = document.getElementById('vc-status-sel');
   if(stSel) stSel.value = 'new';
   document.getElementById('vc-date').value      =todayKey();
@@ -9492,10 +10330,10 @@ window.runVocabBulkImport = function(){
 document.getElementById('save-vocab-btn').addEventListener('click',()=>{
   const word   =document.getElementById('vc-word').value.trim();
   const meaning=document.getElementById('vc-meaning').value.trim();
-  if(!word)   { showToast('Please enter a term, word, quote, or committee name', true); return; }
-  if(!meaning){ showToast('Please enter the meaning or core gist', true); return; }
   const editId=document.getElementById('vc-edit-id').value.trim();
   const entryType = normalizeEntryType(document.getElementById('vc-type').value);
+  if(!word)   { showToast('Please enter a term, word, quote, or committee name', true); return; }
+  if(!meaning && !editId && entryType !== 'keyword'){ showToast('Please enter the meaning or core gist', true); return; }
   const primarySubject = document.getElementById('vc-topic').value || 'The Hindu / Editorial';
   const status = normalizeVocabStatus(document.getElementById('vc-status-sel')?.value || 'new');
   const payload={
@@ -9699,7 +10537,7 @@ window.addEventListener('themechange',()=>{ drawRing(); if(document.getElementBy
 // ═══════════════════════════════════════════
 //  INIT & DAILY AUTOMATION
 // ═══════════════════════════════════════════
-autoCheckAndPopulateDate();
+// Initial UI skeleton render (autoCheckAndPopulateDate runs inside bootstrapIndexedDbAndCloud AFTER saved state loads)
 renderDashboard();
 renderPlanner();
 window.refreshLucideIcons();
@@ -9770,6 +10608,17 @@ window.setFocusPreset = function(mins, label){
     b.className = `btn btn-xs justify-center focus-preset-btn ${active ? 'btn-primary' : 'btn-ghost'}`;
   });
   updateFocusTimerDisplay();
+};
+
+window.applyCustomFocusTimer = function(){
+  const inp = document.getElementById('ft-custom-mins');
+  const mins = parseInt(inp ? inp.value : '', 10);
+  if(isNaN(mins) || mins < 1 || mins > 360){
+    if(typeof showToast === 'function') showToast('Enter a duration between 1 and 360 minutes', true);
+    return;
+  }
+  window.setFocusPreset(mins, `${mins}m Custom Focus`);
+  if(inp) inp.value = '';
 };
 
 function logFocusMinutesToToday(mins){
@@ -10010,22 +10859,41 @@ function initSupabaseClient(){
   }
 }
 
+let _lastCloudPillState = 'logged_out';
 function setCloudPillState(state, customText){
+  _lastCloudPillState = state || 'logged_out';
   const pill = document.getElementById('cloud-sync-pill');
   if(!pill) return;
+  const email = _sbUser && (_sbUser.email || _sbUser.id) ? String(_sbUser.email || _sbUser.id) : '';
+  const profileUser = (ST && ST.profile && ST.profile.username) ? ST.profile.username.trim() : '';
+  const profileFull = (ST && ST.profile && ST.profile.fullName && ST.profile.fullName !== 'Aspirant') ? ST.profile.fullName.trim() : '';
+  const emailPrefix = email.includes('@') ? email.split('@')[0] : email;
+  const displayHandle = profileUser || profileFull || emailPrefix;
   const styles = {
-    logged_out: { txt:'☁️ Cloud Sync', bg:'transparent', col:'var(--foreground)', brd:'var(--card-border)' },
-    syncing:    { txt:'☁️ Syncing...', bg:'rgba(59,130,246,0.16)', col:'#93c5fd', brd:'rgba(59,130,246,0.38)' },
-    synced:     { txt:'☁️ Synced', bg:'rgba(34,197,94,0.16)', col:'#4ade80', brd:'rgba(34,197,94,0.38)' },
-    error:      { txt:'☁️ Sync Error', bg:'rgba(239,68,68,0.16)', col:'#fca5a5', brd:'rgba(239,68,68,0.38)' },
-    offline:    { txt:'☁️ Offline', bg:'rgba(245,158,11,0.16)', col:'#fbbf24', brd:'rgba(245,158,11,0.38)' }
+    logged_out: { dot:'👤', label:'Account',    bg:'transparent',              col:'var(--foreground)', brd:'var(--card-border)' },
+    syncing:    { dot:'🟡', label:'Syncing...', bg:'rgba(245,158,11,0.16)',   col:'#fbbf24',           brd:'rgba(245,158,11,0.38)' },
+    synced:     { dot:'🟢', label:'Synced',     bg:'rgba(34,197,94,0.16)',    col:'#4ade80',           brd:'rgba(34,197,94,0.38)' },
+    error:      { dot:'🔴', label:'Sync Error', bg:'rgba(239,68,68,0.16)',    col:'#fca5a5',           brd:'rgba(239,68,68,0.38)' },
+    offline:    { dot:'🟠', label:'Offline',    bg:'rgba(245,158,11,0.16)',   col:'#fbbf24',           brd:'rgba(245,158,11,0.38)' }
   };
   const s = styles[state] || styles.logged_out;
-  pill.textContent = customText || s.txt;
+  if(customText){
+    pill.textContent = customText;
+    pill.title = email ? `${email} (${customText})` : customText;
+  } else if(email && state !== 'logged_out'){
+    pill.textContent = `${s.dot} ${displayHandle}`;
+    pill.title = `${profileFull ? profileFull + ' • ' : ''}${email} • ${s.label}`;
+  } else {
+    pill.textContent = `${s.dot} ${s.label}`;
+    pill.title = 'UPSC Cloud Sync & Account';
+  }
   pill.style.background = s.bg;
   pill.style.color = s.col;
   pill.style.borderColor = s.brd;
 }
+window.addEventListener('resize', () => {
+  if(_sbUser) setCloudPillState(_lastCloudPillState);
+});
 
 function updateCloudModalUi(){
   const authPanel = document.getElementById('cs-auth-panel');
@@ -10060,9 +10928,11 @@ window.setCloudAuthTab = function(tab){
   const lBtn = document.getElementById('cs-tab-login');
   const sBtn = document.getElementById('cs-tab-signup');
   const subBtn = document.getElementById('cs-auth-submit-btn');
+  const profBox = document.getElementById('cs-signup-profile-fields');
   if(lBtn) lBtn.className = 'btn btn-sm ' + (tab === 'login' ? 'btn-primary' : 'btn-ghost');
   if(sBtn) sBtn.className = 'btn btn-sm ' + (tab === 'signup' ? 'btn-primary' : 'btn-ghost');
   if(subBtn) subBtn.textContent = tab === 'login' ? '🔐 Login to Cloud Sync' : '✨ Create Cloud Account';
+  if(profBox) profBox.style.display = tab === 'signup' ? 'grid' : 'none';
 };
 
 function showCloudAuthMsg(text, isErr){
@@ -10111,6 +10981,14 @@ window.submitCloudAuth = async function(){
       showCloudAuthMsg(res.error.message || 'Authentication failed.', true);
       return;
     }
+    if(_csAuthTab === 'signup'){
+      const fn = document.getElementById('cs-fullname')?.value.trim();
+      const un = document.getElementById('cs-username')?.value.trim();
+      if(!ST.profile) ST.profile = {};
+      if(fn){ ST.profile.fullName = fn; ST.settings.name = fn; }
+      if(un){ ST.profile.username = un; }
+      saveState(true);
+    }
     if(_csAuthTab === 'signup' && !res.data.session){
       setCloudPillState('logged_out');
       showCloudAuthMsg('✅ Account created! Check your email to confirm, then log in.', false);
@@ -10119,6 +10997,7 @@ window.submitCloudAuth = async function(){
     _sbUser = res.data.user || res.data.session?.user || null;
     updateCloudModalUi();
     await syncWithCloudOnStart();
+    if(typeof renderDashboard === 'function') renderDashboard();
     showToast(`☁️ Signed in as ${_sbUser?.email || 'User'}`);
   } catch(e){
     setCloudPillState('error');
@@ -10140,27 +11019,69 @@ window.scheduleCloudAutoSync = function(){
   clearTimeout(_cloudSyncTimer);
   _cloudSyncTimer = setTimeout(() => {
     window.pushCloudBackup(true);
-  }, 2000);
+  }, 300);
 };
+
+window.flushCloudAutoSyncNow = function(){
+  if(!_sbClient || !_sbUser) return;
+  clearTimeout(_cloudSyncTimer);
+  window.pushCloudBackup(true);
+};
+
+function mergeSyncTombstonesIntoST(extra){
+  if(!extra || typeof extra !== 'object') return;
+  ST._deletedIds = Array.from(new Set([...(ST._deletedIds || []), ...(extra._deletedIds || [])]));
+  ST._clearedScopes = Array.from(new Set([...(ST._clearedScopes || []), ...(extra._clearedScopes || [])]));
+  ST.deletedSyllabusSections = Array.from(new Set([...(ST.deletedSyllabusSections || []), ...(extra.deletedSyllabusSections || [])]));
+  ST.deletedBankPyqIds = Array.from(new Set([...(ST.deletedBankPyqIds || []), ...(extra.deletedBankPyqIds || [])]));
+  if(extra.deletedSyllabusTopics && typeof extra.deletedSyllabusTopics === 'object'){
+    if(!ST.deletedSyllabusTopics) ST.deletedSyllabusTopics = {};
+    Object.entries(extra.deletedSyllabusTopics).forEach(([k, arr]) => {
+      if(Array.isArray(arr)){
+        ST.deletedSyllabusTopics[k] = Array.from(new Set([...(ST.deletedSyllabusTopics[k] || []), ...arr]));
+      }
+    });
+  }
+}
 
 function applyCloudAppState(cloudState, cloudUpdatedAt){
   if(!cloudState || typeof cloudState !== 'object') return;
-  const mergedDeleted = Array.from(new Set([...(ST._deletedIds || []), ...(cloudState._deletedIds || [])]));
+  const localDeleted = [...(ST._deletedIds || [])];
+  const localCleared = [...(ST._clearedScopes || [])];
+  const localDelSecs = [...(ST.deletedSyllabusSections || [])];
+  const localDelTopics = JSON.parse(JSON.stringify(ST.deletedSyllabusTopics || {}));
+  const localDelBank = [...(ST.deletedBankPyqIds || [])];
   ST = Object.assign({}, ST, cloudState);
-  ST._deletedIds = mergedDeleted;
+  mergeSyncTombstonesIntoST({
+    _deletedIds: localDeleted,
+    _clearedScopes: localCleared,
+    deletedSyllabusSections: localDelSecs,
+    deletedSyllabusTopics: localDelTopics,
+    deletedBankPyqIds: localDelBank
+  });
   ST._initialized = true;
-  if(cloudUpdatedAt) ST.updated_at = cloudUpdatedAt;
+  ST._seeded = true;
+  if(cloudUpdatedAt){
+    const ms = toEpochMs(cloudUpdatedAt) || Date.now();
+    ST.updated_at = ms;
+    ST._updatedAtMs = ms;
+  }
   initSyllabusCatalog();
+  enforceAllTombstonesAndClearedScopes();
   rebuildPyqMasterDb();
+  ST._dirtyLocal = false;
   saveState(true);
+  writeStateMirror();
+  writeSyncGuard();
   if(typeof window.applyAppTheme === 'function') window.applyAppTheme((ST.settings && ST.settings.theme) || 'dark');
   renderHeader();
   renderDashboard();
+  if(typeof window.renderRecallTicker === 'function') window.renderRecallTicker();
   if(typeof renderPlanner === 'function') renderPlanner();
   if(typeof renderSyllabus === 'function') renderSyllabus();
   if(typeof renderTestsHub === 'function') renderTestsHub();
   if(typeof renderNotes === 'function') renderNotes();
-  if(typeof renderVocab === 'function') renderVocab();
+  if(typeof renderHindu === 'function') renderHindu();
 }
 
 window.pushCloudBackup = async function(isAuto = false){
@@ -10169,17 +11090,23 @@ window.pushCloudBackup = async function(isAuto = false){
     return;
   }
   setCloudPillState('syncing');
-  const nowIso = ST.updated_at || new Date().toISOString();
-  ST.updated_at = nowIso;
+  const nowMs = toEpochMs(ST.updated_at) || Date.now();
+  const nowIso = new Date(nowMs).toISOString();
+  ST.updated_at = nowMs;
+  ST._updatedAtMs = nowMs;
+  const cleanPayload = stripLargeBlobs(ST);
   try {
     const { error } = await _sbClient
       .from('user_backups')
-      .upsert({ user_id: _sbUser.id, app_state: ST, updated_at: nowIso }, { onConflict: 'user_id' });
+      .upsert({ user_id: _sbUser.id, app_state: cleanPayload, updated_at: nowIso }, { onConflict: 'user_id' });
     if(error){
       setCloudPillState('error');
       if(!isAuto) showToast(`Cloud push failed: ${error.message}`, true);
       return;
     }
+    ST._dirtyLocal = false;
+    writeStateMirror();
+    await idbWriteState(ST);
     setCloudPillState('synced');
     updateCloudModalUi();
     if(!isAuto) showToast('⬆️ Local data pushed to Cloud!');
@@ -10234,15 +11161,15 @@ async function syncWithCloudOnStart(){
       setCloudPillState('error');
       return;
     }
-    const localTs = Date.parse(ST.updated_at || 0) || 0;
-    const cloudTs = data && data.updated_at ? (Date.parse(data.updated_at) || 0) : 0;
-    if(data && data.app_state && cloudTs > localTs){
+    const localTs = toEpochMs(ST.updated_at) || ST._updatedAtMs || 0;
+    const cloudTs = data && data.updated_at ? (new Date(data.updated_at).getTime() || 0) : 0;
+    if(ST._dirtyLocal || localTs > cloudTs || !data){
+      await window.pushCloudBackup(true);
+    } else if(data && data.app_state && cloudTs > localTs){
       applyCloudAppState(data.app_state, data.updated_at);
       setCloudPillState('synced');
       updateCloudModalUi();
       showToast('☁️ Loaded newer backup from Cloud!');
-    } else if(!data || localTs > cloudTs){
-      await window.pushCloudBackup(true);
     } else {
       setCloudPillState('synced');
       updateCloudModalUi();
@@ -10271,24 +11198,52 @@ async function initCloudSyncSession(){
 
 async function bootstrapIndexedDbAndCloud(){
   const idbState = await idbReadState();
-  const lsHadData = !!localStorage.getItem(SK);
+  _idbBootstrapped = true;
   const lsCfgRaw = localStorage.getItem(SB_CFG_KEY);
+  const guard = typeof readSyncGuard === 'function' ? readSyncGuard() : null;
+  const mirror = typeof readStateMirror === 'function' ? readStateMirror() : null;
 
-  if(idbState && typeof idbState === 'object'){
-    const idbTs = Date.parse(idbState.updated_at || 0) || 0;
-    const memTs = Date.parse(ST.updated_at || 0) || 0;
-    if(!lsHadData || idbTs >= memTs){
-      ST = Object.assign({}, ST, idbState);
-      initSyllabusCatalog();
-      rebuildPyqMasterDb();
-    } else {
-      await idbWriteState(ST);
+  const idbTs = (idbState && typeof idbState === 'object') ? (toEpochMs(idbState.updated_at) || idbState._updatedAtMs || 0) : 0;
+  const mirrorTs = (mirror && typeof mirror === 'object') ? (toEpochMs(mirror.updated_at) || mirror._updatedAtMs || 0) : 0;
+  const bestLocal = (mirror && mirrorTs >= idbTs) ? mirror : idbState;
+
+  if(bestLocal && typeof bestLocal === 'object'){
+    // Preserve any pdfVault binary dataUrl from idbState if mirror won
+    const idbPdfs = (idbState && Array.isArray(idbState.pdfVault)) ? idbState.pdfVault : null;
+    ST = Object.assign({}, ST, bestLocal);
+    if(bestLocal === mirror && idbPdfs && Array.isArray(ST.pdfVault)){
+      const pdfMap = new Map(idbPdfs.map(p => [p.id, p]));
+      ST.pdfVault = ST.pdfVault.map(p => (pdfMap.has(p.id) && pdfMap.get(p.id).dataUrl) ? { ...p, dataUrl: pdfMap.get(p.id).dataUrl } : p);
     }
+    if(guard){
+      mergeSyncTombstonesIntoST(guard);
+      const guardTs = guard._updatedAtMs || 0;
+      const curTs = toEpochMs(ST.updated_at) || ST._updatedAtMs || 0;
+      if(guardTs > curTs){
+        ST.updated_at = guardTs;
+        ST._updatedAtMs = guardTs;
+      }
+    }
+    ST._initialized = true;
+    ST._seeded = true;
+    initSyllabusCatalog();
+    enforceAllTombstonesAndClearedScopes();
+    rebuildPyqMasterDb();
+    if(!ST._seededVocabCaste && typeof seedIndianSocietyCasteKeywords === 'function') seedIndianSocietyCasteKeywords();
+    await idbWriteState(ST);
+    writeStateMirror();
   } else {
+    // Truly brand-new empty profile: seed defaults once
     if(lsCfgRaw && !ST._sbConfig){
       try { ST._sbConfig = JSON.parse(lsCfgRaw); } catch(e){}
     }
+    if(guard) mergeSyncTombstonesIntoST(guard);
+    buildInitialSeedState();
+    initSyllabusCatalog();
+    enforceAllTombstonesAndClearedScopes();
+    if(typeof seedIndianSocietyCasteKeywords === 'function') seedIndianSocietyCasteKeywords();
     await idbWriteState(ST);
+    writeStateMirror();
   }
 
   // Upgrade legacy/placeholder https://supabase.co config to the exact Project URL
@@ -10297,21 +11252,22 @@ async function bootstrapIndexedDbAndCloud(){
     await idbWriteState(ST);
   }
 
-  // Wipe out old 5MB localStorage bloat once on startup after migrating to IndexedDB
+  // Wipe out old 5MB localStorage bloat once on startup after migrating to IndexedDB (preserve recallTicker sync mirror)
   try {
-    if(localStorage.length > 0){
-      localStorage.clear();
-    }
+    localStorage.removeItem(SK);
+    localStorage.removeItem(SB_CFG_KEY);
   } catch(e){}
 
+  if(typeof autoCheckAndPopulateDate === 'function') autoCheckAndPopulateDate();
   if(typeof window.applyAppTheme === 'function') window.applyAppTheme((ST.settings && ST.settings.theme) || 'dark');
   if(typeof renderHeader === 'function') renderHeader();
   if(typeof renderDashboard === 'function') renderDashboard();
+  if(typeof window.renderRecallTicker === 'function') window.renderRecallTicker();
   if(typeof renderPlanner === 'function') renderPlanner();
   if(typeof renderSyllabus === 'function') renderSyllabus();
   if(typeof renderTestsHub === 'function') renderTestsHub();
   if(typeof renderNotes === 'function') renderNotes();
-  if(typeof renderVocab === 'function') renderVocab();
+  if(typeof renderHindu === 'function') renderHindu();
 
   await initCloudSyncSession();
 }
@@ -10335,6 +11291,7 @@ window.toggleAppTheme = function(){
 window.applyAppTheme((ST.settings && ST.settings.theme) || 'dark');
 
 function updateHeaderAnalogClock(){
+  const svg = document.getElementById('hdr-analog-clock');
   const hrEl = document.getElementById('clk-hour');
   const minEl = document.getElementById('clk-min');
   const secEl = document.getElementById('clk-sec');
@@ -10346,12 +11303,397 @@ function updateHeaderAnalogClock(){
   const s = ist.getSeconds() + ms / 1000;
   const m = ist.getMinutes() + s / 60;
   const h = (ist.getHours() % 12) + m / 60;
-  hrEl.setAttribute('transform', `rotate(${h * 30} 20 20)`);
-  minEl.setAttribute('transform', `rotate(${m * 6} 20 20)`);
-  secEl.setAttribute('transform', `rotate(${s * 6} 20 20)`);
+  hrEl.setAttribute('transform', `rotate(${h * 30} 32 32)`);
+  minEl.setAttribute('transform', `rotate(${m * 6} 32 32)`);
+  secEl.setAttribute('transform', `rotate(${s * 6} 32 32)`);
+  if(svg){
+    const hh = String(ist.getHours() % 12 || 12).padStart(2, '0');
+    const mm = String(ist.getMinutes()).padStart(2, '0');
+    const ss = String(ist.getSeconds()).padStart(2, '0');
+    const ampm = ist.getHours() >= 12 ? 'PM' : 'AM';
+    svg.setAttribute('title', `Live IST: ${hh}:${mm}:${ss} ${ampm}`);
+  }
 }
 setInterval(updateHeaderAnalogClock, 100);
 updateHeaderAnalogClock();
+
+/* ── Subconscious Recall Marquee Ticker Engine ── */
+const DEFAULT_RECALL_ITEMS = [
+  { id: 'rt_seed_1', text: 'Max Weber: Bureaucracy is rational-legal authority — precision, discipline, reliability.', tag: 'PubAd', subject: 'PubAd Paper 1', active: true },
+  { id: 'rt_seed_2', text: '2nd ARC (Ethics in Governance): Probity + Transparency + Accountability = Citizen-Centric Administration.', tag: 'GS 4', subject: 'GS 4 (Ethics)', active: true },
+  { id: 'rt_seed_3', text: 'Art. 21 (Maneka Gandhi): Procedure established by law must be fair, just, and reasonable.', tag: 'Polity', subject: 'Polity', active: true }
+];
+
+const RT_LS_KEY = 'upsc_pro_recall_ticker_v1';
+
+window.getRecallTickerConfig = function(){
+  let lsCfg = null;
+  try {
+    const raw = localStorage.getItem(RT_LS_KEY);
+    if(raw) lsCfg = JSON.parse(raw);
+  } catch(e){}
+
+  if(!ST.recallTicker || typeof ST.recallTicker !== 'object'){
+    if(lsCfg && typeof lsCfg === 'object'){
+      ST.recallTicker = lsCfg;
+    } else {
+      const seeded = (!ST._initialized)
+        ? DEFAULT_RECALL_ITEMS.filter(it => !(typeof isTombstoned === 'function' && isTombstoned('ticker:' + it.id)))
+        : [];
+      ST.recallTicker = {
+        paused: false,
+        sourceMode: 'both',
+        subjectFilter: 'ALL',
+        customEnabled: true,
+        categoryFilter: 'ALL',
+        speed: 'medium',
+        theme: 'indigo',
+        textColorMode: 'mixed',
+        textSize: 'normal',
+        showSubjectTag: false,
+        customItems: seeded,
+        _ts: 0
+      };
+    }
+  } else if(lsCfg && typeof lsCfg === 'object' && (lsCfg._ts || 0) > (ST.recallTicker._ts || 0)){
+    ST.recallTicker = lsCfg;
+  }
+
+  if(!ST.recallTicker.speed) ST.recallTicker.speed = 'medium';
+  if(!ST.recallTicker.textColorMode) ST.recallTicker.textColorMode = 'mixed';
+  if(typeof ST.recallTicker.showSubjectTag !== 'boolean') ST.recallTicker.showSubjectTag = false;
+  if(typeof ST.recallTicker.customEnabled !== 'boolean'){
+    ST.recallTicker.customEnabled = ST.recallTicker.sourceMode !== 'lexicon';
+  }
+  if(ST.recallTicker.sourceMode === 'custom' && !ST.recallTicker.subjectFilter){
+    ST.recallTicker.subjectFilter = 'NONE';
+  }
+  if(!Array.isArray(ST.recallTicker.customItems)) ST.recallTicker.customItems = [];
+  ST.recallTicker.customItems = ST.recallTicker.customItems.filter(it => !(typeof isTombstoned === 'function' && isTombstoned('ticker:' + it.id)));
+  return ST.recallTicker;
+};
+
+function persistRecallTickerNow(){
+  if(ST.recallTicker && typeof ST.recallTicker === 'object'){
+    ST.recallTicker._ts = Date.now();
+    try {
+      localStorage.setItem(RT_LS_KEY, JSON.stringify(ST.recallTicker));
+    } catch(e){}
+  }
+  saveState();
+  if(typeof idbWriteState === 'function'){
+    try { idbWriteState(ST); } catch(e){}
+  }
+}
+
+window.renderRecallTicker = function(){
+  const strip = document.getElementById('recall-ticker-strip');
+  const track = document.getElementById('recall-ticker-track');
+  const countEl = document.getElementById('recall-ticker-count');
+  const playBtn = document.getElementById('recall-play-btn');
+  if(!strip || !track) return;
+
+  const cfg = window.getRecallTickerConfig();
+  strip.setAttribute('data-ticker-theme', cfg.theme || 'indigo');
+  strip.setAttribute('data-ticker-size', cfg.textSize || 'normal');
+  strip.classList.toggle('recall-paused', !!cfg.paused);
+  if(playBtn){
+    playBtn.textContent = cfg.paused ? '▶️' : '⏸️';
+    playBtn.title = cfg.paused ? 'Resume Recall Ticker' : 'Pause Recall Ticker';
+  }
+  const durMap = { ultra_slow: '180s', very_slow: '120s', slow: '80s', medium: '45s', fast: '22s' };
+  track.style.setProperty('--ticker-duration', durMap[cfg.speed] || '45s');
+
+  const items = [];
+  const subj = cfg.subjectFilter || 'ALL';
+  const cat = cfg.categoryFilter || 'ALL';
+  const showLexicon = subj !== 'NONE' && cfg.sourceMode !== 'custom';
+  const showCustom = cfg.customEnabled !== false && cfg.sourceMode !== 'lexicon';
+
+  if(showLexicon && Array.isArray(ST.vocab)){
+    ST.vocab.forEach(raw => {
+      if(typeof isTombstoned === 'function' && isTombstoned('vocab:' + raw.id)) return;
+      const v = typeof normalizeVocabEntry === 'function' ? normalizeVocabEntry(raw) : raw;
+      const et = v.entryType || 'vocab';
+      if(cat !== 'ALL' && et !== cat) return;
+      const prim = v.primarySubject || 'The Hindu / Editorial';
+      const conn = Array.isArray(v.connectedSubjects) ? v.connectedSubjects : [];
+      if(subj !== 'ALL' && prim !== subj && !conn.includes(subj)) return;
+      const metaLabel = (typeof ENTRY_TYPE_META !== 'undefined' && ENTRY_TYPE_META[et]) ? ENTRY_TYPE_META[et].label : et;
+      const meaning = (v.meaning || '').trim();
+      const shortMeaning = meaning.length > 90 ? meaning.slice(0, 87) + '...' : meaning;
+      items.push({
+        tag: `${prim}`,
+        badge: metaLabel,
+        text: shortMeaning ? `${v.word} — ${shortMeaning}` : v.word
+      });
+    });
+  }
+
+  if(showCustom){
+    cfg.customItems.forEach(it => {
+      if(it.active === false) return;
+      if(subj !== 'ALL' && subj !== 'NONE' && it.subject && it.subject !== 'ALL' && it.subject !== subj) return;
+      items.push({
+        tag: it.subject && it.subject !== 'ALL' ? it.subject : 'Custom',
+        badge: it.tag || 'Recall',
+        text: it.text
+      });
+    });
+  }
+
+  if(countEl) countEl.textContent = String(items.length);
+
+  if(!items.length){
+    track.innerHTML = `<span class="recall-ticker-item"><span class="recall-ticker-tag">Empty</span> No recall items match your current filter. Click ⚙️ to add or adjust filters.</span>`;
+    return;
+  }
+
+  const RECALL_FOCUS_PALETTE = [
+    { dark: '#fbbf24', light: '#b45309' }, // Amber Gold
+    { dark: '#38bdf8', light: '#0284c7' }, // Sky Cyan
+    { dark: '#34d399', light: '#059669' }, // Emerald
+    { dark: '#fb7185', light: '#e11d48' }, // Rose Coral
+    { dark: '#c084fc', light: '#7c3aed' }, // Violet
+    { dark: '#fb923c', light: '#ea580c' }  // Warm Orange
+  ];
+  const SINGLE_COLOR_MAP = {
+    gold:    { dark: '#fbbf24', light: '#b45309' },
+    cyan:    { dark: '#38bdf8', light: '#0284c7' },
+    emerald: { dark: '#34d399', light: '#059669' },
+    rose:    { dark: '#fb7185', light: '#e11d48' },
+    mono:    { dark: '#f1f5f9', light: '#0f172a' }
+  };
+  const colorMode = cfg.textColorMode || 'mixed';
+
+  const renderOnePass = items.map((it, idx) => {
+    const pal = SINGLE_COLOR_MAP[colorMode] || RECALL_FOCUS_PALETTE[idx % RECALL_FOCUS_PALETTE.length];
+    const safeTag = typeof esc === 'function' ? esc(it.tag) : it.tag;
+    const rawText = String(it.text || '');
+    const dashIdx = rawText.indexOf(' — ');
+    const colonIdx = rawText.indexOf(': ');
+    let lead = rawText, rest = '';
+    if(dashIdx > 0){
+      lead = rawText.slice(0, dashIdx);
+      rest = rawText.slice(dashIdx);
+    } else if(colonIdx > 0 && colonIdx < 42){
+      lead = rawText.slice(0, colonIdx + 1);
+      rest = rawText.slice(colonIdx + 1);
+    }
+    const safeLead = typeof esc === 'function' ? esc(lead) : lead;
+    const safeRest = typeof esc === 'function' ? esc(rest) : rest;
+    const tagHtml = cfg.showSubjectTag ? `<span class="recall-ticker-tag">${safeTag}</span>` : '';
+    return `<span class="recall-ticker-item" style="--rc-dark:${pal.dark};--rc-light:${pal.light}">${tagHtml}<span><span class="recall-lead">${safeLead}</span>${safeRest}</span><span class="recall-sep">✦</span></span>`;
+  }).join('');
+
+  // Duplicate stream for seamless continuous marquee loop
+  track.innerHTML = renderOnePass + renderOnePass;
+};
+
+window.toggleRecallTickerPlay = function(){
+  const cfg = window.getRecallTickerConfig();
+  cfg.paused = !cfg.paused;
+  persistRecallTickerNow();
+  window.renderRecallTicker();
+};
+
+function renderCustomRecallManagerList(){
+  const box = document.getElementById('rt-custom-list');
+  if(!box) return;
+  const cfg = window.getRecallTickerConfig();
+  if(!cfg.customItems.length){
+    box.innerHTML = `<div style="font-size:12px;color:var(--muted-foreground);padding:8px;text-align:center;border:1px dashed var(--border);border-radius:8px">No custom ticker items yet. Add one above!</div>`;
+    return;
+  }
+  box.innerHTML = cfg.customItems.map(it => {
+    const safeText = typeof esc === 'function' ? esc(it.text) : it.text;
+    const safeTag = typeof esc === 'function' ? esc(it.tag || 'Mantra') : (it.tag || 'Mantra');
+    const safeSubj = typeof esc === 'function' ? esc(it.subject || 'ALL') : (it.subject || 'ALL');
+    const isOn = it.active !== false;
+    return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--accent);opacity:${isOn ? '1' : '0.55'}">
+      <div style="min-width:0;flex:1">
+        <div style="font-size:12px;font-weight:600;word-break:break-word">${safeText}</div>
+        <div style="font-size:10px;color:var(--muted-foreground);margin-top:2px">${safeTag} • ${safeSubj}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
+        <button class="btn btn-ghost btn-xs" onclick="window.toggleCustomRecallItem('${it.id}')" title="Toggle ON/OFF">${isOn ? '✅ ON' : '⏸️ OFF'}</button>
+        <button class="btn btn-ghost btn-xs" style="color:#fb7185" onclick="window.deleteCustomRecallItem('${it.id}')" title="Delete permanently">🗑️</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+window.openRecallTickerModal = function(){
+  const cfg = window.getRecallTickerConfig();
+  const subjects = (typeof UPSC_VOCAB_SUBJECTS !== 'undefined' && Array.isArray(UPSC_VOCAB_SUBJECTS))
+    ? UPSC_VOCAB_SUBJECTS
+    : ['The Hindu / Editorial', 'Polity', 'Governance', 'Economy', 'GS 4 (Ethics)', 'PubAd Paper 1', 'PubAd Paper 2', 'Essay'];
+
+  const subjSel = document.getElementById('rt-subject-filter');
+  const newSubjSel = document.getElementById('rt-new-subject');
+  const subjectListHtml = subjects.map(s => `<option value="${s}">${s}</option>`).join('');
+  if(subjSel){
+    subjSel.innerHTML = `<option value="NONE">🚫 None (Hide Subject / Lexicon)</option><option value="ALL">🌐 All Subjects (Lexicon)</option>` + subjectListHtml;
+    subjSel.value = (cfg.sourceMode === 'custom') ? 'NONE' : (cfg.subjectFilter || 'ALL');
+  }
+  if(newSubjSel){
+    newSubjSel.innerHTML = `<option value="ALL">All Subjects</option>` + subjectListHtml;
+    newSubjSel.value = 'ALL';
+  }
+
+  const customEnEl = document.getElementById('rt-custom-enabled');
+  const catEl = document.getElementById('rt-category-filter');
+  const spdEl = document.getElementById('rt-speed');
+  const thmEl = document.getElementById('rt-theme');
+  const tcEl = document.getElementById('rt-text-color');
+  const szEl = document.getElementById('rt-size');
+  const showSubjEl = document.getElementById('rt-show-subject');
+  if(customEnEl) customEnEl.value = (cfg.customEnabled === false || cfg.sourceMode === 'lexicon') ? 'off' : 'on';
+  if(catEl) catEl.value = (cfg.categoryFilter && cfg.categoryFilter !== 'custom') ? cfg.categoryFilter : 'ALL';
+  if(spdEl) spdEl.value = cfg.speed || 'medium';
+  if(thmEl) thmEl.value = cfg.theme || 'indigo';
+  if(tcEl) tcEl.value = cfg.textColorMode || 'mixed';
+  if(szEl) szEl.value = cfg.textSize || 'normal';
+  if(showSubjEl) showSubjEl.value = cfg.showSubjectTag ? 'on' : 'off';
+
+  renderCustomRecallManagerList();
+  if(typeof openModal === 'function') openModal('recall-ticker-modal');
+};
+
+window.addCustomRecallItem = function(){
+  const txtEl = document.getElementById('rt-new-text');
+  const tagEl = document.getElementById('rt-new-tag');
+  const subjEl = document.getElementById('rt-new-subject');
+  const text = (txtEl ? txtEl.value : '').trim();
+  if(!text){
+    if(typeof showToast === 'function') showToast('Enter text for the custom ticker item', true);
+    return;
+  }
+  const cfg = window.getRecallTickerConfig();
+  const newId = typeof uid === 'function' ? 'rt_' + uid() : 'rt_' + Date.now();
+  cfg.customItems.unshift({
+    id: newId,
+    text,
+    tag: (tagEl ? tagEl.value.trim() : '') || 'Mantra',
+    subject: subjEl ? subjEl.value : 'ALL',
+    active: true
+  });
+  // Automatically switch Subject/Lexicon to None when adding a custom item (user can still re-enable both manually)
+  cfg.subjectFilter = 'NONE';
+  cfg.customEnabled = true;
+  cfg.sourceMode = 'custom';
+  const filterSubjEl = document.getElementById('rt-subject-filter');
+  const customEnEl = document.getElementById('rt-custom-enabled');
+  if(filterSubjEl) filterSubjEl.value = 'NONE';
+  if(customEnEl) customEnEl.value = 'on';
+
+  if(txtEl) txtEl.value = '';
+  if(tagEl) tagEl.value = '';
+  persistRecallTickerNow();
+  renderCustomRecallManagerList();
+  window.renderRecallTicker();
+  if(typeof showToast === 'function') showToast('Added custom ticker item (Subject set to None)!');
+};
+
+window.toggleCustomRecallItem = function(id){
+  const cfg = window.getRecallTickerConfig();
+  const item = cfg.customItems.find(it => it.id === id);
+  if(!item) return;
+  item.active = item.active === false;
+  persistRecallTickerNow();
+  renderCustomRecallManagerList();
+  window.renderRecallTicker();
+};
+
+window.deleteCustomRecallItem = function(id){
+  const cfg = window.getRecallTickerConfig();
+  cfg.customItems = cfg.customItems.filter(it => it.id !== id);
+  if(typeof markItemTombstoned === 'function') markItemTombstoned('ticker:' + id);
+  // If no custom items remain, auto-restore Subject/Lexicon to All Subjects
+  if(cfg.customItems.length === 0){
+    cfg.subjectFilter = 'ALL';
+    cfg.sourceMode = 'both';
+    const filterSubjEl = document.getElementById('rt-subject-filter');
+    if(filterSubjEl) filterSubjEl.value = 'ALL';
+  }
+  persistRecallTickerNow();
+  renderCustomRecallManagerList();
+  window.renderRecallTicker();
+};
+
+window.saveRecallTickerSettings = function(){
+  const cfg = window.getRecallTickerConfig();
+  const subjEl = document.getElementById('rt-subject-filter');
+  const customEnEl = document.getElementById('rt-custom-enabled');
+  const catEl = document.getElementById('rt-category-filter');
+  const spdEl = document.getElementById('rt-speed');
+  const thmEl = document.getElementById('rt-theme');
+  const tcEl = document.getElementById('rt-text-color');
+  const szEl = document.getElementById('rt-size');
+  const showSubjEl = document.getElementById('rt-show-subject');
+
+  if(subjEl) cfg.subjectFilter = subjEl.value;
+  if(customEnEl) cfg.customEnabled = customEnEl.value === 'on';
+  if(catEl) cfg.categoryFilter = catEl.value;
+  if(spdEl) cfg.speed = spdEl.value;
+  if(thmEl) cfg.theme = thmEl.value;
+  if(tcEl) cfg.textColorMode = tcEl.value;
+  if(szEl) cfg.textSize = szEl.value;
+  if(showSubjEl) cfg.showSubjectTag = showSubjEl.value === 'on';
+
+  // Auto-save any typed custom item if user clicked Save directly without clicking Add first
+  const pendingTxtEl = document.getElementById('rt-new-text');
+  const pendingText = (pendingTxtEl ? pendingTxtEl.value : '').trim();
+  if(pendingText){
+    const tagEl = document.getElementById('rt-new-tag');
+    const newSubjEl = document.getElementById('rt-new-subject');
+    const newId = typeof uid === 'function' ? 'rt_' + uid() : 'rt_' + Date.now();
+    cfg.customItems.unshift({
+      id: newId,
+      text: pendingText,
+      tag: (tagEl ? tagEl.value.trim() : '') || 'Mantra',
+      subject: newSubjEl ? newSubjEl.value : 'ALL',
+      active: true
+    });
+    cfg.subjectFilter = 'NONE';
+    cfg.customEnabled = true;
+    if(subjEl) subjEl.value = 'NONE';
+    if(customEnEl) customEnEl.value = 'on';
+    pendingTxtEl.value = '';
+    if(tagEl) tagEl.value = '';
+  }
+
+  const hasLexicon = cfg.subjectFilter !== 'NONE';
+  const hasCustom = cfg.customEnabled !== false;
+  cfg.sourceMode = (hasLexicon && hasCustom) ? 'both' : (hasCustom ? 'custom' : 'lexicon');
+
+  persistRecallTickerNow();
+  window.renderRecallTicker();
+  if(typeof closeModal === 'function') closeModal('recall-ticker-modal');
+  if(typeof showToast === 'function') showToast('Recall Ticker settings saved!');
+};
+
+if(typeof renderDashboard === 'function'){
+  const _origRenderDashboard = renderDashboard;
+  renderDashboard = function(){
+    _origRenderDashboard.apply(this, arguments);
+    if(typeof window.renderRecallTicker === 'function') window.renderRecallTicker();
+  };
+}
+if(typeof renderVocab === 'function'){
+  const _origRenderVocab = renderVocab;
+  renderVocab = function(){
+    _origRenderVocab.apply(this, arguments);
+    if(typeof window.renderRecallTicker === 'function') window.renderRecallTicker();
+  };
+}
+
+window.addEventListener('pagehide', () => {
+  if(_idbBootstrapped){
+    writeSyncGuard();
+    writeStateMirror();
+  }
+});
 
 bootstrapIndexedDbAndCloud();
 
