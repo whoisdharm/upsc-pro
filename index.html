@@ -185,6 +185,11 @@ body{background:var(--background);color:var(--foreground);font-family:'Inter',sy
 .test-row-card:hover,.syll-topic-row:hover,.vocab-card:hover{border-color:rgba(99,102,241,0.5)}
 .syll-topic-title{font-size:clamp(0.84rem,0.25vw + 0.8rem,0.95rem) !important;font-weight:500 !important;line-height:1.5 !important}
 
+/* Keyboard Focus Ring */
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visible{
+  outline:2px solid var(--primary) !important;outline-offset:2px;
+}
+
 /* Buttons */
 .btn{display:inline-flex;align-items:center;gap:5px;padding:clamp(6px,0.7vw,8px) clamp(10px,1.2vw,16px);border-radius:7px;border:1px solid transparent;font-size:clamp(0.78rem,0.2vw + 0.74rem,0.88rem);font-weight:600;cursor:pointer;transition:all .15s}
 .btn-primary{background:var(--primary);color:var(--primary-foreground);border-color:rgba(99,102,241,0.5)}
@@ -912,7 +917,7 @@ input[type=range]{accent-color:var(--primary);width:100%}
               <i data-lucide="timer" style="color:var(--primary);width:14px;height:14px"></i>
               <span>Focus Timer &amp; Scratchpad</span>
             </div>
-            <button class="btn btn-ghost btn-xs" onclick="window.toggleFocusPopover(false)">✕</button>
+            <button class="btn btn-ghost btn-xs" onclick="window.toggleFocusPopover(false)" aria-label="Close Focus Timer" title="Close Focus Timer"><span aria-hidden="true">✕</span></button>
           </div>
 
           <!-- Presets -->
@@ -924,8 +929,8 @@ input[type=range]{accent-color:var(--primary);width:100%}
 
           <!-- Custom Minutes Input -->
           <div class="flex items-center gap-1.5 mb-2.5">
-            <input type="number" id="ft-custom-mins" min="1" max="360" placeholder="Custom mins (1–360)" class="!py-1 !px-2 text-xs flex-1" onkeydown="if(event.key==='Enter')window.applyCustomFocusTimer()">
-            <button class="btn btn-ghost btn-xs shrink-0" onclick="window.applyCustomFocusTimer()" style="border-color:var(--border)">Set</button>
+            <input type="number" id="ft-custom-mins" min="1" max="360" aria-label="Custom focus timer minutes (1 to 360)" placeholder="Custom mins (1–360)" class="!py-1 !px-2 text-xs flex-1" onkeydown="if(event.key==='Enter')window.applyCustomFocusTimer()">
+            <button class="btn btn-ghost btn-xs shrink-0" onclick="window.applyCustomFocusTimer()" style="border-color:var(--border)" aria-label="Set custom focus timer duration">Set</button>
           </div>
 
           <!-- Timer Display -->
@@ -941,13 +946,13 @@ input[type=range]{accent-color:var(--primary);width:100%}
 
           <!-- Subject to credit -->
           <div class="mb-2">
-            <label class="text-[10px] block mb-1" style="color:var(--muted-foreground)">Auto-log hours to Subject:</label>
+            <label for="ft-subject" class="text-[10px] block mb-1" style="color:var(--muted-foreground)">Auto-log hours to Subject:</label>
             <select id="ft-subject" class="!py-1 !px-2 text-xs"></select>
           </div>
 
           <!-- Distraction Scratchpad -->
           <div>
-            <label class="text-[10px] font-bold flex items-center justify-between mb-1" style="color:var(--muted-foreground)">
+            <label for="ft-scratchpad" class="text-[10px] font-bold flex items-center justify-between mb-1" style="color:var(--muted-foreground)">
               <span>📝 Distraction Scratchpad (dump stray thoughts)</span>
               <button class="text-[10px] underline cursor-pointer bg-transparent border-0" style="color:var(--muted-foreground)" onclick="window.clearFocusScratchpad()">Clear</button>
             </label>
@@ -13419,6 +13424,103 @@ window.addEventListener('pagehide', () => {
     writeStateMirror();
   }
 });
+
+/* ── WCAG Accessibility Helper (0 Unlabeled Controls, Modal Dialog Roles, Escape Close) ── */
+(function initWcagAccessibility(){
+  let _a11yUid = 0;
+  function cleanLabelText(s){
+    return String(s || '').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, '').replace(/[*✕×‹›✏️🗑⚙️⏯️🌙☀️]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function humanizeId(id){
+    return String(id || '')
+      .replace(/^(set|sl|vc|tt|stm|fltm|gapyq|epyq|hv|rt|cs|ft|rim|acm|atm|prepyq|mainspyq|note|pdf|pave)-/i, '')
+      .replace(/[-_]+/g, ' ')
+      .replace(/\b\w/g, c => c.toUpperCase())
+      .trim();
+  }
+  window.ensureAccessibleControlNames = function(root = document){
+    if(!root || !root.querySelectorAll) return;
+
+    // 1. Modals: role="dialog" & aria-modal="true"
+    root.querySelectorAll('.modal-overlay').forEach(m => {
+      if(!m.hasAttribute('role')) m.setAttribute('role', 'dialog');
+      if(!m.hasAttribute('aria-modal')) m.setAttribute('aria-modal', 'true');
+    });
+
+    // 2. Form Controls: input, select, textarea
+    root.querySelectorAll('input, select, textarea').forEach(ctrl => {
+      if(ctrl.type === 'hidden') return;
+      const hasAria = ctrl.hasAttribute('aria-label') || ctrl.hasAttribute('aria-labelledby');
+      const hasForLabel = ctrl.id && root.querySelector(`label[for="${CSS.escape(ctrl.id)}"]`);
+      const wrappingLabel = ctrl.closest('label');
+      if(hasAria || hasForLabel) return;
+      if(wrappingLabel && cleanLabelText(wrappingLabel.textContent)) return;
+
+      // Try preceding or parent-scoped <label>
+      const parentWrap = ctrl.parentElement;
+      const nearbyLbl = parentWrap ? parentWrap.querySelector('label') : null;
+      if(nearbyLbl && cleanLabelText(nearbyLbl.textContent)){
+        if(!ctrl.id) ctrl.id = 'a11y-ctrl-' + (++_a11yUid);
+        if(!nearbyLbl.hasAttribute('for')) nearbyLbl.setAttribute('for', ctrl.id);
+        return;
+      }
+
+      // Derive descriptive aria-label from placeholder, title, name, or id
+      const derived = cleanLabelText(ctrl.getAttribute('placeholder'))
+        || cleanLabelText(ctrl.getAttribute('title'))
+        || cleanLabelText(ctrl.getAttribute('name'))
+        || humanizeId(ctrl.id)
+        || (ctrl.tagName === 'SELECT' ? 'Select option' : 'Input field');
+      if(derived) ctrl.setAttribute('aria-label', derived);
+    });
+
+    // 3. Icon-only Buttons & Decorative Icons
+    const ICON_MAP = {
+      '✕': 'Close', '×': 'Delete or Close', '✏️': 'Edit', '🗑': 'Delete', '🗑️': 'Delete',
+      '⚙️': 'Settings', '‹': 'Previous', '›': 'Next', '⏯️': 'Play or Pause Ticker',
+      '▶': 'Play', '⏸': 'Pause', '＋': 'Add', '+': 'Add'
+    };
+    root.querySelectorAll('button, [role="button"]').forEach(btn => {
+      btn.querySelectorAll('i[data-lucide], svg').forEach(ic => {
+        if(!ic.hasAttribute('aria-hidden')) ic.setAttribute('aria-hidden', 'true');
+      });
+      if(btn.hasAttribute('aria-label') || btn.hasAttribute('aria-labelledby')) return;
+      const rawTxt = (btn.textContent || '').trim();
+      const alphaTxt = cleanLabelText(rawTxt);
+      if(alphaTxt.length > 0) return;
+      const titleTxt = cleanLabelText(btn.getAttribute('title'));
+      const mapped = ICON_MAP[rawTxt] || titleTxt || humanizeId(btn.id) || 'Action button';
+      btn.setAttribute('aria-label', mapped);
+      if(!btn.hasAttribute('title')) btn.setAttribute('title', mapped);
+    });
+  };
+
+  // Global Escape key closes top-most open modal
+  document.addEventListener('keydown', (e) => {
+    if(e.key !== 'Escape') return;
+    const openModals = Array.from(document.querySelectorAll('.modal-overlay.open'));
+    if(openModals.length){
+      const top = openModals[openModals.length - 1];
+      if(top && top.id && typeof window.closeModal === 'function'){
+        window.closeModal(top.id);
+      }
+    }
+  });
+
+  // Auto-run on DOM mutations (throttled via rAF)
+  let _a11yRaf = null;
+  const scheduleA11yScan = () => {
+    if(_a11yRaf) return;
+    _a11yRaf = requestAnimationFrame(() => {
+      _a11yRaf = null;
+      window.ensureAccessibleControlNames(document);
+    });
+  };
+  if(document.body && typeof MutationObserver !== 'undefined'){
+    new MutationObserver(scheduleA11yScan).observe(document.body, { childList: true, subtree: true });
+  }
+  window.ensureAccessibleControlNames(document);
+})();
 
 bootstrapIndexedDbAndCloud();
 
