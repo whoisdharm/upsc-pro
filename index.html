@@ -4663,6 +4663,7 @@ function rebuildPyqMasterDb(){
 // ═══════════════════════════════════════════
 //  STATE
 // ═══════════════════════════════════════════
+// ================= MODULE: STATE & PERSISTENCE =================
 const SK = 'upsc_pro_v3';
 let ST = {
   settings: { name:'Aspirant', dailyTarget:12, examDate:'2027-05-23', startDate:todayKey(), optionalSubject:'Optional Subject',
@@ -4704,7 +4705,14 @@ function dateKey(d){
 }
 function todayKey(){ return dateKey(new Date()); }
 function addDays(d,n){ const r=new Date(d); r.setDate(r.getDate()+n); return r; }
-function esc(s){ return s?String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'):''; }
+function esc(s){ return s!==null&&s!==undefined?String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/`/g,'&#96;'):''; }
+function escAttr(val){ return val!==null&&val!==undefined?String(val).replace(/\\/g,'&#92;').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/`/g,'&#96;').replace(/\r/g,'&#13;').replace(/\n/g,'&#10;'):''; }
+window.mutateState = function(mutatorFn, opts = {}){
+  if(!opts.bypassAuth && typeof window.requireAuth === 'function' && !window.requireAuth()) return false;
+  if(typeof mutatorFn === 'function') mutatorFn(ST);
+  saveState(!!opts.skipCloudSync);
+  return true;
+};
 function parseTime(t){ if(!t)return 0; const[h,m]=t.split(':').map(Number); return h*60+m; }
 function minsToHrs(m){ return (m/60).toFixed(1); }
 function slotMinutes(sl){ if(!sl.start||!sl.end)return 0; const d=parseTime(sl.end)-parseTime(sl.start); return d>0?d:0; }
@@ -6251,6 +6259,7 @@ function drawRing(){
 }
 
 // ═══════════════════════════════════════════
+// ================= MODULE: PLANNER & TESTS =================
 //  PLANNER
 // ═══════════════════════════════════════════
 let viewDate=new Date(); viewDate.setHours(0,0,0,0);
@@ -6278,7 +6287,7 @@ function renderPlanner(){
   slots.forEach(sl=>{ if(sl.subject) subjMins[sl.subject]=(subjMins[sl.subject]||0)+slotMinutes(sl); });
   document.getElementById('plan-subject-dist').innerHTML=Object.entries(subjMins).map(([id,m])=>{
     const s=subjById(id); if(!s)return '';
-    return `<span class="subj-tag" style="background:${s.color}22;color:${s.color};border:1px solid ${s.color}44">${s.icon} ${s.name} ${(m/60).toFixed(1)}h</span>`;
+    return `<span class="subj-tag" style="background:${s.color}22;color:${s.color};border:1px solid ${s.color}44">${esc(s.icon)} ${esc(s.name)} ${(m/60).toFixed(1)}h</span>`;
   }).join('');
 
   // Slots list
@@ -6300,12 +6309,12 @@ function renderPlanner(){
     return `<div class="slot-row fade-in ${sl.done?'slot-done':''}" data-slot-id="${esc(sl.id)}" style="border-left-color:${prioBorder}">
       <div style="display:flex;align-items:flex-start;gap:10px">
         <span class="drag-handle" title="Drag to reorder session" style="margin-top:2px">⋮⋮</span>
-        <input type="checkbox" class="slot-chk" data-id="${sl.id}" ${sl.done?'checked':''} style="margin-top:2px" onchange="window.planToggleSlot('${sl.id}',this.checked)">
+        <input type="checkbox" class="slot-chk" data-id="${escAttr(sl.id)}" ${sl.done?'checked':''} style="margin-top:2px" onchange="window.planToggleSlot('${escAttr(sl.id)}',this.checked)">
         <div class="act-icon" style="background:${act?act.color+'22':'var(--accent)'}">${act?(act.label.split(' ')[0]):'📌'}</div>
         <div style="flex:1;min-width:0">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
             <span style="font-weight:700;font-size:13px">${esc(sl.name)}</span>
-            ${s?`<span class="badge" style="background:${s.color}22;color:${s.color}">${s.icon} ${s.name}</span>`:''}
+            ${s?`<span class="badge" style="background:${s.color}22;color:${s.color}">${esc(s.icon)} ${esc(s.name)}</span>`:''}
             ${act?`<span class="badge" style="background:${act.color}22;color:${act.color}">${act.label}</span>`:''}
             ${sl.recurringId?'<span class="badge" style="background:var(--accent);color:var(--foreground)">🔁</span>':''}
           </div>
@@ -6317,8 +6326,8 @@ function renderPlanner(){
           ${metaHtml?`<div style="margin-top:5px;font-size:11px;color:var(--muted-foreground);background:rgba(255,255,255,0.035);border:1px solid var(--card-border);border-radius:5px;padding:5px 8px;display:flex;gap:10px;flex-wrap:wrap">${metaHtml}</div>`:''}
         </div>
         <div style="display:flex;gap:4px;flex-shrink:0">
-          <button class="btn btn-ghost btn-xs edit-sl" data-id="${sl.id}" onclick="window.planEditSlot('${sl.id}')" title="Edit">✏️</button>
-          <button class="btn btn-danger btn-xs del-sl" data-id="${sl.id}" onclick="window.planDeleteSlot('${sl.id}')" title="Delete">🗑</button>
+          <button class="btn btn-ghost btn-xs edit-sl" data-id="${escAttr(sl.id)}" onclick="window.planEditSlot('${escAttr(sl.id)}')" title="Edit">✏️</button>
+          <button class="btn btn-danger btn-xs del-sl" data-id="${escAttr(sl.id)}" onclick="window.planDeleteSlot('${escAttr(sl.id)}')" title="Delete">🗑</button>
         </div>
       </div>
     </div>`;
@@ -6501,7 +6510,7 @@ window.openSlotModal = openSlotModal;
 
 function populateSubjectSelect(){
   document.getElementById('sl-subject').innerHTML='<option value="">Select subject...</option>'+
-    allSubjects().map(s=>`<option value="${s.id}">${s.icon} ${esc(s.name)}</option>`).join('');
+    allSubjects().map(s=>`<option value="${escAttr(s.id)}">${esc(s.icon)} ${esc(s.name)}</option>`).join('');
 }
 
 function updateActivityTypes(){
@@ -6755,7 +6764,7 @@ function openAutoPlanner(){
       <span style="font-size:16px">${(ACTIVITY_TYPES[s.activity]?.label||'📌').split(' ')[0]}</span>
       <div style="flex:1;min-width:0">
         <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(s.name)}</div>
-        <div style="font-size:10px;color:var(--muted-foreground)">${s.start}–${s.end} (${slotMinutes(s)}min) • ${subjById(s.subject)?.name||'General'}</div>
+        <div style="font-size:10px;color:var(--muted-foreground)">${esc(s.start)}–${esc(s.end)} (${slotMinutes(s)}min) • ${esc(subjById(s.subject)?.name||'General')}</div>
       </div>
       <button class="btn btn-ghost btn-xs" onclick="this.closest('.plan-row').remove()">✕</button>
     </div>`).join('');
@@ -6778,6 +6787,7 @@ document.getElementById('confirm-autoplan-btn').addEventListener('click',()=>{
 });
 
 // ═══════════════════════════════════════════
+// ================= MODULE: SYLLABUS & PYQ =================
 //  SYLLABUS & TOPIC TESTING ENGINE
 // ═══════════════════════════════════════════
 let activeSyllPaper = 'gs1';
@@ -7464,7 +7474,7 @@ function renderSyllabus(){
   <div style="background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:12px 14px;margin-bottom:14px">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
       <div style="font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px">
-        <span>${paper.icon}</span> <span>${paper.label}</span>
+        <span>${esc(paper.icon)}</span> <span>${esc(paper.label)}</span>
       </div>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
         <span style="font-size:12px;font-weight:700;color:var(--primary)">${paperTotalTopics} Topics Total</span>
@@ -7861,7 +7871,7 @@ function renderPrePyqList(key){
         </div>
         <div class="flex items-center gap-1">
           <button class="btn btn-ghost btn-xs" onclick="window.openEditPyqModal('${esc(item.id)}')" title="Edit PYQ" style="padding:1px 5px;font-size:10px">✏️</button>
-          <button class="btn btn-danger btn-xs" onclick="window.deletePrePyqItem('${esc(key)}','${item.id}')" title="Delete PYQ">🗑</button>
+          <button class="btn btn-danger btn-xs" onclick="window.deletePrePyqItem('${escAttr(key)}','${escAttr(item.id)}')" title="Delete PYQ">🗑</button>
         </div>
       </div>
       <div class="text-xs font-semibold mb-1.5 leading-relaxed">${esc(item.question)}</div>
@@ -8019,7 +8029,7 @@ function renderMainsPyqList(key, title){
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="badge" style="background:rgba(34,197,94,0.16);color:#4ade80;border:1px solid rgba(34,197,94,0.35);font-size:10px">Mains ${esc(q.year)} · ${esc(q.marks)}</span>
                   <span class="badge" style="background:rgba(99,102,241,0.14);color:#a5b4fc;border:1px solid rgba(99,102,241,0.3);font-size:10px">🏷️ ${esc(q.topic)}</span>
-                  <button class="badge cursor-pointer" style="${sm.cls};font-size:10px" onclick="window.cycleBankPyqStatus('${q.id}','${esc(key)}')" title="Click to cycle practice status">${sm.lbl}</button>
+                  <button class="badge cursor-pointer" style="${sm.cls};font-size:10px" onclick="window.cycleBankPyqStatus('${escAttr(q.id)}','${escAttr(key)}')" title="Click to cycle practice status">${sm.lbl}</button>
                 </div>
                 <div class="flex items-center gap-1">
                   <span class="text-[10px]" style="color:var(--muted-foreground)">${esc(q.slot.split(':')[0])}</span>
@@ -8049,11 +8059,11 @@ function renderMainsPyqList(key, title){
           <div class="flex items-center gap-1.5">
             <span class="drag-handle" title="Drag to reorder PYQ">⋮⋮</span>
             <span class="badge" style="background:rgba(168,85,247,0.16);color:#c084fc;border:1px solid rgba(168,85,247,0.35);font-size:10px">Mains ${esc(item.year)} · ${esc(item.marks)}</span>
-            <button class="badge cursor-pointer" style="${sm.cls};font-size:10px" onclick="window.cycleMainsPyqStatus('${esc(key)}','${item.id}')" title="Click to cycle status">${sm.lbl}</button>
+            <button class="badge cursor-pointer" style="${sm.cls};font-size:10px" onclick="window.cycleMainsPyqStatus('${escAttr(key)}','${escAttr(item.id)}')" title="Click to cycle status">${sm.lbl}</button>
           </div>
           <div class="flex items-center gap-1">
             <button class="btn btn-ghost btn-xs" onclick="window.openEditPyqModal('${esc(item.id)}')" title="Edit PYQ" style="padding:1px 5px;font-size:10px">✏️</button>
-            <button class="btn btn-danger btn-xs" onclick="window.deleteMainsPyqItem('${esc(key)}','${item.id}')" title="Delete PYQ">🗑</button>
+            <button class="btn btn-danger btn-xs" onclick="window.deleteMainsPyqItem('${escAttr(key)}','${escAttr(item.id)}')" title="Delete PYQ">🗑</button>
           </div>
         </div>
         <div class="text-xs font-semibold mb-1.5 leading-relaxed">${esc(item.question)}</div>
@@ -8733,7 +8743,7 @@ window.renderPubAdVaultContent = function(){
             <span style="font-weight:800;font-size:14px">${esc(c.name)}</span>
             <span style="font-size:11px;color:var(--muted-foreground);margin-left:6px">· ${esc(c.paper || 'Both')}</span>
           </div>
-          <button class="btn btn-danger btn-xs" onclick="window.deletePubAdCustomEntry('${c.id}')">🗑</button>
+          <button class="btn btn-danger btn-xs" onclick="window.deletePubAdCustomEntry('${escAttr(c.id)}')">🗑</button>
         </div>
         <div style="font-size:12px;font-style:italic;background:var(--card);padding:6px 10px;border-radius:4px;margin-bottom:6px;border-left:3px solid #22c55e">
           ${esc(c.quote)}
@@ -9162,14 +9172,14 @@ function renderSubjectMocksView(){
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px">
         <div>
           <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px">
-            <span class="badge" style="background:${color}22;color:${color}">${s ? s.icon : '📌'} ${s ? s.name : t.subject}</span>
+            <span class="badge" style="background:${color}22;color:${color}">${s ? esc(s.icon) : '📌'} ${s ? esc(s.name) : esc(t.subject)}</span>
             <span style="font-size:11px;color:var(--muted-foreground)">${esc(t.coaching)} · 📅 ${t.date}</span>
           </div>
           <div style="font-size:14px;font-weight:800">${esc(t.name)}</div>
         </div>
         <div style="display:flex;align-items:center;gap:6px">
           ${t.analysisDone ? '<span class="pill-ana-done" style="font-size:10px">✅ Analysis Done</span>' : '<span class="pill-ana-due" style="font-size:10px">⏳ Analysis Due</span>'}
-          <button class="btn btn-ghost btn-xs" onclick="window.openSubjectTestModal('${t.id}')">✏️ Edit</button>
+          <button class="btn btn-ghost btn-xs" onclick="window.openSubjectTestModal('${escAttr(t.id)}')">✏️ Edit</button>
         </div>
       </div>
 
@@ -9313,8 +9323,8 @@ function renderFLTMocksView(){
     mains_gs3: 'Mains GS Paper 3',
     mains_gs4: 'Mains GS 4 Ethics',
     mains_essay: 'Mains Essay',
-    opt1: `Optional 1 (${ST.settings.optionalSubject||'Optional'})`,
-    opt2: `Optional 2 (${ST.settings.optionalSubject||'Optional'})`,
+    opt1: `Optional 1 (${esc(ST.settings.optionalSubject||'Optional')})`,
+    opt2: `Optional 2 (${esc(ST.settings.optionalSubject||'Optional')})`,
   };
 
   container.innerHTML = tests.map(t => {
@@ -9326,14 +9336,14 @@ function renderFLTMocksView(){
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px">
         <div>
           <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px">
-            <span class="badge" style="background:rgba(139,92,246,0.18);color:#8b5cf6">${paperNames[t.paper] || t.paper}</span>
+            <span class="badge" style="background:rgba(139,92,246,0.18);color:#8b5cf6">${esc(paperNames[t.paper] || t.paper)}</span>
             <span style="font-size:11px;color:var(--muted-foreground)">${esc(t.series)} · 📅 ${t.date}</span>
           </div>
           <div style="font-size:15px;font-weight:800">${esc(t.name)}</div>
         </div>
         <div style="display:flex;align-items:center;gap:6px">
           ${t.analysisDone ? '<span class="pill-ana-done" style="font-size:10px">✅ Full Analysis Protocol Done</span>' : '<span class="pill-ana-due" style="font-size:10px">⏳ Post-Test Analysis Incomplete</span>'}
-          <button class="btn btn-ghost btn-xs" onclick="window.openFLTModal('${t.id}')">✏️ Edit</button>
+          <button class="btn btn-ghost btn-xs" onclick="window.openFLTModal('${escAttr(t.id)}')">✏️ Edit</button>
         </div>
       </div>
 
@@ -9354,6 +9364,7 @@ function renderFLTMocksView(){
 }
 
 // ═══════════════════════════════════════════
+// ================= MODULE: ANALYTICS & NOTES =================
 //  ANALYTICS
 // ═══════════════════════════════════════════
 let analyticsDays=7;
@@ -9702,7 +9713,7 @@ window.setNotesViewMode = function(mode){
 };
 
 function populatePdfSubjectSelects(){
-  const subjOpts = '<option value="general">🌐 General</option>' + allSubjects().map(s => `<option value="${s.id}">${s.icon} ${esc(s.name)}</option>`).join('');
+  const subjOpts = '<option value="general">🌐 General</option>' + allSubjects().map(s => `<option value="${escAttr(s.id)}">${esc(s.icon)} ${esc(s.name)}</option>`).join('');
   const upSel = document.getElementById('pdf-upload-subj');
   const flSel = document.getElementById('pdf-filter-subj');
   if(upSel && upSel.options.length <= 1) upSel.innerHTML = subjOpts;
@@ -9799,7 +9810,7 @@ window.renderPdfVault = function(){
               <span class="drag-handle" title="Drag to reorder PDF">⋮⋮</span>
               <span class="font-bold text-[13px] truncate">📄 ${esc(p.name)}</span>
               <span class="text-[10px] px-1.5 py-0.5 rounded" style="background:var(--accent);color:var(--muted-foreground)">${formatBytes(p.sizeBytes)}</span>
-              ${s ? `<span class="badge" style="background:${s.color}22;color:${s.color};font-size:10px">${s.icon} ${esc(s.name)}</span>` : '<span class="badge" style="background:var(--accent);font-size:10px">🌐 General</span>'}
+              ${s ? `<span class="badge" style="background:${s.color}22;color:${s.color};font-size:10px">${esc(s.icon)} ${esc(s.name)}</span>` : '<span class="badge" style="background:var(--accent);font-size:10px">🌐 General</span>'}
             </div>
             <div class="text-[11px] flex items-center gap-3 flex-wrap" style="color:var(--muted-foreground)">
               ${p.topic ? `<span>📌 ${esc(p.topic)}</span>` : ''}
@@ -9808,11 +9819,11 @@ window.renderPdfVault = function(){
             </div>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap shrink-0">
-            <button class="pdf-rev-pill ${p.r1?'done':''}" onclick="window.togglePdfRev('${p.id}','r1')">${p.r1?'✓ ':''}R1</button>
-            <button class="pdf-rev-pill ${p.r2?'done':''}" onclick="window.togglePdfRev('${p.id}','r2')">${p.r2?'✓ ':''}R2</button>
-            <button class="pdf-rev-pill ${p.r3?'done':''}" onclick="window.togglePdfRev('${p.id}','r3')">${p.r3?'✓ ':''}R3</button>
-            <button class="btn btn-primary btn-xs" onclick="window.viewPdfItem('${p.id}')">👁️ View PDF</button>
-            <button class="btn btn-danger btn-xs" onclick="window.deletePdfItem('${p.id}')" title="Delete PDF">🗑</button>
+            <button class="pdf-rev-pill ${p.r1?'done':''}" onclick="window.togglePdfRev('${escAttr(p.id)}','r1')">${p.r1?'✓ ':''}R1</button>
+            <button class="pdf-rev-pill ${p.r2?'done':''}" onclick="window.togglePdfRev('${escAttr(p.id)}','r2')">${p.r2?'✓ ':''}R2</button>
+            <button class="pdf-rev-pill ${p.r3?'done':''}" onclick="window.togglePdfRev('${escAttr(p.id)}','r3')">${p.r3?'✓ ':''}R3</button>
+            <button class="btn btn-primary btn-xs" onclick="window.viewPdfItem('${escAttr(p.id)}')">👁️ View PDF</button>
+            <button class="btn btn-danger btn-xs" onclick="window.deletePdfItem('${escAttr(p.id)}')" title="Delete PDF">🗑</button>
           </div>
         </div>
       </div>
@@ -9901,7 +9912,7 @@ window.openNoteModal = function(note){
   document.getElementById('note-title').value = note ? (note.title || '') : '';
   document.getElementById('note-topic').value = note ? (note.topic || '') : '';
   document.getElementById('note-content').value = note ? (note.content || '') : '';
-  document.getElementById('note-subj').innerHTML='<option value="">General</option>'+allSubjects().map(s=>`<option value="${s.id}">${s.icon} ${s.name}</option>`).join('');
+  document.getElementById('note-subj').innerHTML='<option value="">General</option>'+allSubjects().map(s=>`<option value="${escAttr(s.id)}">${esc(s.icon)} ${esc(s.name)}</option>`).join('');
   if(note){
     document.getElementById('note-subj').value = note.subject || '';
     document.getElementById('note-type').value = note.type || 'concept';
@@ -9946,7 +9957,7 @@ function renderNotes(){
 
   // Filter chips
   document.getElementById('note-filter-chips').innerHTML=['<span class="badge '+(noteFilterSubj==='all'?'s-master':'s-not')+'" style="cursor:pointer" data-id="all">All</span>',
-    ...allSubjects().map(s=>`<span class="badge" style="background:${noteFilterSubj===s.id?s.color:s.color+'22'};color:${noteFilterSubj===s.id?'#fff':s.color};cursor:pointer;border:1px solid ${s.color}44" data-id="${s.id}">${s.icon} ${s.name}</span>`)
+    ...allSubjects().map(s=>`<span class="badge" style="background:${noteFilterSubj===s.id?s.color:s.color+'22'};color:${noteFilterSubj===s.id?'#fff':s.color};cursor:pointer;border:1px solid ${s.color}44" data-id="${escAttr(s.id)}">${esc(s.icon)} ${esc(s.name)}</span>`)
   ].join('');
   document.querySelectorAll('#note-filter-chips .badge').forEach(chip=>{ chip.addEventListener('click',()=>{ noteFilterSubj=chip.dataset.id; renderNotes(); }); });
 
@@ -9967,13 +9978,13 @@ function renderNotes(){
             ${n.topic?`<span style="font-size:11px;color:var(--muted-foreground)">· ${esc(n.topic)}</span>`:''}
           </div>
           <div style="display:flex;gap:4px;flex-shrink:0">
-            ${s?`<span class="badge" style="background:${s.color}22;color:${s.color}">${s.icon} ${s.name}</span>`:''}
-            <button class="btn btn-ghost btn-xs" onclick="window.editNote('${n.id}')" title="Edit Note">✏️</button>
-            <button class="btn btn-danger btn-xs" onclick="deleteNote('${n.id}')">🗑</button>
+            ${s?`<span class="badge" style="background:${s.color}22;color:${s.color}">${esc(s.icon)} ${esc(s.name)}</span>`:''}
+            <button class="btn btn-ghost btn-xs" onclick="window.editNote('${escAttr(n.id)}')" title="Edit Note">✏️</button>
+            <button class="btn btn-danger btn-xs" onclick="deleteNote('${escAttr(n.id)}')">🗑</button>
           </div>
         </div>
         ${n.content?`<div style="font-size:12px;color:var(--muted-foreground);line-height:1.6;white-space:pre-wrap;max-height:80px;overflow:hidden">${esc(n.content)}</div>`:''}
-        <div style="font-size:10px;color:var(--muted-foreground);margin-top:5px">📅 ${n.date} · ${n.type}</div>
+        <div style="font-size:10px;color:var(--muted-foreground);margin-top:5px">📅 ${esc(n.date)} · ${esc(n.type)}</div>
       </div>`;
     }).join('')
     :'<div style="text-align:center;padding:32px;color:var(--muted-foreground)"><div style="font-size:36px;margin-bottom:8px">📝</div><div>No notes yet</div></div>';
@@ -10316,6 +10327,7 @@ document.getElementById('save-new-subject-btn').addEventListener('click',()=>{
 window.deleteCustomSubj=(id)=>{ if(!requireAuth()) return; if(!confirm('Remove?'))return; ST.customSubjects=ST.customSubjects.filter(s=>s.id!==id); saveState(); renderSettings(); };
 
 // ═══════════════════════════════════════════
+// ================= MODULE: LEXICON & TICKER =================
 //  HINDU EDITORIAL VOCAB ENGINE  (fixed v2)
 // ═══════════════════════════════════════════
 if(!ST.vocab) ST.vocab=[];
@@ -10857,7 +10869,7 @@ function buildVocabCard(raw){
   const etMeta = getLexiconCategoryMeta(v.entryType);
   const bid = esc(v.id);
   const hintParts = [
-    `${etMeta.icon} ${etMeta.label}`,
+    `${esc(etMeta.icon)} ${esc(etMeta.label)}`,
     esc(v.primarySubject),
     v.theme ? esc(v.theme) : '',
     ...(v.connectedSubjects || []).map(cs => `+${esc(cs)}`),
@@ -11128,7 +11140,7 @@ function showQuizCard(){
   if(quizIdx>=quizList.length){ showQuizResults(); return; }
   const v=quizList[quizIdx];
   document.getElementById('quiz-word').textContent=v.word||'—';
-  document.getElementById('quiz-word-type').innerHTML=`<span class="word-type-pill" style="background:${TOPIC_COLORS[v.topic||'General']||'#64748b'}22;color:${TOPIC_COLORS[v.topic||'General']||'#64748b'}">${TYPE_ICONS[v.type]||'📗'} ${v.topic||'General'} · ${v.difficulty||'—'}</span>`;
+  document.getElementById('quiz-word-type').innerHTML=`<span class="word-type-pill" style="background:${TOPIC_COLORS[v.topic||'General']||'#64748b'}22;color:${TOPIC_COLORS[v.topic||'General']||'#64748b'}">${TYPE_ICONS[v.type]||'📗'} ${esc(v.topic||'General')} · ${esc(v.difficulty||'—')}</span>`;
   document.getElementById('quiz-meaning').textContent=v.meaning||'—';
   const s=v.sentence||'';
   document.getElementById('quiz-example-short').textContent=s?'"'+s.slice(0,90)+(s.length>90?'…':'')+'"':'';
@@ -11418,6 +11430,7 @@ window.addEventListener('focus', () => {
 });
 
 // ═══════════════════════════════════════════
+// ================= MODULE: CLOUD SYNC =================
 //  SUPABASE CLOUD SYNC ENGINE
 // ═══════════════════════════════════════════
 const SB_CFG_KEY = 'upsc_pro_supabase_cfg';
@@ -13241,8 +13254,8 @@ function renderCustomRecallManagerList(){
         <div style="font-size:10px;color:var(--muted-foreground);margin-top:2px">${safeTag} • ${safeSubj}</div>
       </div>
       <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
-        <button class="btn btn-ghost btn-xs" onclick="window.toggleCustomRecallItem('${it.id}')" title="Toggle ON/OFF">${isOn ? '✅ ON' : '⏸️ OFF'}</button>
-        <button class="btn btn-ghost btn-xs" style="color:#fb7185" onclick="window.deleteCustomRecallItem('${it.id}')" title="Delete permanently">🗑️</button>
+        <button class="btn btn-ghost btn-xs" onclick="window.toggleCustomRecallItem('${escAttr(it.id)}')" title="Toggle ON/OFF">${isOn ? '✅ ON' : '⏸️ OFF'}</button>
+        <button class="btn btn-ghost btn-xs" style="color:#fb7185" onclick="window.deleteCustomRecallItem('${escAttr(it.id)}')" title="Delete permanently">🗑️</button>
       </div>
     </div>`;
   }).join('');
