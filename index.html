@@ -4635,9 +4635,32 @@ function subjById(id){ return allSubjects().find(s=>s.id===id); }
 
 const IDB_NAME = 'UPSC_PRO_DB';
 const IDB_STORE = 'app_state';
-const IDB_KEY = 'ST';
+const GUEST_CACHE_KEY = 'UPSC_PRO_GUEST_CACHE';
+const SB_SESSION_LS_KEY = 'upsc_pro_sb_session_v1';
 let _idbPromise = null;
 let _idbBootstrapped = false;
+
+const _BLANK_STATE_TEMPLATE = JSON.stringify(ST);
+function buildFreshBaseState(){
+  const base = JSON.parse(_BLANK_STATE_TEMPLATE);
+  base._deletedIds = [];
+  base._clearedScopes = [];
+  base.deletedSyllabusSections = [];
+  base.deletedSyllabusTopics = {};
+  base.deletedBankPyqIds = [];
+  base.profile = { fullName: 'Aspirant', username: '' };
+  return base;
+}
+
+function getStorageScopeKey(explicitUserId){
+  const uidVal = explicitUserId || (_sbUser && _sbUser.id ? String(_sbUser.id) : '');
+  return uidVal ? `UPSC_PRO_USER_${uidVal}` : GUEST_CACHE_KEY;
+}
+
+function getSyncGuardKey(explicitUserId){
+  const uidVal = explicitUserId || (_sbUser && _sbUser.id ? String(_sbUser.id) : '');
+  return uidVal ? `upsc_pro_guard_${uidVal}` : 'upsc_pro_guard_guest';
+}
 
 function openUpscProDb(){
   if(_idbPromise) return _idbPromise;
@@ -4654,12 +4677,13 @@ function openUpscProDb(){
   return _idbPromise;
 }
 
-async function idbReadState(){
+async function idbReadState(scopeKey){
+  const key = scopeKey || getStorageScopeKey();
   try {
     const db = await openUpscProDb();
     return await new Promise((resolve, reject) => {
       const tx = db.transaction(IDB_STORE, 'readonly');
-      const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+      const req = tx.objectStore(IDB_STORE).get(key);
       req.onsuccess = () => resolve(req.result || null);
       req.onerror = () => reject(req.error);
     });
@@ -4669,13 +4693,14 @@ async function idbReadState(){
   }
 }
 
-async function idbWriteState(stateObj){
+async function idbWriteState(stateObj, scopeKey){
   if(!_idbBootstrapped) return;
+  const key = scopeKey || getStorageScopeKey();
   try {
     const db = await openUpscProDb();
     await new Promise((resolve, reject) => {
       const tx = db.transaction(IDB_STORE, 'readwrite');
-      tx.objectStore(IDB_STORE).put(JSON.parse(JSON.stringify(stateObj)), IDB_KEY);
+      tx.objectStore(IDB_STORE).put(JSON.parse(JSON.stringify(stateObj)), key);
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error);
     });
@@ -4684,9 +4709,6 @@ async function idbWriteState(stateObj){
   }
 }
 
-const STATE_V9_LS_KEY = 'UPSC_PRO_STATE_V9';
-const SYNC_GUARD_LS_KEY = 'upsc_pro_sync_guard_v1';
-const STATE_MIRROR_LS_KEY = 'upsc_pro_state_mirror_v1';
 let _lastIdbWritePromise = Promise.resolve();
 
 function toEpochMs(val){
@@ -4718,6 +4740,7 @@ function setSaveStatusPill(state){
 
 function stripLargeBlobs(obj){
   const clone = Object.assign({}, obj || {});
+  delete clone._sbSession;
   if(Array.isArray(clone.pdfVault)){
     clone.pdfVault = clone.pdfVault.map(p => {
       if(!p || typeof p !== 'object') return p;
@@ -4728,7 +4751,7 @@ function stripLargeBlobs(obj){
   return clone;
 }
 
-function writeSyncGuard(){
+function writeSyncGuard(explicitUserId){
   if(!_idbBootstrapped) return;
   try {
     const guard = {
@@ -4739,34 +4762,31 @@ function writeSyncGuard(){
       deletedSyllabusTopics: ST.deletedSyllabusTopics || {},
       deletedBankPyqIds: ST.deletedBankPyqIds || []
     };
-    localStorage.setItem(SYNC_GUARD_LS_KEY, JSON.stringify(guard));
+    localStorage.setItem(getSyncGuardKey(explicitUserId), JSON.stringify(guard));
   } catch(e){}
 }
 
-function writeStateMirror(){
+function writeStateMirror(explicitUserId){
   if(!_idbBootstrapped) return;
   try {
     const clean = stripLargeBlobs(ST);
     const json = JSON.stringify(clean);
-    localStorage.setItem(STATE_V9_LS_KEY, json);
-    localStorage.setItem(STATE_MIRROR_LS_KEY, json);
+    localStorage.setItem(getStorageScopeKey(explicitUserId), json);
   } catch(e){
     console.warn('localStorage mirror write failed:', e);
   }
 }
 
-function readStateMirror(){
+function readStateMirror(explicitUserId){
   try {
-    const rawV9 = localStorage.getItem(STATE_V9_LS_KEY);
-    if(rawV9) return JSON.parse(rawV9);
-    const rawLegacy = localStorage.getItem(STATE_MIRROR_LS_KEY);
-    return rawLegacy ? JSON.parse(rawLegacy) : null;
+    const raw = localStorage.getItem(getStorageScopeKey(explicitUserId));
+    return raw ? JSON.parse(raw) : null;
   } catch(e){ return null; }
 }
 
-function readSyncGuard(){
+function readSyncGuard(explicitUserId){
   try {
-    const raw = localStorage.getItem(SYNC_GUARD_LS_KEY);
+    const raw = localStorage.getItem(getSyncGuardKey(explicitUserId));
     return raw ? JSON.parse(raw) : null;
   } catch(e){ return null; }
 }
@@ -9812,7 +9832,12 @@ function renderSettings(){
   if(!ST.profile) ST.profile = { fullName: (ST.settings && ST.settings.name) || 'Aspirant', username: '' };
   document.getElementById('set-name').value = ST.profile.fullName || ST.settings.name || '';
   const userEl = document.getElementById('set-username');
-  if(userEl) userEl.value = ST.profile.username || '';
+  if(userEl){
+    userEl.value = ST.profile.username || '';
+    const isAdmin = typeof window.isAdminMasterUser === 'function' && window.isAdminMasterUser();
+    const wrap = userEl.closest('div');
+    if(wrap) wrap.style.display = isAdmin ? 'none' : '';
+  }
   document.getElementById('set-exam-date').value=ST.settings.examDate||'';
   const mainsEl = document.getElementById('set-mains-date');
   if(mainsEl) mainsEl.value = ST.settings.mainsDate || '';
@@ -9885,8 +9910,9 @@ window.saveSettings = function(){
 
   if(!ST.settings) ST.settings = {};
   if(!ST.profile) ST.profile = {};
+  const isAdmin = typeof window.isAdminMasterUser === 'function' && window.isAdminMasterUser();
   const fullName = (nameEl ? nameEl.value.trim() : '') || 'Aspirant';
-  const username = userEl ? userEl.value.trim() : (ST.profile.username || '');
+  const username = isAdmin ? (ST.profile.username || '') : (userEl ? userEl.value.trim() : (ST.profile.username || ''));
   ST.profile.fullName = fullName;
   ST.profile.username = username;
   ST.settings.name = fullName;
@@ -11134,9 +11160,26 @@ function getSupabaseConfig(){
   };
 }
 
+function getStoredSbSession(){
+  try {
+    const raw = localStorage.getItem(SB_SESSION_LS_KEY);
+    if(raw) return JSON.parse(raw);
+  } catch(e){}
+  return (ST && ST._sbSession) || null;
+}
+function setStoredSbSession(sess){
+  try {
+    if(sess) localStorage.setItem(SB_SESSION_LS_KEY, JSON.stringify(sess));
+    else localStorage.removeItem(SB_SESSION_LS_KEY);
+  } catch(e){}
+}
+
 function createRestSupabaseClient(baseUrl, anonKey){
   const cleanUrl = baseUrl.replace(/\/+$/,'');
-  const getToken = () => (ST && ST._sbSession && ST._sbSession.access_token) || anonKey;
+  const getToken = () => {
+    const s = getStoredSbSession();
+    return (s && s.access_token) || anonKey;
+  };
   const headers = (extra = {}) => ({
     'apikey': anonKey,
     'Authorization': 'Bearer ' + getToken(),
@@ -11164,8 +11207,7 @@ function createRestSupabaseClient(baseUrl, anonKey){
       return { data: { user: null, session: null }, error: { message: json.error_description || json.msg || json.message || ('HTTP ' + res.status) } };
     }
     if(json.access_token){
-      ST._sbSession = json;
-      saveState(true);
+      setStoredSbSession(json);
     }
     return { data: { user: json.user || (json.id ? json : null), session: json.access_token ? json : null }, error: null };
   }
@@ -11175,12 +11217,12 @@ function createRestSupabaseClient(baseUrl, anonKey){
       signInWithPassword: ({ email, password }) => authReq('/auth/v1/token?grant_type=password', { email, password }),
       signOut: async () => {
         try { await authReq('/auth/v1/logout', null, true); } catch(e){}
-        delete ST._sbSession;
-        saveState(true);
+        setStoredSbSession(null);
+        if(ST && ST._sbSession) delete ST._sbSession;
         return { error: null };
       },
       getSession: async () => {
-        const s = ST && ST._sbSession;
+        const s = getStoredSbSession();
         return { data: { session: s && s.access_token ? s : null }, error: null };
       }
     },
@@ -11201,6 +11243,7 @@ function createRestSupabaseClient(baseUrl, anonKey){
         const q = opts && opts.onConflict ? `?on_conflict=${encodeURIComponent(opts.onConflict)}` : '';
         const res = await fetch(`${cleanUrl}/rest/v1/${table}${q}`, {
           method: 'POST',
+          keepalive: !!(opts && opts.keepalive),
           headers: headers({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
           body: JSON.stringify(row)
         });
@@ -11243,7 +11286,8 @@ function setCloudPillState(state, customText){
   const profileUser = (ST && ST.profile && ST.profile.username) ? ST.profile.username.trim() : '';
   const profileFull = (ST && ST.profile && ST.profile.fullName && ST.profile.fullName !== 'Aspirant') ? ST.profile.fullName.trim() : '';
   const emailPrefix = email.includes('@') ? email.split('@')[0] : email;
-  const displayHandle = profileUser || profileFull || emailPrefix;
+  const isAdmin = typeof window.isAdminMasterUser === 'function' && window.isAdminMasterUser();
+  const displayHandle = isAdmin ? (profileFull || '👑 Admin') : (profileUser || profileFull || emailPrefix);
   const styles = {
     logged_out: { dot:'👤', label:'Sign In',    bg:'transparent',              col:'var(--foreground)', brd:'var(--card-border)' },
     syncing:    { dot:'🟡', label:'Syncing...', bg:'rgba(245,158,11,0.16)',   col:'#fbbf24',           brd:'rgba(245,158,11,0.38)' },
@@ -11361,13 +11405,11 @@ window.submitCloudAuth = async function(){
       showCloudAuthMsg(res.error.message || 'Authentication failed.', true);
       return;
     }
+    let signupProfile = null;
     if(_csAuthTab === 'signup'){
       const fn = document.getElementById('cs-fullname')?.value.trim();
       const un = document.getElementById('cs-username')?.value.trim();
-      if(!ST.profile) ST.profile = {};
-      if(fn){ ST.profile.fullName = fn; ST.settings.name = fn; }
-      if(un){ ST.profile.username = un; }
-      saveState(true);
+      signupProfile = { fullName: fn || '', username: un || '' };
     }
     if(_csAuthTab === 'signup' && !res.data.session){
       setCloudPillState('logged_out');
@@ -11376,7 +11418,7 @@ window.submitCloudAuth = async function(){
     }
     _sbUser = res.data.user || res.data.session?.user || null;
     updateCloudModalUi();
-    await syncWithCloudOnStart();
+    await loadUserScopedStateOnLogin(_sbUser, signupProfile);
     if(typeof renderDashboard === 'function') renderDashboard();
     showToast(`☁️ Signed in as ${_sbUser?.email || 'User'}`);
   } catch(e){
@@ -11385,12 +11427,52 @@ window.submitCloudAuth = async function(){
   }
 };
 
+window.saveToCloudNow = async function(useKeepalive = false){
+  if(!_sbClient || !_sbUser) return;
+  clearTimeout(_cloudSyncTimer);
+  await window.pushCloudBackup(true, useKeepalive);
+};
+
 window.signOutCloud = async function(){
+  // 1. Immediate Flush Before Sign Out
+  if(_sbUser && _sbClient){
+    try {
+      clearTimeout(_cloudSyncTimer);
+      writeStateMirror();
+      await idbWriteState(ST);
+      await window.saveToCloudNow(true);
+    } catch(e){}
+  }
   if(_sbClient) try { await _sbClient.auth.signOut(); } catch(e){}
   _sbUser = null;
+  // 2. Clean Reset on Sign Out -> wipe in-memory ST and render clean Read-Only Guest view from published master_catalog
+  _systemBypassAuth = true;
+  try {
+    ST = buildFreshBaseState();
+    buildInitialSeedState();
+    initSyllabusCatalog();
+    enforceAllTombstonesAndClearedScopes();
+    rebuildPyqMasterDb();
+    const masterCatalog = await fetchLiveMasterCatalog();
+    if(masterCatalog){
+      mergeNewMasterItemsNonDestructively(masterCatalog, true);
+    }
+  } finally {
+    _systemBypassAuth = false;
+  }
   setCloudPillState('logged_out');
   updateCloudModalUi();
-  showToast('🚪 Signed out of Cloud Sync');
+  if(typeof window.applyAppTheme === 'function') window.applyAppTheme((ST.settings && ST.settings.theme) || 'dark');
+  if(typeof window.applyDeskClockState === 'function') window.applyDeskClockState();
+  renderHeader();
+  renderDashboard();
+  if(typeof window.renderRecallTicker === 'function') window.renderRecallTicker();
+  if(typeof renderPlanner === 'function') renderPlanner();
+  if(typeof renderSyllabus === 'function') renderSyllabus();
+  if(typeof renderTestsHub === 'function') renderTestsHub();
+  if(typeof renderNotes === 'function') renderNotes();
+  if(typeof renderHindu === 'function') renderHindu();
+  showToast('🚪 Saved & signed out cleanly');
 };
 
 window.scheduleCloudAutoSync = function(){
@@ -11402,11 +11484,24 @@ window.scheduleCloudAutoSync = function(){
   }, 300);
 };
 
-window.flushCloudAutoSyncNow = function(){
+window.flushCloudAutoSyncNow = function(useKeepalive = false){
   if(!_sbClient || !_sbUser) return;
   clearTimeout(_cloudSyncTimer);
-  window.pushCloudBackup(true);
+  return window.pushCloudBackup(true, useKeepalive);
 };
+
+window.addEventListener('beforeunload', () => {
+  if(_sbUser && _sbClient && ST && ST._dirtyLocal){
+    try { writeStateMirror(); } catch(e){}
+    try { window.flushCloudAutoSyncNow(true); } catch(e){}
+  }
+});
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'hidden' && _sbUser && _sbClient && ST && ST._dirtyLocal){
+    try { writeStateMirror(); } catch(e){}
+    try { window.flushCloudAutoSyncNow(true); } catch(e){}
+  }
+});
 
 function mergeSyncTombstonesIntoST(extra){
   if(!extra || typeof extra !== 'object') return;
@@ -11465,7 +11560,7 @@ function applyCloudAppState(cloudState, cloudUpdatedAt){
   if(typeof renderHindu === 'function') renderHindu();
 }
 
-window.pushCloudBackup = async function(isAuto = false){
+window.pushCloudBackup = async function(isAuto = false, useKeepalive = false){
   if(!_sbClient || !_sbUser){
     if(!isAuto) showToast('Please log in to Cloud Sync first', true);
     return;
@@ -11479,7 +11574,7 @@ window.pushCloudBackup = async function(isAuto = false){
   try {
     const { error } = await _sbClient
       .from('user_backups')
-      .upsert({ user_id: _sbUser.id, app_state: cleanPayload, updated_at: nowIso }, { onConflict: 'user_id' });
+      .upsert({ user_id: _sbUser.id, app_state: cleanPayload, updated_at: nowIso }, { onConflict: 'user_id', keepalive: !!useKeepalive });
     if(error){
       setCloudPillState('error');
       if(!isAuto) showToast(`Cloud push failed: ${error.message}`, true);
@@ -11772,64 +11867,130 @@ function mergeNewMasterItemsNonDestructively(catalog, isBrandNewUser){
   }, true);
 })();
 
-async function syncWithCloudOnStart(){
-  if(!_sbClient || !_sbUser) return;
+async function loadUserScopedStateOnLogin(user, signupProfile = null){
+  if(!user || !user.id) return;
+  const uid = String(user.id);
+  const scopeKey = getStorageScopeKey(uid);
   setCloudPillState('syncing');
+
+  // 1. Wipe any previous/guest in-memory state first (Zero cross-user leakage)
+  _systemBypassAuth = true;
+  try {
+    ST = buildFreshBaseState();
+    const idbUserState = await idbReadState(scopeKey);
+    const lsUserState = readStateMirror(uid);
+    const guard = readSyncGuard(uid);
+    const idbTs = (idbUserState && typeof idbUserState === 'object') ? (toEpochMs(idbUserState.updated_at) || idbUserState._updatedAtMs || 0) : 0;
+    const lsTs = (lsUserState && typeof lsUserState === 'object') ? (toEpochMs(lsUserState.updated_at) || lsUserState._updatedAtMs || 0) : 0;
+    const bestUserLocal = (lsUserState && lsTs >= idbTs) ? lsUserState : idbUserState;
+
+    if(bestUserLocal && typeof bestUserLocal === 'object'){
+      const idbPdfs = (idbUserState && Array.isArray(idbUserState.pdfVault)) ? idbUserState.pdfVault : null;
+      ST = Object.assign(buildFreshBaseState(), bestUserLocal);
+      if(bestUserLocal === lsUserState && idbPdfs && Array.isArray(ST.pdfVault)){
+        const pdfMap = new Map(idbPdfs.map(p => [p.id, p]));
+        ST.pdfVault = ST.pdfVault.map(p => (pdfMap.has(p.id) && pdfMap.get(p.id).dataUrl) ? { ...p, dataUrl: pdfMap.get(p.id).dataUrl } : p);
+      }
+      if(guard){
+        mergeSyncTombstonesIntoST(guard);
+        const guardTs = guard._updatedAtMs || 0;
+        const curTs = toEpochMs(ST.updated_at) || ST._updatedAtMs || 0;
+        if(guardTs > curTs){
+          ST.updated_at = guardTs;
+          ST._updatedAtMs = guardTs;
+        }
+      }
+      ST._initialized = true;
+      ST._seeded = true;
+      initSyllabusCatalog();
+      enforceAllTombstonesAndClearedScopes();
+      rebuildPyqMasterDb();
+    }
+  } finally {
+    _systemBypassAuth = false;
+  }
+
+  // 2. Query Supabase user_backups strictly for this user.id + live master_catalog
   try {
     const { data, error } = await _sbClient
       .from('user_backups')
       .select('app_state, updated_at')
-      .eq('user_id', _sbUser.id)
+      .eq('user_id', uid)
       .maybeSingle();
     if(error){
       setCloudPillState('error');
       return;
     }
     const masterCatalog = await fetchLiveMasterCatalog();
+    const hasLocalForUser = !!(ST._initialized && ST._seeded);
+
     if(!data || !data.app_state){
-      // Brand-new user: initialize from Master Catalog (if published) and save to their isolated user_backups
-      if(masterCatalog){
-        mergeNewMasterItemsNonDestructively(masterCatalog, true);
+      // Brand-new user (no cloud row): if also no local cache for this user.id, seed from Master Catalog
+      if(!hasLocalForUser){
+        _systemBypassAuth = true;
+        try {
+          ST = buildFreshBaseState();
+          buildInitialSeedState();
+          if(masterCatalog){
+            mergeNewMasterItemsNonDestructively(masterCatalog, true);
+          } else {
+            initSyllabusCatalog();
+            enforceAllTombstonesAndClearedScopes();
+            rebuildPyqMasterDb();
+          }
+          if(signupProfile){
+            if(!ST.profile) ST.profile = {};
+            if(signupProfile.fullName){ ST.profile.fullName = signupProfile.fullName; ST.settings.name = signupProfile.fullName; }
+            if(signupProfile.username){ ST.profile.username = signupProfile.username; }
+          }
+        } finally {
+          _systemBypassAuth = false;
+        }
       }
       await window.pushCloudBackup(true);
       updateCloudModalUi();
-      return;
-    }
-    const localTs = toEpochMs(ST.updated_at) || ST._updatedAtMs || 0;
-    const cloudTs = data && data.updated_at ? (new Date(data.updated_at).getTime() || 0) : 0;
-    if(ST._dirtyLocal || localTs > cloudTs){
-      if(masterCatalog && (!ST._masterAppliedAt || masterCatalog.publishedAt > ST._masterAppliedAt)){
-        mergeNewMasterItemsNonDestructively(masterCatalog, false);
-      }
-      await window.pushCloudBackup(true);
-    } else if(data && data.app_state && cloudTs > localTs){
-      applyCloudAppState(data.app_state, data.updated_at);
-      let mergedMaster = false;
-      if(masterCatalog && (!ST._masterAppliedAt || masterCatalog.publishedAt > ST._masterAppliedAt)){
-        mergedMaster = mergeNewMasterItemsNonDestructively(masterCatalog, false);
-      }
-      if(mergedMaster){
-        await window.pushCloudBackup(true);
-      } else {
-        setCloudPillState('synced');
-      }
-      updateCloudModalUi();
-      showToast('☁️ Loaded newer backup from Cloud!');
     } else {
-      let mergedMaster = false;
-      if(masterCatalog && (!ST._masterAppliedAt || masterCatalog.publishedAt > ST._masterAppliedAt)){
-        mergedMaster = mergeNewMasterItemsNonDestructively(masterCatalog, false);
-      }
-      if(mergedMaster){
-        await window.pushCloudBackup(true);
+      const localTs = hasLocalForUser ? (toEpochMs(ST.updated_at) || ST._updatedAtMs || 0) : 0;
+      const cloudTs = data.updated_at ? (new Date(data.updated_at).getTime() || 0) : 0;
+      if(!hasLocalForUser || (!ST._dirtyLocal && cloudTs >= localTs)){
+        applyCloudAppState(data.app_state, data.updated_at);
+        let mergedMaster = false;
+        if(masterCatalog && (!ST._masterAppliedAt || masterCatalog.publishedAt > ST._masterAppliedAt)){
+          mergedMaster = mergeNewMasterItemsNonDestructively(masterCatalog, false);
+        }
+        if(mergedMaster){
+          await window.pushCloudBackup(true);
+        } else {
+          setCloudPillState('synced');
+        }
+        updateCloudModalUi();
       } else {
-        setCloudPillState('synced');
+        if(masterCatalog && (!ST._masterAppliedAt || masterCatalog.publishedAt > ST._masterAppliedAt)){
+          mergeNewMasterItemsNonDestructively(masterCatalog, false);
+        }
+        await window.pushCloudBackup(true);
+        updateCloudModalUi();
       }
-      updateCloudModalUi();
     }
   } catch(e){
     setCloudPillState('error');
   }
+
+  if(typeof window.applyAppTheme === 'function') window.applyAppTheme((ST.settings && ST.settings.theme) || 'dark');
+  if(typeof window.applyDeskClockState === 'function') window.applyDeskClockState();
+  renderHeader();
+  renderDashboard();
+  if(typeof window.renderRecallTicker === 'function') window.renderRecallTicker();
+  if(typeof renderPlanner === 'function') renderPlanner();
+  if(typeof renderSyllabus === 'function') renderSyllabus();
+  if(typeof renderTestsHub === 'function') renderTestsHub();
+  if(typeof renderNotes === 'function') renderNotes();
+  if(typeof renderHindu === 'function') renderHindu();
+}
+
+async function syncWithCloudOnStart(){
+  if(!_sbClient || !_sbUser) return;
+  await loadUserScopedStateOnLogin(_sbUser);
 }
 
 async function initCloudSyncSession(){
@@ -11840,7 +12001,7 @@ async function initCloudSyncSession(){
     _sbUser = data?.session?.user || null;
     updateCloudModalUi();
     if(_sbUser){
-      await syncWithCloudOnStart();
+      await loadUserScopedStateOnLogin(_sbUser);
     } else {
       setCloudPillState('logged_out');
       const masterCatalog = await fetchLiveMasterCatalog();
@@ -11854,66 +12015,22 @@ async function initCloudSyncSession(){
 }
 
 async function bootstrapIndexedDbAndCloud(){
-  const idbState = await idbReadState();
   _idbBootstrapped = true;
-  const lsCfgRaw = localStorage.getItem(SB_CFG_KEY);
-  const guard = typeof readSyncGuard === 'function' ? readSyncGuard() : null;
-  const mirror = typeof readStateMirror === 'function' ? readStateMirror() : null;
-
-  const idbTs = (idbState && typeof idbState === 'object') ? (toEpochMs(idbState.updated_at) || idbState._updatedAtMs || 0) : 0;
-  const mirrorTs = (mirror && typeof mirror === 'object') ? (toEpochMs(mirror.updated_at) || mirror._updatedAtMs || 0) : 0;
-  const bestLocal = (mirror && mirrorTs >= idbTs) ? mirror : idbState;
-
-  if(bestLocal && typeof bestLocal === 'object'){
-    // Preserve any pdfVault binary dataUrl from idbState if mirror won
-    const idbPdfs = (idbState && Array.isArray(idbState.pdfVault)) ? idbState.pdfVault : null;
-    ST = Object.assign({}, ST, bestLocal);
-    if(bestLocal === mirror && idbPdfs && Array.isArray(ST.pdfVault)){
-      const pdfMap = new Map(idbPdfs.map(p => [p.id, p]));
-      ST.pdfVault = ST.pdfVault.map(p => (pdfMap.has(p.id) && pdfMap.get(p.id).dataUrl) ? { ...p, dataUrl: pdfMap.get(p.id).dataUrl } : p);
-    }
-    if(guard){
-      mergeSyncTombstonesIntoST(guard);
-      const guardTs = guard._updatedAtMs || 0;
-      const curTs = toEpochMs(ST.updated_at) || ST._updatedAtMs || 0;
-      if(guardTs > curTs){
-        ST.updated_at = guardTs;
-        ST._updatedAtMs = guardTs;
-      }
-    }
-    ST._initialized = true;
-    ST._seeded = true;
+  // Clean Guest startup first (NEVER read legacy global UPSC_PRO_STATE_V9 or another user's cache)
+  _systemBypassAuth = true;
+  try {
+    ST = buildFreshBaseState();
+    buildInitialSeedState();
     initSyllabusCatalog();
     enforceAllTombstonesAndClearedScopes();
     rebuildPyqMasterDb();
     if(!ST._seededVocabCaste && typeof seedIndianSocietyCasteKeywords === 'function') seedIndianSocietyCasteKeywords();
-    await idbWriteState(ST);
-    writeStateMirror();
-  } else {
-    // Truly brand-new empty profile: seed defaults once
-    if(lsCfgRaw && !ST._sbConfig){
-      try { ST._sbConfig = JSON.parse(lsCfgRaw); } catch(e){}
+    if(!ST._sbConfig || !ST._sbConfig.url || ST._sbConfig.url === 'https://supabase.co'){
+      ST._sbConfig = { url: SB_DEFAULT_URL, key: SB_DEFAULT_KEY };
     }
-    if(guard) mergeSyncTombstonesIntoST(guard);
-    buildInitialSeedState();
-    initSyllabusCatalog();
-    enforceAllTombstonesAndClearedScopes();
-    if(typeof seedIndianSocietyCasteKeywords === 'function') seedIndianSocietyCasteKeywords();
-    await idbWriteState(ST);
-    writeStateMirror();
+  } finally {
+    _systemBypassAuth = false;
   }
-
-  // Upgrade legacy/placeholder https://supabase.co config to the exact Project URL
-  if(!ST._sbConfig || !ST._sbConfig.url || ST._sbConfig.url === 'https://supabase.co'){
-    ST._sbConfig = { url: SB_DEFAULT_URL, key: SB_DEFAULT_KEY };
-    await idbWriteState(ST);
-  }
-
-  // Wipe out old 5MB localStorage bloat once on startup after migrating to IndexedDB (preserve recallTicker sync mirror)
-  try {
-    localStorage.removeItem(SK);
-    localStorage.removeItem(SB_CFG_KEY);
-  } catch(e){}
 
   if(typeof autoCheckAndPopulateDate === 'function') autoCheckAndPopulateDate();
   if(typeof window.applyAppTheme === 'function') window.applyAppTheme((ST.settings && ST.settings.theme) || 'dark');
