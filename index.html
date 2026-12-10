@@ -12137,6 +12137,10 @@ function recordRollingSnapshot(nowMs){
   } catch(e){}
 }
 
+const _tabSessionId = 'tab_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+let _cloudSaveInFlight = null;
+let _cloudSaveQueued = null;
+
 window.pushCloudBackup = async function(isAuto = false, useKeepalive = false, forceOverwrite = false){
   if(!_sbClient || !_sbUser){
     if(!isAuto) showToast('Please log in to Cloud Sync first', true);
@@ -12153,113 +12157,177 @@ window.pushCloudBackup = async function(isAuto = false, useKeepalive = false, fo
     if(!isAuto) showToast('🟠 Offline · Saved locally — will auto-sync when online.');
     return;
   }
-  setCloudPillState('syncing');
-  const nowMs = toEpochMs(ST.updated_at) || Date.now();
-  const nowIso = new Date(nowMs).toISOString();
-  ST.updated_at = nowMs;
-  ST._updatedAtMs = nowMs;
-  recordRollingSnapshot(nowMs);
-  const cleanPayload = stripLargeBlobs(ST);
-  try {
-    let nextVer = _lastKnownCloudVersion + 1;
-    if(forceOverwrite){
-      const { data: srv } = await _sbClient
-        .from('user_backups')
-        .select('sync_version')
-        .eq('user_id', _sbUser.id)
-        .maybeSingle();
-      const srvVer = (srv && typeof srv.sync_version === 'number') ? srv.sync_version : 0;
-      nextVer = Math.max(_lastKnownCloudVersion, srvVer) + 1;
-      const { error } = await _sbClient
-        .from('user_backups')
-        .upsert({ user_id: _sbUser.id, app_state: cleanPayload, updated_at: nowIso, sync_version: nextVer }, { onConflict: 'user_id', keepalive: !!useKeepalive });
-      if(error){
-        setCloudPillState('error');
-        if(!isAuto) showToast(`Cloud push failed: ${error.message}`, true);
-        return;
-      }
-      _syncConflictPaused = false;
-    } else if(_lastKnownCloudVersion === 0){
-      const { data: existing, error: chkErr } = await _sbClient
-        .from('user_backups')
-        .select('sync_version, updated_at')
-        .eq('user_id', _sbUser.id)
-        .maybeSingle();
-      if(chkErr){
-        setCloudPillState('error');
-        if(!isAuto) showToast(`Cloud check failed: ${chkErr.message}`, true);
-        return;
-      }
-      if(existing && typeof existing.sync_version === 'number' && existing.sync_version > 0){
-        _syncConflictPaused = true;
-        setCloudPillState('conflict');
-        openSyncConflictModal({ sync_version: existing.sync_version, updated_at: existing.updated_at });
-        return;
-      }
-      nextVer = 1;
-      const { error: insErr } = await _sbClient
-        .from('user_backups')
-        .insert({ user_id: _sbUser.id, app_state: cleanPayload, updated_at: nowIso, sync_version: 1 });
-      if(insErr){
-        const { data: raced } = await _sbClient.from('user_backups').select('sync_version, updated_at').eq('user_id', _sbUser.id).maybeSingle();
-        if(raced && raced.sync_version > 0){
-          _syncConflictPaused = true;
-          setCloudPillState('conflict');
-          openSyncConflictModal({ sync_version: raced.sync_version, updated_at: raced.updated_at });
-          return;
-        }
-        setCloudPillState('error');
-        if(!isAuto) showToast(`Cloud push failed: ${insErr.message}`, true);
-        return;
-      }
-    } else {
-      // Atomic Optimistic Concurrency Control conditional update
-      const { data: updatedRows, error: updErr } = await _sbClient
-        .from('user_backups')
-        .update({ app_state: cleanPayload, updated_at: nowIso, sync_version: nextVer })
-        .eq('user_id', _sbUser.id)
-        .eq('sync_version', _lastKnownCloudVersion)
-        .select('sync_version');
-      if(updErr){
-        setCloudPillState('error');
-        if(!isAuto) showToast(`Cloud push failed: ${updErr.message}`, true);
-        return;
-      }
-      if(!updatedRows || updatedRows.length === 0){
+  if(_cloudSaveInFlight){
+    _cloudSaveQueued = {
+      isAuto: _cloudSaveQueued ? (_cloudSaveQueued.isAuto && isAuto) : isAuto,
+      useKeepalive: !!(_cloudSaveQueued?.useKeepalive || useKeepalive),
+      forceOverwrite: !!(_cloudSaveQueued?.forceOverwrite || forceOverwrite)
+    };
+    return await _cloudSaveInFlight;
+  }
+
+  _cloudSaveInFlight = (async () => {
+    setCloudPillState('syncing');
+    const nowMs = toEpochMs(ST.updated_at) || Date.now();
+    const nowIso = new Date(nowMs).toISOString();
+    ST.updated_at = nowMs;
+    ST._updatedAtMs = nowMs;
+    ST._lastTabId = _tabSessionId;
+    recordRollingSnapshot(nowMs);
+    const cleanPayload = stripLargeBlobs(ST);
+    try {
+      let nextVer = _lastKnownCloudVersion + 1;
+      if(forceOverwrite){
         const { data: srv } = await _sbClient
           .from('user_backups')
-          .select('sync_version, updated_at')
+          .select('sync_version')
           .eq('user_id', _sbUser.id)
           .maybeSingle();
-        _syncConflictPaused = true;
-        setCloudPillState('conflict');
-        openSyncConflictModal({
-          sync_version: (srv && srv.sync_version) || (_lastKnownCloudVersion + 1),
-          updated_at: (srv && srv.updated_at) || null
-        });
-        return;
+        const srvVer = (srv && typeof srv.sync_version === 'number') ? srv.sync_version : 0;
+        nextVer = Math.max(_lastKnownCloudVersion, srvVer) + 1;
+        const { error } = await _sbClient
+          .from('user_backups')
+          .upsert({ user_id: _sbUser.id, app_state: cleanPayload, updated_at: nowIso, sync_version: nextVer }, { onConflict: 'user_id', keepalive: !!useKeepalive });
+        if(error){
+          setCloudPillState('error');
+          if(!isAuto) showToast(`Cloud push failed: ${error.message}`, true);
+          return;
+        }
+        _syncConflictPaused = false;
+      } else if(_lastKnownCloudVersion === 0){
+        const { data: existing, error: chkErr } = await _sbClient
+          .from('user_backups')
+          .select('sync_version, updated_at, app_state')
+          .eq('user_id', _sbUser.id)
+          .maybeSingle();
+        if(chkErr){
+          setCloudPillState('error');
+          if(!isAuto) showToast(`Cloud check failed: ${chkErr.message}`, true);
+          return;
+        }
+        if(existing && typeof existing.sync_version === 'number' && existing.sync_version > 0){
+          if(existing.app_state && existing.app_state._lastTabId === _tabSessionId){
+            _lastKnownCloudVersion = existing.sync_version;
+            nextVer = _lastKnownCloudVersion + 1;
+            const { data: retried, error: rErr } = await _sbClient
+              .from('user_backups')
+              .update({ app_state: cleanPayload, updated_at: nowIso, sync_version: nextVer })
+              .eq('user_id', _sbUser.id)
+              .eq('sync_version', _lastKnownCloudVersion)
+              .select('sync_version');
+            if(rErr || !retried || !retried.length){
+              setCloudPillState('error');
+              return;
+            }
+            nextVer = retried[0].sync_version || nextVer;
+          } else {
+            _syncConflictPaused = true;
+            setCloudPillState('conflict');
+            openSyncConflictModal({ sync_version: existing.sync_version, updated_at: existing.updated_at });
+            return;
+          }
+        } else {
+          nextVer = 1;
+          const { error: insErr } = await _sbClient
+            .from('user_backups')
+            .insert({ user_id: _sbUser.id, app_state: cleanPayload, updated_at: nowIso, sync_version: 1 });
+          if(insErr){
+            const { data: raced } = await _sbClient.from('user_backups').select('sync_version, updated_at').eq('user_id', _sbUser.id).maybeSingle();
+            if(raced && raced.sync_version > 0){
+              _syncConflictPaused = true;
+              setCloudPillState('conflict');
+              openSyncConflictModal({ sync_version: raced.sync_version, updated_at: raced.updated_at });
+              return;
+            }
+            setCloudPillState('error');
+            if(!isAuto) showToast(`Cloud push failed: ${insErr.message}`, true);
+            return;
+          }
+        }
+      } else {
+        // Atomic Optimistic Concurrency Control conditional update
+        const { data: updatedRows, error: updErr } = await _sbClient
+          .from('user_backups')
+          .update({ app_state: cleanPayload, updated_at: nowIso, sync_version: nextVer })
+          .eq('user_id', _sbUser.id)
+          .eq('sync_version', _lastKnownCloudVersion)
+          .select('sync_version');
+        if(updErr){
+          setCloudPillState('error');
+          if(!isAuto) showToast(`Cloud push failed: ${updErr.message}`, true);
+          return;
+        }
+        if(!updatedRows || updatedRows.length === 0){
+          const { data: srv } = await _sbClient
+            .from('user_backups')
+            .select('sync_version, updated_at, app_state')
+            .eq('user_id', _sbUser.id)
+            .maybeSingle();
+          const srvTabId = srv && srv.app_state && srv.app_state._lastTabId;
+          const srvAgeMs = srv && srv.updated_at ? Math.abs(Date.now() - new Date(srv.updated_at).getTime()) : Infinity;
+          if(srv && (srvTabId === _tabSessionId || (!srvTabId && srvAgeMs < 5000))){
+            // Same tab / same-device rapid click within 5s: seamlessly advance sync_version
+            const baseVer = Number(srv.sync_version) || _lastKnownCloudVersion;
+            nextVer = baseVer + 1;
+            const { data: retried, error: rErr } = await _sbClient
+              .from('user_backups')
+              .update({ app_state: cleanPayload, updated_at: nowIso, sync_version: nextVer })
+              .eq('user_id', _sbUser.id)
+              .eq('sync_version', baseVer)
+              .select('sync_version');
+            if(rErr || !retried || !retried.length){
+              _syncConflictPaused = true;
+              setCloudPillState('conflict');
+              openSyncConflictModal({ sync_version: baseVer, updated_at: srv.updated_at || null });
+              return;
+            }
+            nextVer = retried[0].sync_version || nextVer;
+          } else {
+            _syncConflictPaused = true;
+            setCloudPillState('conflict');
+            openSyncConflictModal({
+              sync_version: (srv && srv.sync_version) || (_lastKnownCloudVersion + 1),
+              updated_at: (srv && srv.updated_at) || null
+            });
+            return;
+          }
+        } else {
+          nextVer = updatedRows[0].sync_version || nextVer;
+        }
       }
-      nextVer = updatedRows[0].sync_version || nextVer;
-    }
 
-    _lastKnownCloudVersion = nextVer;
-    ST._lastKnownCloudVersion = nextVer;
-    _pendingOfflineSync = false;
-    ST._dirtyLocal = false;
-    const lsOk = writeStateMirror();
-    const idbOk = await idbWriteState(ST);
-    if(idbOk || lsOk || true){
-      _hasUnsavedLocalChanges = false;
-      clearTimeout(_saveRetryTimer);
-      setSaveStatusPill('saved');
+      _lastKnownCloudVersion = nextVer;
+      ST._lastKnownCloudVersion = nextVer;
+      _pendingOfflineSync = false;
+      ST._dirtyLocal = false;
+      const lsOk = writeStateMirror();
+      const idbOk = await idbWriteState(ST);
+      if(idbOk || lsOk || true){
+        _hasUnsavedLocalChanges = false;
+        clearTimeout(_saveRetryTimer);
+        setSaveStatusPill('saved');
+      }
+      setCloudPillState('synced');
+      updateCloudModalUi();
+      if(!isAuto) showToast(`⬆️ Synced cleanly to Cloud (v${nextVer})!`);
+    } catch(e){
+      _pendingOfflineSync = true;
+      setCloudPillState(typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline' : 'error');
+      if(!isAuto) showToast(`🟠 Offline / Network issue — saved locally (${e.message})`, true);
     }
-    setCloudPillState('synced');
-    updateCloudModalUi();
-    if(!isAuto) showToast(`⬆️ Synced cleanly to Cloud (v${nextVer})!`);
-  } catch(e){
-    _pendingOfflineSync = true;
-    setCloudPillState(typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline' : 'error');
-    if(!isAuto) showToast(`🟠 Offline / Network issue — saved locally (${e.message})`, true);
+  })();
+
+  try {
+    return await _cloudSaveInFlight;
+  } finally {
+    _cloudSaveInFlight = null;
+    if(_cloudSaveQueued && (!_syncConflictPaused || _cloudSaveQueued.forceOverwrite)){
+      const nextQ = _cloudSaveQueued;
+      _cloudSaveQueued = null;
+      await window.pushCloudBackup(nextQ.isAuto, nextQ.useKeepalive, nextQ.forceOverwrite);
+    } else {
+      _cloudSaveQueued = null;
+    }
   }
 };
 
