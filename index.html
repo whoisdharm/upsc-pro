@@ -2034,8 +2034,8 @@ input[type=range]{accent-color:var(--primary);width:100%}
       </div>
     </div>
     <div>
-      <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">Meaning / Definition / Core Gist * (English &amp; हिंदी Unicode supported)</label>
-      <textarea id="vc-meaning" rows="2" placeholder="Clear definition or core gist in English / हिंदी…"></textarea>
+      <label for="vc-meaning" style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">Meaning / Definition / Core Gist (optional — English &amp; हिंदी Unicode supported)</label>
+      <textarea id="vc-meaning" rows="2" placeholder="Optional: add definition or core gist in English / हिंदी later…"></textarea>
     </div>
     <div>
       <label style="font-size:11px;color:var(--muted-foreground);display:block;margin-bottom:3px">✍️ Context / Mains Usage Sentence / Key Recommendation</label>
@@ -3367,11 +3367,56 @@ const DEFAULT_SYLLABUS_DATA = {
     {id:'s_sec', title:'Internal Security', topics:['National Security','National Security Doctrine','LWE','NE Insurgency','Manipur Conflict','J&K','Money Laundering','FCRA Act','Trade Based ML','Terror Financing','Border Management','Smart Border Mgmt','Mission Sudarshan Chakra','Drones & UAVs','Role of Community','Vibrant Village Programme','Ind-Pak BM','Ind-China BM','Ind-Bangladesh BM','Ind-Myanmar BM','Ind-Nepal BM','Ind-Bhutan BM','Illegal Migration','Refugee vs Infiltrator','Free Movement Regime','Maritime & Coastal Security','Terrorism','Tech in Terrorism','Counter Terrorism Framework','White Collar Terrorism','Organised Crime','Drug & Narco Terrorism','Gun Running & Illicit Arms Trafficking','Human Trafficking','Intl Policing & Cooperation Against Transnational Crime','Communication N/W','Cyber Security','Cyber Crime','Cyber Warfare','India Cyber Threat Report 2025','Social Media & Internal Security','Emerging Cyber Sec Threat','Measure & Initiatives for Cyber Sec & Social Media','Digital Personal Data Protection Act 2023 (DPDP)','Digital Sovereignty','Changes in IT Rules Amendment 2026','Defence Reforms','Central Armed Police Forces','National Security Council','External State & Non-State Actors','Greyzone Warfare','Hybrid Warfare','NIA','AFSPA','Integrated Theatre Commands']},
   ]},
   gs4: {label:'GS Paper 4 – Ethics & Integrity', color:'#a855f7', icon:'🎯', sections:[
-    {id:'s_ethics', title:'Ethics Concepts', topics:['Nature & Significance of Ethics','Dimensions of Ethics','Ethics in Private & Public Life','Sources of Ethical Guidance','Ethical Theories – Consequentialism, Deontology, Virtue Ethics','Human Values – Role of Family & Society','Moral Reasoning','Conflict of Interest']},
-    {id:'s_thinkers', title:'Moral Thinkers & Philosophers', topics:['Plato & Aristotle (Virtue & Justice)','Kant (Categorical Imperative)','John Stuart Mill (Utilitarianism)','Mahatma Gandhi (Truth & Non-Violence)','Swami Vivekananda (Service as Worship)','B.R. Ambedkar (Social Justice)','Rabindranath Tagore','APJ Abdul Kalam']},
-    {id:'s_attitude', title:'Attitude & Aptitude', topics:['Attitude – Components & Formation','Aptitude – Role in Civil Services','Emotional Intelligence (EQ)','Contributions of EI to Administration','Social Influence & Persuasion','Moral Intuition vs Moral Reasoning']},
-    {id:'s_civserv', title:'Civil Service Values & Ethics', topics:['Integrity, Impartiality & Non-Partisanship','Dedication to Public Service','Empathy, Tolerance & Compassion','Probity in Governance','Code of Ethics & Conduct','Citizen Charter Implementation','Work Culture & Quality of Service','Challenges of Corruption','Anti-Corruption Measures']},
-    {id:'s_casestudy', title:'Case Studies (Practice)', topics:['Ethical Dilemma in Public Administration','Whistleblowing Cases','Governance Failure Cases','RTI & Transparency Cases','Policy Decision Ethical Issues','Officer vs Political Pressure Cases']},
+    {id:'s_gs4_interface', title:'1. Ethics & Human Interface', topics:[
+      'Introduction & Essence of Ethics','Source of Ethics','Importance of Ethics','Evaluation of Ethical Conduct',
+      'Scope & Nature of Ethics','Dimensions of Ethics','Applied Ethics',
+      'Normative Ethics Theories: Deontology','Normative Ethics Theories: Virtue Ethics'
+    ]},
+    {id:'s_gs4_morals', title:'2. Morals & Human Values', topics:[
+      'Morals & Constitutional Morality','Difference between Ethics and Morality','Human Values & Types of Values',
+      'Role of Family in Inculcation of Values','Role of Educational Institutions in Inculcation of Values',
+      'Recommendations for Value Education','Role of Society in Inculcating Values'
+    ]},
+    {id:'s_gs4_indian_lives', title:'3. Lessons from Lives of Indian Administrators, Thinkers & Religions', topics:[
+      'Gautama Buddha','Thiruvalluvar','Swami Vivekananda','Mahatma Gandhi','Dr. B.R. Ambedkar',
+      'Kautilya (Chanakya)','APJ Abdul Kalam','Sardar Vallabhbhai Patel','Amartya Sen',
+      'Rabindranath Tagore','Kabir','Lessons from Indian Administrators','Ethical Lessons from Religions'
+    ]},
+    {id:'s_gs4_attitude', title:'4. Attitude', topics:[
+      'Introduction & Characteristics of Attitude','Components & Categories of Attitude','Formation & Functions of Attitude',
+      'Attitude and Behaviour: Relationship & Differences','Influence of Attitude on Behaviour','Belief, Value and Attitude',
+      'Moral Attitude: Features, Aspects & Dimensions','Social Attitude & Aspects of Social Attitudes',
+      'Political Attitude: Roots, Influencing Factors & Significance','Democratic Attitude vs Bureaucratic Attitude',
+      'Social Influence','Prejudice','Persuasion'
+    ]},
+    {id:'s_gs4_aptitude', title:'5. Aptitude & Foundational Values for Civil Service', topics:[
+      'Aptitude: Introduction','Classification & Aptitude vs Intelligence',
+      'Relationship of Aptitude with Other Qualities & Role in Civil Services','Foundational Values for Civil Servants (Overview)',
+      'Integrity','Impartiality','Non-Partisanship and Neutrality','Objectivity',
+      'Dedication to Public Service','Tolerance, Empathy and Compassion',
+      'Difference Between Antipathy, Apathy, Sympathy, Empathy and Compassion'
+    ]},
+    {id:'s_gs4_ei', title:'6. Emotional Intelligence (EI)', topics:[
+      'Emotional Intelligence (EI): Concept & Key Components','Intelligence Quotient (IQ) vs Emotional Quotient (EQ)',
+      'Types of Emotions: Primary & Secondary Emotions (Significance & Impact)','Thinkers and Emotional Intelligence',
+      'Significance of Emotional Intelligence','Emotional Intelligence: A Tool to Deal with Conflict of Interest',
+      'Importance of EI in Administration / Governance','Development of EI in Civil Servants / Administrators',
+      'Developing EI in Personal Life (A.W.A.R.E. Framework)','Challenges & Threats to Emotional Intelligence in Administration',
+      'Criticism / Limitations of Emotional Intelligence','EI in Artificial Intelligence (AI)'
+    ]},
+    {id:'s_gs4_thinkers', title:'7. Contributions of Moral Thinkers & Philosophers (India & World)', topics:[
+      'Contributions of Indian Moral Thinkers and Philosophers','Western Moral Thinkers and Philosophers'
+    ]},
+    {id:'s_gs4_probity', title:'8. Public/Civil Service Values, Ethics in Public Administration & Probity in Governance', topics:[
+      'Differences Between Public & Private Administration','The Ethical Imperative & Challenges in Indian Public Administration',
+      'Ethical Dilemmas Faced by Public Servants & Private Institutions','Contrasting Ethical Codes for Bureaucrats and the Public',
+      'Conflict of Interest','Laws, Rules and Regulations as Sources of Ethical Guidance & Limitations',
+      'Conscience as Source of Ethical Guidance','Conscience vs Law & Crisis of Conscience',
+      'Accountability, Responsibility & Ethical Governance','Corporate Governance','Significance of International Ethics',
+      'Probity in Governance: Ethical Foundations, Guiding Principles & Approaches','Philosophical Basis of Governance and Probity',
+      'Codes of Conduct vs Code of Ethics (Features for Civil Servants in India)','Citizen Charter',
+      'Work Culture','Quality of Service Delivery & Challenges in India','Utilisation of Public Funds'
+    ]}
   ]},
   csat: {label:'CSAT – Paper 2 (Qualifying)', color:'#ec4899', icon:'🧮', sections:[
     {id:'s_rc', title:'Reading Comprehension', topics:['Comprehension Passages – Level 1','Comprehension Passages – Level 2','Comprehension Passages – Level 3','Vocabulary in Context','Inference & Tone Questions']},
@@ -5100,6 +5145,53 @@ function buildInitialSeedState(){
   SYLLABUS_DATA = ST.syllabusCatalog;
 }
 
+function ensureGs4EthicsCurriculumSeeded(){
+  if(ST._seededGs4EthicsV2) return false;
+  if(!ST.syllabusCatalog || typeof ST.syllabusCatalog !== 'object') return false;
+  const srcGs4 = DEFAULT_SYLLABUS_DATA && DEFAULT_SYLLABUS_DATA.gs4;
+  if(!srcGs4 || !Array.isArray(srcGs4.sections)) return false;
+
+  if(!ST.syllabusCatalog.gs4){
+    ST.syllabusCatalog.gs4 = { label: srcGs4.label, color: srcGs4.color, icon: srcGs4.icon, sections: [] };
+  }
+  const targetPaper = ST.syllabusCatalog.gs4;
+  if(!Array.isArray(targetPaper.sections)) targetPaper.sections = [];
+
+  const delSecs = new Set(ST.deletedSyllabusSections || []);
+  const delTopics = ST.deletedSyllabusTopics || {};
+  let changed = false;
+
+  srcGs4.sections.forEach(srcSec => {
+    if(delSecs.has(srcSec.id) || isTombstoned('sec:' + srcSec.id)) return;
+    let existing = targetPaper.sections.find(s => s && (s.id === srcSec.id || String(s.title || '').trim().toLowerCase() === srcSec.title.toLowerCase()));
+    if(!existing){
+      if(isScopeCleared(srcSec.id)){
+        targetPaper.sections.push({ id: srcSec.id, title: srcSec.title, topics: [] });
+      } else {
+        const dSet = new Set(delTopics[srcSec.id] || []);
+        const filtered = (srcSec.topics || []).filter(t => !dSet.has(t) && !isTombstoned('topic:' + srcSec.id + '::' + t));
+        targetPaper.sections.push({ id: srcSec.id, title: srcSec.title, topics: filtered });
+      }
+      changed = true;
+    } else if(!isScopeCleared(existing.id)){
+      if(!Array.isArray(existing.topics)) existing.topics = [];
+      const haveLower = new Set(existing.topics.map(t => String(t).trim().toLowerCase()));
+      const dSet = new Set(delTopics[existing.id] || []);
+      (srcSec.topics || []).forEach(t => {
+        const tl = String(t).trim().toLowerCase();
+        if(haveLower.has(tl)) return;
+        if(dSet.has(t) || isTombstoned('topic:' + existing.id + '::' + t) || isTombstoned('topic:' + srcSec.id + '::' + t)) return;
+        existing.topics.push(t);
+        haveLower.add(tl);
+        changed = true;
+      });
+    }
+  });
+
+  if(_idbBootstrapped) ST._seededGs4EthicsV2 = true;
+  return changed;
+}
+
 function initSyllabusCatalog(){
   if(!Array.isArray(ST._deletedIds)) ST._deletedIds = [];
   if(!Array.isArray(ST._clearedScopes)) ST._clearedScopes = [];
@@ -5110,6 +5202,7 @@ function initSyllabusCatalog(){
   } else if(!ST.syllabusCatalog){
     ST.syllabusCatalog = {};
   }
+  ensureGs4EthicsCurriculumSeeded();
   SYLLABUS_DATA = ST.syllabusCatalog;
   enforceAllTombstonesAndClearedScopes();
   if(_idbBootstrapped){
@@ -10542,6 +10635,18 @@ window.toggleVocabConnectedSubj = function(subj){
 
 let _hvEditingCatId = null;
 let _hvAddingCat = false;
+let _lexiconFilterEditMode = false;
+
+window.toggleLexiconFilterEditMode = function(forceVal){
+  const next = typeof forceVal === 'boolean' ? forceVal : !_lexiconFilterEditMode;
+  if(next && !requireAuth()) return;
+  _lexiconFilterEditMode = next;
+  if(!_lexiconFilterEditMode){
+    _hvEditingCatId = null;
+    _hvAddingCat = false;
+  }
+  window.renderLexiconCategoryPills();
+};
 
 window.renderLexiconCategoryPills = function(){
   const host = document.getElementById('hv-entrytype-pills');
@@ -10552,29 +10657,37 @@ window.renderLexiconCategoryPills = function(){
 
   cats.forEach(cat => {
     const isActive = hvEntryTypeFilter === cat.id;
-    if(_hvEditingCatId === cat.id){
+    const cid = escAttr(cat.id);
+    if(_lexiconFilterEditMode && _hvEditingCatId === cat.id){
       html += `<div style="display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:999px;background:var(--card);border:1px solid var(--primary)">
-        <input type="text" id="hv-edit-cat-inp" value="${esc(cat.label)}" style="!width:130px;width:130px;padding:2px 6px;font-size:11px;border-radius:6px" onkeydown="if(event.key==='Enter')window.saveLexiconCategoryRename('${esc(cat.id)}');if(event.key==='Escape')window.cancelLexiconCategoryRename();">
-        <button class="btn btn-primary btn-xs" style="padding:1px 6px;font-size:10px" onclick="window.saveLexiconCategoryRename('${esc(cat.id)}')">✓</button>
-        <button class="btn btn-ghost btn-xs" style="padding:1px 5px;font-size:10px" onclick="window.cancelLexiconCategoryRename()">✕</button>
+        <input type="text" id="hv-edit-cat-inp" aria-label="Rename category filter" value="${esc(cat.label)}" style="!width:130px;width:130px;padding:2px 6px;font-size:11px;border-radius:6px" onkeydown="if(event.key==='Enter')window.saveLexiconCategoryRename('${cid}');if(event.key==='Escape')window.cancelLexiconCategoryRename();">
+        <button class="btn btn-primary btn-xs" style="padding:1px 6px;font-size:10px" aria-label="Save filter name" onclick="window.saveLexiconCategoryRename('${cid}')">✓</button>
+        <button class="btn btn-ghost btn-xs" style="padding:1px 5px;font-size:10px" aria-label="Cancel rename" onclick="window.cancelLexiconCategoryRename()">✕</button>
+      </div>`;
+    } else if(_lexiconFilterEditMode){
+      html += `<div class="btn btn-xs hv-etype-btn ${isActive ? 'btn-primary' : 'btn-ghost'}" data-etype="${cid}" onclick="window.hvSetEntryType('${cid}')" style="display:inline-flex;align-items:center;gap:5px;padding-right:6px">
+        <span>${esc(cat.icon || '🏷️')} ${esc(cat.label)}</span>
+        <button type="button" onclick="event.stopPropagation();window.startRenameLexiconCategory('${cid}')" aria-label="Rename ${escAttr(cat.label)} filter" title="Rename filter" style="background:transparent;border:none;opacity:.75;cursor:pointer;font-size:10px;padding:0 2px;color:inherit">✏️</button>
+        <button type="button" onclick="event.stopPropagation();window.deleteLexiconCategory('${cid}')" aria-label="Delete ${escAttr(cat.label)} filter" title="Delete filter" style="background:transparent;border:none;opacity:.85;cursor:pointer;font-size:11px;line-height:1;padding:0 2px;color:#fb7185">🗑️</button>
       </div>`;
     } else {
-      html += `<div class="btn btn-xs hv-etype-btn ${isActive ? 'btn-primary' : 'btn-ghost'}" data-etype="${esc(cat.id)}" onclick="window.hvSetEntryType('${esc(cat.id)}')" style="display:inline-flex;align-items:center;gap:5px;padding-right:6px">
-        <span>${esc(cat.icon || '🏷️')} ${esc(cat.label)}</span>
-        <span onclick="event.stopPropagation();window.startRenameLexiconCategory('${esc(cat.id)}')" title="Rename filter" style="opacity:.65;cursor:pointer;font-size:10px;padding:0 2px">✏️</span>
-        <span onclick="event.stopPropagation();window.deleteLexiconCategory('${esc(cat.id)}')" title="Delete filter permanently" style="opacity:.75;cursor:pointer;font-size:12px;line-height:1;padding:0 2px;color:#fb7185">×</span>
-      </div>`;
+      html += `<button class="btn btn-xs hv-etype-btn ${isActive ? 'btn-primary' : 'btn-ghost'}" data-etype="${cid}" onclick="window.hvSetEntryType('${cid}')">${esc(cat.icon || '🏷️')} ${esc(cat.label)}</button>`;
     }
   });
 
-  if(_hvAddingCat){
-    html += `<div style="display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:999px;background:var(--card);border:1px solid var(--primary)">
-      <input type="text" id="hv-new-cat-inp" placeholder="New filter name..." style="!width:135px;width:135px;padding:2px 6px;font-size:11px;border-radius:6px" onkeydown="if(event.key==='Enter')window.confirmAddLexiconCategory();if(event.key==='Escape')window.toggleAddLexiconCategory(false);">
-      <button class="btn btn-primary btn-xs" style="padding:1px 7px;font-size:10px" onclick="window.confirmAddLexiconCategory()">Add</button>
-      <button class="btn btn-ghost btn-xs" style="padding:1px 5px;font-size:10px" onclick="window.toggleAddLexiconCategory(false)">✕</button>
-    </div>`;
+  if(_lexiconFilterEditMode){
+    if(_hvAddingCat){
+      html += `<div style="display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:999px;background:var(--card);border:1px solid var(--primary)">
+        <input type="text" id="hv-new-cat-inp" aria-label="New filter name" placeholder="New filter name..." style="!width:135px;width:135px;padding:2px 6px;font-size:11px;border-radius:6px" onkeydown="if(event.key==='Enter')window.confirmAddLexiconCategory();if(event.key==='Escape')window.toggleAddLexiconCategory(false);">
+        <button class="btn btn-primary btn-xs" style="padding:1px 7px;font-size:10px" onclick="window.confirmAddLexiconCategory()">Add</button>
+        <button class="btn btn-ghost btn-xs" style="padding:1px 5px;font-size:10px" aria-label="Cancel add filter" onclick="window.toggleAddLexiconCategory(false)">✕</button>
+      </div>`;
+    } else {
+      html += `<button class="btn btn-ghost btn-xs" onclick="window.toggleAddLexiconCategory(true)" style="border-style:dashed;opacity:.9" title="Add a custom filter category pill">＋ Add Filter</button>`;
+    }
+    html += `<button class="btn btn-primary btn-xs" onclick="window.toggleLexiconFilterEditMode(false)" title="Lock filter pills">✓ Done</button>`;
   } else {
-    html += `<button class="btn btn-ghost btn-xs" onclick="window.toggleAddLexiconCategory(true)" style="border-style:dashed;opacity:.85" title="Add a custom filter category pill">＋ Add Filter</button>`;
+    html += `<button class="btn btn-ghost btn-xs" onclick="window.toggleLexiconFilterEditMode(true)" style="opacity:.78;border-style:dashed" title="Add, rename, or delete category filter pills">⚙️ Manage</button>`;
   }
 
   host.innerHTML = html;
@@ -10616,6 +10729,17 @@ window.saveLexiconCategoryRename = function(id){
 
 window.deleteLexiconCategory = function(id){
   if(!requireAuth()) return;
+  const cat = getLexiconCategories().find(c => c.id === id);
+  const catLabel = cat ? cat.label : id;
+  const affected = (ST.vocab || []).filter(v => normalizeEntryType(v.entryType || v.type) === id);
+  const msg = `Delete the "${catLabel}" filter pill?\n\n${affected.length} saved ${affected.length === 1 ? 'entry' : 'entries'} currently in this category will be safely preserved under "All Entries" (no keywords will be deleted).`;
+  if(!confirm(msg)) return;
+  (ST.vocab || []).forEach(v => {
+    if(normalizeEntryType(v.entryType || v.type) === id){
+      v.entryType = 'general';
+      v.type = 'general';
+    }
+  });
   markItemTombstoned('lexcat:' + id);
   ST.lexiconCategories = getLexiconCategories().filter(c => c.id !== id);
   if(hvEntryTypeFilter === id) hvEntryTypeFilter = 'all';
@@ -10623,7 +10747,7 @@ window.deleteLexiconCategory = function(id){
   window.renderLexiconCategoryPills();
   populateVocabSubjectControls();
   renderHindu();
-  showToast('🗑 Filter pill deleted permanently');
+  showToast(`🗑 Filter "${catLabel}" removed — ${affected.length} entries preserved under All Entries`);
 };
 
 window.toggleAddLexiconCategory = function(forceShow){
@@ -10885,10 +11009,10 @@ function buildVocabCard(raw){
       <span id="vcf-${bid}" style="font-size:11px;color:var(--muted-foreground);opacity:.6;flex-shrink:0;user-select:none">▾</span>
     </div>
     <div id="vcb-${bid}" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--card-border)" onclick="event.stopPropagation()">
-      <div style="font-size:13px;line-height:1.55;padding:9px 10px;background:${tc}11;border-radius:7px;border-left:3px solid ${tc};margin-bottom:8px">
+      ${v.meaning ? `<div style="font-size:13px;line-height:1.55;padding:9px 10px;background:${tc}11;border-radius:7px;border-left:3px solid ${tc};margin-bottom:8px">
         <div style="font-size:9.5px;font-weight:800;color:${tc};text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">📖 Meaning / Core Gist</div>
-        ${v.meaning ? esc(v.meaning) : '<span style="color:var(--muted-foreground);font-style:italic;font-size:12px">No meaning added yet — click Edit below to add</span>'}
-      </div>
+        ${esc(v.meaning)}
+      </div>` : `<div style="font-size:11.5px;color:var(--muted-foreground);font-style:italic;margin-bottom:8px">Click ✏️ Edit below to add meaning later</div>`}
       ${v.sentence?`<div style="font-size:12px;line-height:1.5;padding:8px;background:var(--accent);border:1px solid var(--card-border);border-radius:6px;margin-bottom:6px">
         <span style="font-size:10px;font-weight:700;color:var(--foreground)">✍️ Context / Mains Usage / Recommendation:</span><br>${esc(v.sentence)}</div>`:''}
       ${v.example?`<div style="font-size:12px;line-height:1.5;padding:8px;background:var(--accent);border:1px solid var(--card-border);border-radius:6px;margin-bottom:6px">
@@ -10962,12 +11086,12 @@ window.runVocabBulkImport = function(){
       const parsed = JSON.parse(raw);
       const arr = Array.isArray(parsed) ? parsed : [parsed];
       arr.forEach(item => {
-        if(!item || !item.word || !item.meaning) return;
+        if(!item || !item.word) return;
         const primarySubject = UPSC_VOCAB_SUBJECTS.includes(item.primarySubject) ? item.primarySubject : (UPSC_VOCAB_SUBJECTS.includes(item.topic) ? item.topic : 'The Hindu / Editorial');
         ST.vocab.unshift({
           id: uid(),
           word: String(item.word).trim(),
-          meaning: String(item.meaning).trim(),
+          meaning: String(item.meaning || '').trim(),
           sentence: String(item.sentence || item.usage || '').trim(),
           example: String(item.example || '').trim(),
           synonyms: String(item.synonyms || '').trim(),
@@ -10989,14 +11113,16 @@ window.runVocabBulkImport = function(){
     }
   } else {
     raw.split(/\r?\n/).forEach(line => {
-      const parts = line.split('|').map(x => x.trim());
-      if(parts.length < 2 || !parts[0] || !parts[1]) return;
+      const trimmed = line.trim();
+      if(!trimmed) return;
+      const parts = trimmed.split('|').map(x => x.trim());
+      if(!parts[0]) return;
       const primarySubject = UPSC_VOCAB_SUBJECTS.includes(parts[3]) ? parts[3] : 'The Hindu / Editorial';
-      const entryType = normalizeEntryType(parts[4] || 'vocab');
+      const entryType = normalizeEntryType(parts[4] || (parts.length === 1 ? 'keyword' : 'vocab'));
       ST.vocab.unshift({
         id: uid(),
         word: parts[0],
-        meaning: parts[1],
+        meaning: parts[1] || '',
         sentence: parts[2] || '',
         example: '', synonyms: '', source: 'Bulk Import',
         entryType, type: entryType,
@@ -11022,7 +11148,6 @@ document.getElementById('save-vocab-btn').addEventListener('click',()=>{
   const editId=document.getElementById('vc-edit-id').value.trim();
   const entryType = normalizeEntryType(document.getElementById('vc-type').value);
   if(!word)   { showToast('Please enter a term, word, quote, or committee name', true); return; }
-  if(!meaning && !editId && entryType !== 'keyword'){ showToast('Please enter the meaning or core gist', true); return; }
   const primarySubject = document.getElementById('vc-topic').value || 'The Hindu / Editorial';
   const status = normalizeVocabStatus(document.getElementById('vc-status-sel')?.value || 'new');
   const payload={
@@ -11141,7 +11266,7 @@ function showQuizCard(){
   const v=quizList[quizIdx];
   document.getElementById('quiz-word').textContent=v.word||'—';
   document.getElementById('quiz-word-type').innerHTML=`<span class="word-type-pill" style="background:${TOPIC_COLORS[v.topic||'General']||'#64748b'}22;color:${TOPIC_COLORS[v.topic||'General']||'#64748b'}">${TYPE_ICONS[v.type]||'📗'} ${esc(v.topic||'General')} · ${esc(v.difficulty||'—')}</span>`;
-  document.getElementById('quiz-meaning').textContent=v.meaning||'—';
+  document.getElementById('quiz-meaning').textContent=v.meaning||'Click ✏️ to add meaning later';
   const s=v.sentence||'';
   document.getElementById('quiz-example-short').textContent=s?'"'+s.slice(0,90)+(s.length>90?'…':'')+'"':'';
   document.getElementById('quiz-progress-label').textContent=`${quizIdx+1} / ${quizList.length}`;
