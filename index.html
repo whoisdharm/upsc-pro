@@ -976,7 +976,17 @@ input[type=range]{accent-color:var(--primary);width:100%}
 
       <div class="hdr-utility-group">
         <button id="theme-toggle-btn" onclick="window.toggleAppTheme()" class="btn btn-ghost btn-xs" style="border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700" title="Switch Dark / Light Theme">🌙 Dark</button>
-        <span id="save-status-pill" style="font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;color:#34d399;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.28);white-space:nowrap" title="Local &amp; Cloud Save Status">Saved ✓</span>
+        <div class="relative inline-flex items-center">
+          <button type="button" id="save-status-pill" onclick="window.toggleSaveRecoveryPopover()" style="font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;color:#34d399;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.28);white-space:nowrap;cursor:pointer" title="Local &amp; Cloud Save Status">Saved ✓</button>
+          <div id="save-recovery-popover" class="hidden absolute right-0 top-full mt-2 w-64 rounded-xl p-3 shadow-2xl" style="z-index:999;background:var(--card);border:1px solid rgba(239,68,68,0.45)">
+            <div style="font-weight:800;font-size:12px;color:#fca5a5;margin-bottom:4px" id="srp-title">⚠️ Local Storage Save Failed</div>
+            <div style="font-size:11px;color:var(--muted-foreground);line-height:1.45;margin-bottom:10px" id="srp-desc">Browser storage is blocked or full. Retry saving or download a backup so no study progress is lost.</div>
+            <div style="display:grid;gap:6px">
+              <button type="button" class="btn btn-primary btn-xs justify-center" onclick="window.retryLocalSaveNow()">🔄 Retry Save Now</button>
+              <button type="button" class="btn btn-ghost btn-xs justify-center" onclick="window.exportBackupJson();window.toggleSaveRecoveryPopover(false);" style="border-color:var(--border)">📤 Download Emergency Backup (.json)</button>
+            </div>
+          </div>
+        </div>
         <button id="admin-publish-hdr-btn" onclick="window.publishMasterCatalog()" class="btn btn-xs" style="display:none !important;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border:1px solid rgba(245,158,11,0.5)" title="Publish Master Content to master_catalog">👑 Publish Master</button>
         <button id="cloud-sync-pill" onclick="window.openCloudSyncModal()" class="btn btn-ghost btn-xs" style="border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;gap:5px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block" title="Exploring as Guest — Sign in to save your progress">👤 Sign In</button>
         <button onclick="window.openSettingsModal()" class="btn btn-ghost btn-xs" style="border-radius:999px;padding:5px 8px;font-size:13px" title="Open Settings">⚙️</button>
@@ -1824,10 +1834,17 @@ input[type=range]{accent-color:var(--primary);width:100%}
 
     <div class="card" style="margin-bottom:12px">
       <div style="font-weight:700;font-size:13.5px;margin-bottom:6px">⏪ Restore Previous Snapshot</div>
-      <div style="font-size:11.5px;color:var(--muted-foreground);margin-bottom:8px">Recover from accidental edits or deletions using your last 3 rolling cloud snapshots.</div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <div style="font-size:11.5px;color:var(--muted-foreground);margin-bottom:8px">Recover from accidental edits or deletions using your last 3 rolling local/cloud snapshots.</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
         <select id="set-snapshot-select" style="flex:1;min-width:180px"></select>
         <button class="btn btn-ghost btn-sm" onclick="window.restoreSelectedSnapshot()" style="border-color:var(--border)">⏪ Restore Snapshot</button>
+      </div>
+      <div style="border-top:1px solid var(--card-border);padding-top:10px">
+        <div style="font-weight:700;font-size:12.5px;margin-bottom:4px">🗄️ Server Backup History (Last 5 Cloud Versions)</div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <select id="set-server-history-select" style="flex:1;min-width:180px"><option value="">Loading server backups...</option></select>
+          <button class="btn btn-ghost btn-sm" onclick="window.restoreServerHistoryVersion()" style="border-color:var(--border)">☁️ Restore Cloud Version</button>
+        </div>
       </div>
     </div>
 
@@ -2741,6 +2758,36 @@ input[type=range]{accent-color:var(--primary);width:100%}
       <button class="btn btn-ghost" onclick="window.pullCloudBackup(false)" style="border:1px solid var(--card-border)">⬇️ Pull from Cloud</button>
       <button class="btn btn-danger btn-sm" onclick="window.signOutCloud()">🚪 Sign Out</button>
     </div>
+  </div>
+</div>
+</div>
+
+<!-- MULTI-DEVICE SYNC CONFLICT MODAL -->
+<div class="modal-overlay" id="sync-conflict-modal">
+<div class="modal-box" style="max-width:480px;padding:22px">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+    <span style="font-size:22px">⚠️</span>
+    <div style="font-weight:800;font-size:15.5px;color:#fbbf24">Multi-Device Sync Conflict Detected</div>
+  </div>
+  <div style="font-size:12.5px;line-height:1.5;color:var(--muted-foreground);margin-bottom:14px">
+    Another device saved newer progress to the cloud while this tab was open. Auto-sync is paused to protect your data from being overwritten.
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">
+    <div class="card-sm" style="border-left:3px solid #38bdf8">
+      <div style="font-size:10.5px;font-weight:700;color:#38bdf8;text-transform:uppercase">☁️ Cloud Version</div>
+      <div style="font-weight:800;font-size:13px;margin-top:2px" id="sc-cloud-ver">v—</div>
+      <div style="font-size:11px;color:var(--muted-foreground);margin-top:2px" id="sc-cloud-time">—</div>
+    </div>
+    <div class="card-sm" style="border-left:3px solid #f59e0b">
+      <div style="font-size:10.5px;font-weight:700;color:#fbbf24;text-transform:uppercase">💻 This Device</div>
+      <div style="font-weight:800;font-size:13px;margin-top:2px" id="sc-local-ver">Based on v—</div>
+      <div style="font-size:11px;color:var(--muted-foreground);margin-top:2px" id="sc-local-time">—</div>
+    </div>
+  </div>
+  <div style="display:grid;gap:8px">
+    <button class="btn btn-primary" style="justify-content:center" onclick="window.resolveConflictUseCloud()">⬇️ Load Newer Cloud Progress (Recommended)</button>
+    <button class="btn btn-ghost" style="justify-content:center;border-color:rgba(245,158,11,0.45);color:#fbbf24" onclick="window.resolveConflictKeepLocal()">⬆️ Keep This Device's Version &amp; Overwrite Cloud</button>
+    <button class="btn btn-ghost btn-sm" style="justify-content:center;border-color:var(--border)" onclick="window.exportBackupJson()">📤 Export This Device's JSON First</button>
   </div>
 </div>
 </div>
@@ -4720,7 +4767,7 @@ async function idbReadState(scopeKey){
 }
 
 async function idbWriteState(stateObj, scopeKey){
-  if(!_idbBootstrapped) return;
+  if(!_idbBootstrapped) return false;
   const key = scopeKey || getStorageScopeKey();
   try {
     const db = await openUpscProDb();
@@ -4729,13 +4776,18 @@ async function idbWriteState(stateObj, scopeKey){
       tx.objectStore(IDB_STORE).put(JSON.parse(JSON.stringify(stateObj)), key);
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error('IndexedDB transaction aborted'));
     });
+    return true;
   } catch(e){
     console.error('IndexedDB write error:', e);
+    return false;
   }
 }
 
 let _lastIdbWritePromise = Promise.resolve();
+let _hasUnsavedLocalChanges = false;
+let _saveRetryTimer = null;
 
 function toEpochMs(val){
   if(typeof val === 'number' && !isNaN(val)) return val;
@@ -4756,13 +4808,41 @@ function setSaveStatusPill(state){
     el.style.color = '#fbbf24';
     el.style.background = 'rgba(245,158,11,0.14)';
     el.style.borderColor = 'rgba(245,158,11,0.35)';
+    el.title = 'Saving your study progress...';
+  } else if(state === 'failed'){
+    el.textContent = '⚠️ Save Failed';
+    el.style.color = '#fca5a5';
+    el.style.background = 'rgba(239,68,68,0.18)';
+    el.style.borderColor = 'rgba(239,68,68,0.52)';
+    el.title = '⚠️ Local save failed — Click to Retry or Download Emergency Backup';
   } else {
     el.textContent = 'Saved ✓';
     el.style.color = '#34d399';
     el.style.background = 'rgba(16,185,129,0.12)';
     el.style.borderColor = 'rgba(16,185,129,0.28)';
+    el.title = 'Local & Cloud Save Status';
   }
 }
+
+window.toggleSaveRecoveryPopover = function(forceOpen){
+  const pop = document.getElementById('save-recovery-popover');
+  if(!pop) return;
+  const open = typeof forceOpen === 'boolean' ? forceOpen : pop.classList.contains('hidden');
+  pop.classList.toggle('hidden', !open);
+  const tEl = document.getElementById('srp-title');
+  const dEl = document.getElementById('srp-desc');
+  if(tEl && dEl){
+    if(_hasUnsavedLocalChanges){
+      tEl.textContent = '⚠️ Save Failed — Action Needed';
+      tEl.style.color = '#fca5a5';
+      dEl.textContent = 'Both IndexedDB and localStorage failed to persist your latest changes. Retry saving or download an emergency JSON backup.';
+    } else {
+      tEl.textContent = '✅ All Changes Saved';
+      tEl.style.color = '#34d399';
+      dEl.textContent = 'Your progress is safely stored locally. You can also download a manual backup anytime.';
+    }
+  }
+};
 
 function stripLargeBlobs(obj){
   const clone = Object.assign({}, obj || {});
@@ -4778,7 +4858,7 @@ function stripLargeBlobs(obj){
 }
 
 function writeSyncGuard(explicitUserId){
-  if(!_idbBootstrapped) return;
+  if(!_idbBootstrapped) return false;
   try {
     const guard = {
       _updatedAtMs: toEpochMs(ST.updated_at) || Date.now(),
@@ -4789,17 +4869,20 @@ function writeSyncGuard(explicitUserId){
       deletedBankPyqIds: ST.deletedBankPyqIds || []
     };
     localStorage.setItem(getSyncGuardKey(explicitUserId), JSON.stringify(guard));
-  } catch(e){}
+    return true;
+  } catch(e){ return false; }
 }
 
 function writeStateMirror(explicitUserId){
-  if(!_idbBootstrapped) return;
+  if(!_idbBootstrapped) return false;
   try {
     const clean = stripLargeBlobs(ST);
     const json = JSON.stringify(clean);
     localStorage.setItem(getStorageScopeKey(explicitUserId), json);
+    return true;
   } catch(e){
     console.warn('localStorage mirror write failed:', e);
+    return false;
   }
 }
 
@@ -4834,11 +4917,46 @@ window.requireAuth = function(){
   return false;
 };
 
+function scheduleLocalSaveRetry(){
+  clearTimeout(_saveRetryTimer);
+  _saveRetryTimer = setTimeout(() => {
+    if(_hasUnsavedLocalChanges && (_sbUser || _systemBypassAuth)){
+      window.retryLocalSaveNow(true);
+    }
+  }, 5000);
+}
+
+window.retryLocalSaveNow = async function(isSilent = false){
+  if(!_idbBootstrapped) return false;
+  setSaveStatusPill('saving');
+  writeSyncGuard();
+  const lsOk = writeStateMirror();
+  const idbOk = await idbWriteState(ST);
+  if(idbOk || lsOk){
+    _hasUnsavedLocalChanges = false;
+    clearTimeout(_saveRetryTimer);
+    setSaveStatusPill('saved');
+    window.toggleSaveRecoveryPopover(false);
+    if(!isSilent) showToast('✅ Local storage write succeeded!');
+    if(_sbUser && typeof window.saveToCloudNow === 'function'){
+      window.saveToCloudNow();
+    }
+    return true;
+  } else {
+    _hasUnsavedLocalChanges = true;
+    setSaveStatusPill('failed');
+    scheduleLocalSaveRetry();
+    if(!isSilent) showToast('⚠️ Storage still unavailable — download Emergency Backup!', true);
+    return false;
+  }
+};
+
 function saveState(skipCloudSync = false){
   if(!_idbBootstrapped) return;
   if(!skipCloudSync && !_sbUser && !_systemBypassAuth){
     return;
   }
+  let lsOk = false;
   if(!skipCloudSync){
     setSaveStatusPill('saving');
     const nowMs = Date.now();
@@ -4846,12 +4964,29 @@ function saveState(skipCloudSync = false){
     ST._updatedAtMs = nowMs;
     ST._dirtyLocal = true;
     writeSyncGuard();
-    writeStateMirror();
+    lsOk = writeStateMirror();
   }
-  _lastIdbWritePromise = idbWriteState(ST).then(() => {
-    if(!skipCloudSync) setSaveStatusPill('saved');
+  _lastIdbWritePromise = idbWriteState(ST).then((idbOk) => {
+    if(skipCloudSync) return;
+    if(idbOk || lsOk){
+      _hasUnsavedLocalChanges = false;
+      clearTimeout(_saveRetryTimer);
+      setSaveStatusPill('saved');
+    } else {
+      _hasUnsavedLocalChanges = true;
+      setSaveStatusPill('failed');
+      scheduleLocalSaveRetry();
+    }
   }).catch(() => {
-    if(!skipCloudSync) setSaveStatusPill('saved');
+    if(skipCloudSync) return;
+    if(lsOk){
+      _hasUnsavedLocalChanges = false;
+      setSaveStatusPill('saved');
+    } else {
+      _hasUnsavedLocalChanges = true;
+      setSaveStatusPill('failed');
+      scheduleLocalSaveRetry();
+    }
   });
   if(!skipCloudSync && typeof window.scheduleCloudAutoSync === 'function'){
     window.scheduleCloudAutoSync();
@@ -9916,7 +10051,69 @@ function renderSettings(){
       ? snaps.map((sn, i) => `<option value="${i}">${esc(sn.label || new Date(sn.ts).toLocaleString())}${i === 0 ? ' (Latest)' : ''}</option>`).join('')
       : '<option value="">No snapshots saved yet (auto-created on sync)</option>';
   }
+
+  // Server Backup History (Last 5 Cloud Versions from user_backup_history)
+  const srvSel = document.getElementById('set-server-history-select');
+  if(srvSel){
+    if(_sbUser && _sbClient){
+      srvSel.innerHTML = '<option value="">Loading server backups...</option>';
+      loadServerBackupHistoryOptions();
+    } else {
+      srvSel.innerHTML = '<option value="">Sign in to view server backup history</option>';
+    }
+  }
 }
+
+async function loadServerBackupHistoryOptions(){
+  const srvSel = document.getElementById('set-server-history-select');
+  if(!srvSel || !_sbUser || !_sbClient) return;
+  try {
+    const { data, error } = await _sbClient
+      .from('user_backup_history')
+      .select('id, sync_version, saved_at')
+      .eq('user_id', _sbUser.id)
+      .order('saved_at', { ascending: false })
+      .limit(5);
+    if(error || !Array.isArray(data) || !data.length){
+      srvSel.innerHTML = '<option value="">No server-archived versions yet</option>';
+      return;
+    }
+    srvSel.innerHTML = data.map(r => {
+      const dtStr = r.saved_at ? new Date(r.saved_at).toLocaleString() : 'Unknown time';
+      return `<option value="${esc(String(r.id))}">v${r.sync_version ?? '?'} — ${esc(dtStr)}</option>`;
+    }).join('');
+  } catch(e){
+    srvSel.innerHTML = '<option value="">Unable to load server history</option>';
+  }
+}
+
+window.restoreServerHistoryVersion = async function(){
+  if(!requireAuth()) return;
+  const srvSel = document.getElementById('set-server-history-select');
+  const histId = srvSel ? srvSel.value : '';
+  if(!histId){
+    showToast('Select a server backup version first.', true);
+    return;
+  }
+  if(!confirm('☁️ Restore this server-archived version? Your current state will be archived and replaced.')) return;
+  try {
+    const { data, error } = await _sbClient
+      .from('user_backup_history')
+      .select('app_state, sync_version, saved_at')
+      .eq('id', histId)
+      .maybeSingle();
+    if(error || !data || !data.app_state){
+      showToast(`Failed to load cloud backup: ${(error && error.message) || 'Not found'}`, true);
+      return;
+    }
+    applyCloudAppState(data.app_state, data.saved_at || Date.now());
+    await window.pushCloudBackup(false, false, true);
+    closeModal('settings-modal');
+    showToast(`☁️ Restored server backup v${data.sync_version ?? '?'}!`);
+  } catch(e){
+    showToast(`Restore failed: ${e.message}`, true);
+  }
+};
 
 window.restoreSelectedSnapshot = function(){
   if(!requireAuth()) return;
@@ -11310,7 +11507,44 @@ function createRestSupabaseClient(baseUrl, anonKey){
             const json = await res.json().catch(() => null);
             if(!res.ok) return { data: null, error: { message: (json && json.message) || ('HTTP ' + res.status) } };
             return { data: Array.isArray(json) ? (json[0] || null) : json, error: null };
-          }
+          },
+          order: (orderCol, opts = {}) => ({
+            limit: async (lim = 5) => {
+              const dir = opts.ascending ? 'asc' : 'desc';
+              const res = await fetch(`${cleanUrl}/rest/v1/${table}?${encodeURIComponent(col)}=eq.${encodeURIComponent(val)}&select=${encodeURIComponent(cols)}&order=${encodeURIComponent(orderCol)}.${dir}&limit=${Number(lim)||5}`, {
+                headers: headers({ 'Accept': 'application/json' })
+              });
+              const json = await res.json().catch(() => null);
+              if(!res.ok) return { data: null, error: { message: (json && json.message) || ('HTTP ' + res.status) } };
+              return { data: Array.isArray(json) ? json : [], error: null };
+            }
+          })
+        })
+      }),
+      insert: async (row) => {
+        const res = await fetch(`${cleanUrl}/rest/v1/${table}`, {
+          method: 'POST',
+          headers: headers({ 'Prefer': 'return=representation' }),
+          body: JSON.stringify(row)
+        });
+        const json = await res.json().catch(() => null);
+        if(!res.ok) return { data: null, error: { message: (json && json.message) || ('HTTP ' + res.status) } };
+        return { data: Array.isArray(json) ? json : [json], error: null };
+      },
+      update: (patch) => ({
+        eq: (c1, v1) => ({
+          eq: (c2, v2) => ({
+            select: async (cols = '*') => {
+              const res = await fetch(`${cleanUrl}/rest/v1/${table}?${encodeURIComponent(c1)}=eq.${encodeURIComponent(v1)}&${encodeURIComponent(c2)}=eq.${encodeURIComponent(v2)}&select=${encodeURIComponent(cols)}`, {
+                method: 'PATCH',
+                headers: headers({ 'Prefer': 'return=representation' }),
+                body: JSON.stringify(patch)
+              });
+              const json = await res.json().catch(() => null);
+              if(!res.ok) return { data: null, error: { message: (json && json.message) || ('HTTP ' + res.status) } };
+              return { data: Array.isArray(json) ? json : [], error: null };
+            }
+          })
         })
       }),
       upsert: async (row, opts) => {
@@ -11363,16 +11597,20 @@ function setCloudPillState(state, customText){
   const isAdmin = typeof window.isAdminMasterUser === 'function' && window.isAdminMasterUser();
   const displayHandle = isAdmin ? (profileFull || '👑 Admin') : (profileUser || profileFull || emailPrefix);
   const styles = {
-    logged_out: { dot:'👤', label:'Sign In',    bg:'transparent',              col:'var(--foreground)', brd:'var(--card-border)' },
-    syncing:    { dot:'🟡', label:'Syncing...', bg:'rgba(245,158,11,0.16)',   col:'#fbbf24',           brd:'rgba(245,158,11,0.38)' },
-    synced:     { dot:'🟢', label:'Synced',     bg:'rgba(34,197,94,0.16)',    col:'#4ade80',           brd:'rgba(34,197,94,0.38)' },
-    error:      { dot:'🔴', label:'Sync Error', bg:'rgba(239,68,68,0.16)',    col:'#fca5a5',           brd:'rgba(239,68,68,0.38)' },
-    offline:    { dot:'🟠', label:'Offline',    bg:'rgba(245,158,11,0.16)',   col:'#fbbf24',           brd:'rgba(245,158,11,0.38)' }
+    logged_out: { dot:'👤', label:'Sign In',       bg:'transparent',              col:'var(--foreground)', brd:'var(--card-border)' },
+    syncing:    { dot:'🟡', label:'Syncing...',    bg:'rgba(245,158,11,0.16)',   col:'#fbbf24',           brd:'rgba(245,158,11,0.38)' },
+    synced:     { dot:'🟢', label:'Synced',        bg:'rgba(34,197,94,0.16)',    col:'#4ade80',           brd:'rgba(34,197,94,0.38)' },
+    error:      { dot:'🔴', label:'Sync Error',    bg:'rgba(239,68,68,0.16)',    col:'#fca5a5',           brd:'rgba(239,68,68,0.38)' },
+    offline:    { dot:'🟠', label:'Offline',       bg:'rgba(245,158,11,0.16)',   col:'#fbbf24',           brd:'rgba(245,158,11,0.38)' },
+    conflict:   { dot:'⚠️', label:'Sync Conflict', bg:'rgba(245,158,11,0.22)',   col:'#fbbf24',           brd:'rgba(239,68,68,0.55)' }
   };
   const s = styles[state] || styles.logged_out;
   if(customText){
     pill.textContent = customText;
     pill.title = email ? `${email} (${customText})` : customText;
+  } else if(state === 'conflict'){
+    pill.textContent = '⚠️ Sync Conflict';
+    pill.title = 'Multi-device sync conflict detected — Click to resolve safely';
   } else if(email && state !== 'logged_out'){
     pill.textContent = `${s.dot} ${displayHandle}`;
     pill.title = state === 'offline'
@@ -11417,6 +11655,10 @@ function updateCloudModalUi(){
 }
 
 window.openCloudSyncModal = function(){
+  if(_syncConflictPaused){
+    openSyncConflictModal();
+    return;
+  }
   updateCloudModalUi();
   const msg = document.getElementById('cs-auth-msg');
   if(msg) msg.style.display = 'none';
@@ -11521,6 +11763,8 @@ window.signOutCloud = async function(){
   }
   if(_sbClient) try { await _sbClient.auth.signOut(); } catch(e){}
   _sbUser = null;
+  _lastKnownCloudVersion = 0;
+  _syncConflictPaused = false;
   // 2. Clean Reset on Sign Out -> wipe in-memory ST and render clean Read-Only Guest view from published master_catalog
   _systemBypassAuth = true;
   try {
@@ -11551,10 +11795,39 @@ window.signOutCloud = async function(){
   showToast('🚪 Saved & signed out cleanly');
 };
 
+let _lastKnownCloudVersion = 0;
+let _syncConflictPaused = false;
+let _conflictCloudMeta = { sync_version: 0, updated_at: null };
+
+function openSyncConflictModal(cloudMeta){
+  if(cloudMeta) _conflictCloudMeta = cloudMeta;
+  const cvEl = document.getElementById('sc-cloud-ver');
+  const ctEl = document.getElementById('sc-cloud-time');
+  const lvEl = document.getElementById('sc-local-ver');
+  const ltEl = document.getElementById('sc-local-time');
+  if(cvEl) cvEl.textContent = `v${_conflictCloudMeta.sync_version || '?'}`;
+  if(ctEl) ctEl.textContent = _conflictCloudMeta.updated_at ? new Date(_conflictCloudMeta.updated_at).toLocaleString() : 'Newer on server';
+  if(lvEl) lvEl.textContent = `Based on v${_lastKnownCloudVersion}`;
+  if(ltEl) ltEl.textContent = ST && ST.updated_at ? new Date(ST.updated_at).toLocaleString() : 'Unsaved local edits';
+  if(typeof openModal === 'function') openModal('sync-conflict-modal');
+}
+
+window.resolveConflictUseCloud = async function(){
+  _syncConflictPaused = false;
+  closeModal('sync-conflict-modal');
+  await window.pullCloudBackup(false);
+};
+
+window.resolveConflictKeepLocal = async function(){
+  _syncConflictPaused = false;
+  closeModal('sync-conflict-modal');
+  await window.pushCloudBackup(false, false, true);
+};
+
 let _pendingOfflineSync = false;
 
 window.scheduleCloudAutoSync = function(){
-  if(!_sbClient || !_sbUser) return;
+  if(!_sbClient || !_sbUser || _syncConflictPaused) return;
   if(typeof navigator !== 'undefined' && navigator.onLine === false){
     _pendingOfflineSync = true;
     setCloudPillState('offline');
@@ -11588,16 +11861,46 @@ window.flushCloudAutoSyncNow = function(useKeepalive = false){
   return window.pushCloudBackup(true, useKeepalive);
 };
 
-window.addEventListener('beforeunload', () => {
+window.addEventListener('beforeunload', (e) => {
   if(_sbUser && _sbClient && ST && ST._dirtyLocal){
-    try { writeStateMirror(); } catch(e){}
-    try { window.flushCloudAutoSyncNow(true); } catch(e){}
+    try { writeStateMirror(); } catch(err){}
+    try { window.flushCloudAutoSyncNow(true); } catch(err){}
+  }
+  if(_hasUnsavedLocalChanges){
+    e.preventDefault();
+    e.returnValue = 'You have unsaved study progress that could not be saved locally. Download an emergency backup before leaving.';
+    return e.returnValue;
   }
 });
-document.addEventListener('visibilitychange', () => {
-  if(document.visibilityState === 'hidden' && _sbUser && _sbClient && ST && ST._dirtyLocal){
+document.addEventListener('click', (e) => {
+  const pop = document.getElementById('save-recovery-popover');
+  if(!pop || pop.classList.contains('hidden')) return;
+  if(!e.target.closest('#save-recovery-popover, #save-status-pill')){
+    pop.classList.add('hidden');
+  }
+});
+document.addEventListener('visibilitychange', async () => {
+  if(document.visibilityState === 'hidden' && _sbUser && _sbClient && ST && ST._dirtyLocal && !_syncConflictPaused){
     try { writeStateMirror(); } catch(e){}
     try { window.flushCloudAutoSyncNow(true); } catch(e){}
+  } else if(document.visibilityState === 'visible' && _sbUser && _sbClient && !_syncConflictPaused){
+    try {
+      const { data, error } = await _sbClient
+        .from('user_backups')
+        .select('sync_version, updated_at')
+        .eq('user_id', _sbUser.id)
+        .maybeSingle();
+      if(!error && data && typeof data.sync_version === 'number' && data.sync_version > _lastKnownCloudVersion){
+        if(!ST._dirtyLocal && !_hasUnsavedLocalChanges){
+          await window.pullCloudBackup(true);
+          showToast(`☁️ Synced newer progress (v${data.sync_version}) from another device!`);
+        } else {
+          _syncConflictPaused = true;
+          setCloudPillState('conflict');
+          openSyncConflictModal({ sync_version: data.sync_version, updated_at: data.updated_at });
+        }
+      }
+    } catch(e){}
   }
 });
 
@@ -11674,9 +11977,14 @@ function recordRollingSnapshot(nowMs){
   } catch(e){}
 }
 
-window.pushCloudBackup = async function(isAuto = false, useKeepalive = false){
+window.pushCloudBackup = async function(isAuto = false, useKeepalive = false, forceOverwrite = false){
   if(!_sbClient || !_sbUser){
     if(!isAuto) showToast('Please log in to Cloud Sync first', true);
+    return;
+  }
+  if(_syncConflictPaused && !forceOverwrite){
+    setCloudPillState('conflict');
+    if(!isAuto) openSyncConflictModal();
     return;
   }
   if(typeof navigator !== 'undefined' && navigator.onLine === false){
@@ -11693,21 +12001,101 @@ window.pushCloudBackup = async function(isAuto = false, useKeepalive = false){
   recordRollingSnapshot(nowMs);
   const cleanPayload = stripLargeBlobs(ST);
   try {
-    const { error } = await _sbClient
-      .from('user_backups')
-      .upsert({ user_id: _sbUser.id, app_state: cleanPayload, updated_at: nowIso }, { onConflict: 'user_id', keepalive: !!useKeepalive });
-    if(error){
-      setCloudPillState('error');
-      if(!isAuto) showToast(`Cloud push failed: ${error.message}`, true);
-      return;
+    let nextVer = _lastKnownCloudVersion + 1;
+    if(forceOverwrite){
+      const { data: srv } = await _sbClient
+        .from('user_backups')
+        .select('sync_version')
+        .eq('user_id', _sbUser.id)
+        .maybeSingle();
+      const srvVer = (srv && typeof srv.sync_version === 'number') ? srv.sync_version : 0;
+      nextVer = Math.max(_lastKnownCloudVersion, srvVer) + 1;
+      const { error } = await _sbClient
+        .from('user_backups')
+        .upsert({ user_id: _sbUser.id, app_state: cleanPayload, updated_at: nowIso, sync_version: nextVer }, { onConflict: 'user_id', keepalive: !!useKeepalive });
+      if(error){
+        setCloudPillState('error');
+        if(!isAuto) showToast(`Cloud push failed: ${error.message}`, true);
+        return;
+      }
+      _syncConflictPaused = false;
+    } else if(_lastKnownCloudVersion === 0){
+      const { data: existing, error: chkErr } = await _sbClient
+        .from('user_backups')
+        .select('sync_version, updated_at')
+        .eq('user_id', _sbUser.id)
+        .maybeSingle();
+      if(chkErr){
+        setCloudPillState('error');
+        if(!isAuto) showToast(`Cloud check failed: ${chkErr.message}`, true);
+        return;
+      }
+      if(existing && typeof existing.sync_version === 'number' && existing.sync_version > 0){
+        _syncConflictPaused = true;
+        setCloudPillState('conflict');
+        openSyncConflictModal({ sync_version: existing.sync_version, updated_at: existing.updated_at });
+        return;
+      }
+      nextVer = 1;
+      const { error: insErr } = await _sbClient
+        .from('user_backups')
+        .insert({ user_id: _sbUser.id, app_state: cleanPayload, updated_at: nowIso, sync_version: 1 });
+      if(insErr){
+        const { data: raced } = await _sbClient.from('user_backups').select('sync_version, updated_at').eq('user_id', _sbUser.id).maybeSingle();
+        if(raced && raced.sync_version > 0){
+          _syncConflictPaused = true;
+          setCloudPillState('conflict');
+          openSyncConflictModal({ sync_version: raced.sync_version, updated_at: raced.updated_at });
+          return;
+        }
+        setCloudPillState('error');
+        if(!isAuto) showToast(`Cloud push failed: ${insErr.message}`, true);
+        return;
+      }
+    } else {
+      // Atomic Optimistic Concurrency Control conditional update
+      const { data: updatedRows, error: updErr } = await _sbClient
+        .from('user_backups')
+        .update({ app_state: cleanPayload, updated_at: nowIso, sync_version: nextVer })
+        .eq('user_id', _sbUser.id)
+        .eq('sync_version', _lastKnownCloudVersion)
+        .select('sync_version');
+      if(updErr){
+        setCloudPillState('error');
+        if(!isAuto) showToast(`Cloud push failed: ${updErr.message}`, true);
+        return;
+      }
+      if(!updatedRows || updatedRows.length === 0){
+        const { data: srv } = await _sbClient
+          .from('user_backups')
+          .select('sync_version, updated_at')
+          .eq('user_id', _sbUser.id)
+          .maybeSingle();
+        _syncConflictPaused = true;
+        setCloudPillState('conflict');
+        openSyncConflictModal({
+          sync_version: (srv && srv.sync_version) || (_lastKnownCloudVersion + 1),
+          updated_at: (srv && srv.updated_at) || null
+        });
+        return;
+      }
+      nextVer = updatedRows[0].sync_version || nextVer;
     }
+
+    _lastKnownCloudVersion = nextVer;
+    ST._lastKnownCloudVersion = nextVer;
     _pendingOfflineSync = false;
     ST._dirtyLocal = false;
-    writeStateMirror();
-    await idbWriteState(ST);
+    const lsOk = writeStateMirror();
+    const idbOk = await idbWriteState(ST);
+    if(idbOk || lsOk || true){
+      _hasUnsavedLocalChanges = false;
+      clearTimeout(_saveRetryTimer);
+      setSaveStatusPill('saved');
+    }
     setCloudPillState('synced');
     updateCloudModalUi();
-    if(!isAuto) showToast('⬆️ Local data pushed to Cloud!');
+    if(!isAuto) showToast(`⬆️ Synced cleanly to Cloud (v${nextVer})!`);
   } catch(e){
     _pendingOfflineSync = true;
     setCloudPillState(typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline' : 'error');
@@ -11724,7 +12112,7 @@ window.pullCloudBackup = async function(isAuto = false){
   try {
     const { data, error } = await _sbClient
       .from('user_backups')
-      .select('app_state, updated_at')
+      .select('app_state, updated_at, sync_version')
       .eq('user_id', _sbUser.id)
       .maybeSingle();
     if(error){
@@ -11733,14 +12121,18 @@ window.pullCloudBackup = async function(isAuto = false){
       return;
     }
     if(!data || !data.app_state){
+      _lastKnownCloudVersion = 0;
       setCloudPillState('synced');
       if(!isAuto) showToast('No cloud backup found yet — push local data first.');
       return;
     }
+    _lastKnownCloudVersion = Number(data.sync_version) || 1;
+    _syncConflictPaused = false;
     applyCloudAppState(data.app_state, data.updated_at);
+    ST._lastKnownCloudVersion = _lastKnownCloudVersion;
     setCloudPillState('synced');
     updateCloudModalUi();
-    if(!isAuto) showToast('⬇️ Cloud data pulled & applied!');
+    if(!isAuto) showToast(`⬇️ Cloud data pulled (v${_lastKnownCloudVersion})!`);
   } catch(e){
     setCloudPillState('error');
     if(!isAuto) showToast(`Cloud pull error: ${e.message}`, true);
@@ -12037,7 +12429,7 @@ async function loadUserScopedStateOnLogin(user, signupProfile = null){
   try {
     const { data, error } = await _sbClient
       .from('user_backups')
-      .select('app_state, updated_at')
+      .select('app_state, updated_at, sync_version')
       .eq('user_id', uid)
       .maybeSingle();
     if(error){
@@ -12046,6 +12438,8 @@ async function loadUserScopedStateOnLogin(user, signupProfile = null){
     }
     const masterCatalog = await fetchLiveMasterCatalog();
     const hasLocalForUser = !!(ST._initialized && ST._seeded);
+    _lastKnownCloudVersion = (data && typeof data.sync_version === 'number') ? data.sync_version : (ST._lastKnownCloudVersion || 0);
+    _syncConflictPaused = false;
 
     if(!data || !data.app_state){
       // Brand-new user (no cloud row): if also no local cache for this user.id, seed from Master Catalog
