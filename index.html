@@ -3047,6 +3047,7 @@ input[type=range]{accent-color:var(--primary);width:100%}
     <button class="btn btn-primary btn-xs pav-tab-btn" id="pavt-thinkers" onclick="window.setPubAdVaultTab('thinkers')">🧠 Thinkers & Quotes</button>
     <button class="btn btn-ghost btn-xs pav-tab-btn" id="pavt-arc" onclick="window.setPubAdVaultTab('arc')">📜 2nd ARC 15 Reports</button>
     <button class="btn btn-ghost btn-xs pav-tab-btn" id="pavt-links" onclick="window.setPubAdVaultTab('links')">🔗 Paper 1 ↔ Paper 2 Map</button>
+    <button class="btn btn-ghost btn-xs pav-tab-btn" id="pavt-roi" onclick="window.setPubAdVaultTab('roi')">📊 Paper 1 ROI Matrix (2017–2026)</button>
     <button class="btn btn-ghost btn-xs pav-tab-btn" id="pavt-custom" onclick="window.setPubAdVaultTab('custom')">✍️ My Custom Entries (<span id="pav-custom-count">0</span>)</button>
     <div style="flex:1"></div>
     <button class="btn btn-primary btn-xs" onclick="window.openAddPubAdEntryModal()" style="background:#22c55e">＋ Add Entry</button>
@@ -5153,6 +5154,1120 @@ const BUILT_IN_GS4_ETHICS_SECTIONS = [
   ]}
 ];
 
+const BUILT_IN_PUBAD_P1_SECTIONS = [
+  {
+    id:'pa1_u01', unitNum:'Unit 01', title:'Unit 01: Introduction', pyqs:102, yield:'very_high',
+    keyThinkers:'Woodrow Wilson, Dwight Waldo, Vincent Ostrom, Osborne & Gaebler',
+    roi:{ qs:36, marks:535, yearsAsked:'10/10', m10:12, m15:14, m20:10, trend:'Rising' },
+    topics:[
+      'Meaning, scope and significance of Public Administration',
+      'Wilson’s vision of Public Administration',
+      'Evolution of the discipline and its present status',
+      'New Public Administration (NPA)',
+      'Public Choice approach',
+      'Challenges of liberalisation, privatisation, globalisation',
+      'Good Governance: concept and application',
+      'New Public Management (NPM)'
+    ]
+  },
+  {
+    id:'pa1_u02', unitNum:'Unit 02', title:'Unit 02: Administrative Thought', pyqs:112, yield:'very_high',
+    keyThinkers:'Taylor, Fayol, Gulick, Urwick, Weber, Follett, Mayo, Barnard, Simon, Likert, Argyris, McGregor',
+    roi:{ qs:31, marks:415, yearsAsked:'10/10', m10:16, m15:9, m20:6, trend:'Steady' },
+    topics:[
+      'Scientific Management and the Scientific Management movement',
+      'Classical Theory',
+      'Weber’s bureaucratic model: its critique and post-Weberian developments',
+      'Dynamic Administration (Mary Parker Follett)',
+      'Human Relations School (Elton Mayo and others)',
+      'Functions of the Executive (C. I. Barnard)',
+      'Simon’s decision-making theory',
+      'Participative Management (R. Likert, C. Argyris, D. McGregor)'
+    ]
+  },
+  {
+    id:'pa1_u03', unitNum:'Unit 03', title:'Unit 03: Administrative Behaviour', pyqs:62, yield:'high',
+    keyThinkers:'Herbert Simon (Decision-making), Maslow, Herzberg, McClelland, Vroom, Leadership models',
+    roi:{ qs:28, marks:415, yearsAsked:'10/10', m10:9, m15:11, m20:8, trend:'Rising' },
+    topics:[
+      'Process and techniques of decision-making',
+      'Communication',
+      'Morale',
+      'Motivation theories: content, process and contemporary',
+      'Theories of leadership: traditional and modern'
+    ]
+  },
+  {
+    id:'pa1_u04', unitNum:'Unit 04', title:'Unit 04: Organisations', pyqs:56, yield:'high',
+    keyThinkers:'Systems Theory, Contingency Theory, Board vs Bureau, Regulatory capture',
+    roi:{ qs:19, marks:280, yearsAsked:'10/10', m10:4, m15:12, m20:3, trend:'Steady' },
+    topics:[
+      'Systems Theory',
+      'Contingency Theory',
+      'Ministries and Departments',
+      'Corporations',
+      'Companies',
+      'Boards and Commissions',
+      'Ad hoc and advisory bodies',
+      'Headquarters and field relationships',
+      'Regulatory Authorities',
+      'Public-Private Partnerships (PPP)'
+    ]
+  },
+  {
+    id:'pa1_u05', unitNum:'Unit 05', title:'Unit 05: Accountability and Control', pyqs:53, yield:'high',
+    keyThinkers:'Carl Friedrich vs Herman Finer, Citizen Charters, Social Audit, 2nd ARC Report 1 & 12',
+    roi:{ qs:20, marks:270, yearsAsked:'10/10', m10:8, m15:10, m20:2, trend:'Steady' },
+    topics:[
+      'Concepts of accountability and control',
+      'Legislative control over administration',
+      'Executive control over administration',
+      'Judicial control over administration',
+      'Citizen and Administration',
+      'Role of media, interest groups, voluntary organisations',
+      'Civil society',
+      'Citizen’s Charters',
+      'Right to Information (RTI)',
+      'Social audit'
+    ]
+  },
+  {
+    id:'pa1_u06', unitNum:'Unit 06', title:'Unit 06: Administrative Law', pyqs:48, yield:'standard',
+    keyThinkers:'A.V. Dicey (Rule of Law), Droit Administratif, Delegated legislation limits',
+    roi:{ qs:17, marks:235, yearsAsked:'10/10', m10:7, m15:7, m20:3, trend:'Steady' },
+    topics:[
+      'Meaning, scope and significance',
+      'Dicey on administrative law',
+      'Delegated legislation',
+      'Administrative Tribunals'
+    ]
+  },
+  {
+    id:'pa1_u07', unitNum:'Unit 07', title:'Unit 07: Comparative Public Administration', pyqs:53, yield:'high',
+    keyThinkers:'Fred W. Riggs (Prismatic Sala, Ecological Approach), Ferrel Heady, CAG',
+    roi:{ qs:19, marks:300, yearsAsked:'10/10', m10:6, m15:4, m20:9, trend:'Rising' },
+    topics:[
+      'Historical and sociological factors affecting administrative systems',
+      'Administration and politics in different countries',
+      'Current status of Comparative Public Administration',
+      'Ecology and administration',
+      'Riggsian models and their critique'
+    ]
+  },
+  {
+    id:'pa1_u08', unitNum:'Unit 08', title:'Unit 08: Development Dynamics', pyqs:57, yield:'high',
+    keyThinkers:'Edward Weidner, Amartya Sen (Capacity/Development as Freedom), Anti-development thesis, SHGs',
+    roi:{ qs:24, marks:345, yearsAsked:'10/10', m10:10, m15:7, m20:7, trend:'Rising' },
+    topics:[
+      'Concept of development',
+      'Changing profile of development administration',
+      '‘Anti-development thesis’',
+      'Bureaucracy and development',
+      'Strong state versus the market debate',
+      'Impact of liberalisation on administration in developing countries',
+      'Women and development: the self-help group movement'
+    ]
+  },
+  {
+    id:'pa1_u09', unitNum:'Unit 09', title:'Unit 09: Personnel Administration', pyqs:72, yield:'very_high',
+    keyThinkers:'Fulton Committee, 2nd ARC Report 10, Civil Services Law, Performance appraisal',
+    roi:{ qs:29, marks:405, yearsAsked:'10/10', m10:8, m15:19, m20:2, trend:'Rising' },
+    topics:[
+      'Importance of human resource development',
+      'Recruitment',
+      'Training',
+      'Career advancement',
+      'Position classification',
+      'Discipline',
+      'Performance appraisal',
+      'Promotion',
+      'Pay and service conditions',
+      'Employer-employee relations',
+      'Grievance redressal mechanism',
+      'Code of conduct',
+      'Administrative ethics'
+    ]
+  },
+  {
+    id:'pa1_u10', unitNum:'Unit 10', title:'Unit 10: Public Policy', pyqs:66, yield:'high',
+    keyThinkers:'Yehezkel Dror (Optimal model), Charles Lindblom (Incrementalism), Thomas Dye, Harold Lasswell',
+    roi:{ qs:20, marks:290, yearsAsked:'10/10', m10:6, m15:10, m20:4, trend:'Steady' },
+    topics:[
+      'Models of policy-making and their critique',
+      'Conceptualisation',
+      'Planning',
+      'Implementation',
+      'Monitoring',
+      'Evaluation and review',
+      'State theories and public policy formulation'
+    ]
+  },
+  {
+    id:'pa1_u11', unitNum:'Unit 11', title:'Unit 11: Techniques of Administrative Improvement', pyqs:56, yield:'high',
+    keyThinkers:'Organisation & Methods (O&M), e-Governance SMART, Network analysis, MIS, PERT, CPM',
+    roi:{ qs:17, marks:215, yearsAsked:'9/10', m10:9, m15:7, m20:1, trend:'Steady' },
+    topics:[
+      'Organisation and methods (O&M)',
+      'Work study and work management',
+      'e-governance and information technology',
+      'Network analysis',
+      'Management Information Systems (MIS)',
+      'PERT',
+      'CPM'
+    ]
+  },
+  {
+    id:'pa1_u12', unitNum:'Unit 12', title:'Unit 12: Financial Administration', pyqs:72, yield:'very_high',
+    keyThinkers:'Aaron Wildavsky, Zero-Base Budgeting (Peter Pyhrr), Performance Budgeting, 2nd ARC Report 14',
+    roi:{ qs:24, marks:345, yearsAsked:'10/10', m10:8, m15:11, m20:5, trend:'Rising' },
+    topics:[
+      'Monetary and fiscal policies',
+      'Public borrowings and public debt',
+      'Budgets: types and forms',
+      'Budgetary process',
+      'Financial accountability',
+      'Accounts and audit'
+    ]
+  }
+];
+
+const PUBAD_P1_THEME_TO_TOPIC = {
+  'pa1_u01::Meaning, scope and significance': 'Meaning, scope and significance of Public Administration',
+  'pa1_u01::Meaning, scope': 'Meaning, scope and significance of Public Administration',
+  'pa1_u01::Wilson\'s vision': 'Wilson’s vision of Public Administration',
+  'pa1_u01::Evolution and present status': 'Evolution of the discipline and its present status',
+  'pa1_u01::Evolution': 'Evolution of the discipline and its present status',
+  'pa1_u01::NPA': 'New Public Administration (NPA)',
+  'pa1_u01::Public Choice approach': 'Public Choice approach',
+  'pa1_u01::Public Choice': 'Public Choice approach',
+  'pa1_u01::LPG': 'Challenges of liberalisation, privatisation, globalisation',
+  'pa1_u01::Good governance': 'Good Governance: concept and application',
+  'pa1_u01::NPM and New Public Service': 'New Public Management (NPM)',
+  'pa1_u01::NPM': 'New Public Management (NPM)',
+  'pa1_u01::NPS': 'New Public Management (NPM)',
+  'pa1_u01::Entrepreneurial Government': 'New Public Management (NPM)',
+  'pa1_u02::Scientific Management': 'Scientific Management and the Scientific Management movement',
+  'pa1_u02::Classical Theory': 'Classical Theory',
+  'pa1_u02::Dwight Waldo': 'Classical Theory',
+  'pa1_u02::Weber': 'Weber’s bureaucratic model: its critique and post-Weberian developments',
+  'pa1_u02::Karl Marx': 'Weber’s bureaucratic model: its critique and post-Weberian developments',
+  'pa1_u02::Mary Parker Follett': 'Dynamic Administration (Mary Parker Follett)',
+  'pa1_u02::Human Relations School': 'Human Relations School (Elton Mayo and others)',
+  'pa1_u02::C.I. Barnard': 'Functions of the Executive (C. I. Barnard)',
+  'pa1_u02::Systems Approach': 'Functions of the Executive (C. I. Barnard)',
+  'pa1_u02::Simon': 'Simon’s decision-making theory',
+  'pa1_u02::Behavioural Approach': 'Simon’s decision-making theory',
+  'pa1_u02::Likert, Argyris, McGregor': 'Participative Management (R. Likert, C. Argyris, D. McGregor)',
+  'pa1_u02::Miscellaneous': '__SECTION__',
+  'pa1_u03::Decision-making': 'Process and techniques of decision-making',
+  'pa1_u03::Communication': 'Communication',
+  'pa1_u03::Morale': 'Morale',
+  'pa1_u03::Motivation theories': 'Motivation theories: content, process and contemporary',
+  'pa1_u03::Leadership': 'Theories of leadership: traditional and modern',
+  'pa1_u04::Organisation theories': 'Systems Theory',
+  'pa1_u04::Structure and forms': 'Ministries and Departments',
+  'pa1_u04::Public-Private Partnerships': 'Public-Private Partnerships (PPP)',
+  'pa1_u04::Headquarters-field relations': 'Headquarters and field relationships',
+  'pa1_u04::Regulatory Authorities': 'Regulatory Authorities',
+  'pa1_u04::Boards and commissions': 'Boards and Commissions',
+  'pa1_u04::Ministries, corporations, companies': 'Corporations',
+  'pa1_u04::Centralisation and decentralisation': 'Headquarters and field relationships',
+  'pa1_u05::Accountability and control': 'Concepts of accountability and control',
+  'pa1_u05::Legislative, executive, judicial control': 'Legislative control over administration',
+  'pa1_u05::Media, interest groups, NGOs': 'Role of media, interest groups, voluntary organisations',
+  'pa1_u05::Civil society': 'Civil society',
+  'pa1_u05::Social Audit': 'Social audit',
+  'pa1_u05::Citizen\'s Charter': 'Citizen’s Charters',
+  'pa1_u05::Right to Information': 'Right to Information (RTI)',
+  'pa1_u05::Citizen and Administration': 'Citizen and Administration',
+  'pa1_u06::Dicey': 'Dicey on administrative law',
+  'pa1_u06::Delegated legislation': 'Delegated legislation',
+  'pa1_u06::Meaning, scope and significance': 'Meaning, scope and significance',
+  'pa1_u06::Administrative Tribunals': 'Administrative Tribunals',
+  'pa1_u07::Riggsian models': 'Riggsian models and their critique',
+  'pa1_u07::Current status of CPA': 'Current status of Comparative Public Administration',
+  'pa1_u07::Ecology and administration': 'Ecology and administration',
+  'pa1_u07::Historical and sociological factors': 'Historical and sociological factors affecting administrative systems',
+  'pa1_u07::Administration in different countries': 'Administration and politics in different countries',
+  'pa1_u08::State versus market': 'Strong state versus the market debate',
+  'pa1_u08::Women and SHGs': 'Women and development: the self-help group movement',
+  'pa1_u08::Anti-development thesis': '‘Anti-development thesis’',
+  'pa1_u08::Bureaucracy and development': 'Bureaucracy and development',
+  'pa1_u08::Concept of development': 'Concept of development',
+  'pa1_u08::Washington Consensus': 'Impact of liberalisation on administration in developing countries',
+  'pa1_u08::Development administration': 'Changing profile of development administration',
+  'pa1_u09::Administrative ethics': 'Administrative ethics',
+  'pa1_u09::Recruitment': 'Recruitment',
+  'pa1_u09::Human resource development': 'Importance of human resource development',
+  'pa1_u09::Code of conduct': 'Code of conduct',
+  'pa1_u09::Discipline, appraisal': 'Performance appraisal',
+  'pa1_u09::Employer-employee relations': 'Employer-employee relations',
+  'pa1_u09::Training': 'Training',
+  'pa1_u09::Position classification': 'Position classification',
+  'pa1_u09::Promotion, pay, service conditions': 'Pay and service conditions',
+  'pa1_u09::Grievance redressal': 'Grievance redressal mechanism',
+  'pa1_u09::Career advancement': 'Career advancement',
+  'pa1_u10::Policy models': 'Models of policy-making and their critique',
+  'pa1_u10::Evaluation and review': 'Evaluation and review',
+  'pa1_u10::State theories and policy': 'State theories and public policy formulation',
+  'pa1_u10::Planning and implementation': 'Implementation',
+  'pa1_u10::Conceptualisation': 'Conceptualisation',
+  'pa1_u10::Monitoring': 'Monitoring',
+  'pa1_u11::Work study': 'Work study and work management',
+  'pa1_u11::e-Governance and IT': 'e-governance and information technology',
+  'pa1_u11::PERT, CPM': 'PERT',
+  'pa1_u11::Network analysis, MIS': 'Management Information Systems (MIS)',
+  'pa1_u11::O&M, MBO': 'Organisation and methods (O&M)',
+  'pa1_u12::Financial accountability': 'Financial accountability',
+  'pa1_u12::Monetary and fiscal policy': 'Monetary and fiscal policies',
+  'pa1_u12::Accounts and audit': 'Accounts and audit',
+  'pa1_u12::Public borrowing and debt': 'Public borrowings and public debt',
+  'pa1_u12::Types of budgets': 'Budgets: types and forms',
+  'pa1_u12::Budgetary process': 'Budgetary process'
+};
+
+// Batch 1 Complete Mains PYQs (1987-2026) for Units 1-01 (102), 1-02 (112), 1-03 (62) = 276 Qs
+const BUILT_IN_PUBAD_P1_PYQS_BATCH1 = [
+  // Unit 1-01 Introduction (102 Qs)
+  ['pa1_u01',2026,'10M','Evolution and present status','"There is an urgent need to incorporate the contribution of other disciplines into debates and analyses about governance, not the prevalence of disciplinary silos." Comment.'],
+  ['pa1_u01',2026,'20M','Evolution and present status','Different paradigms of public administration deal with the questions of \'How\' and \'Why\', but do not negate the centrality of the discipline. Discuss.'],
+  ['pa1_u01',2026,'20M','LPG','"Liberalization, Privatization and Globalization (LPG) successfully resolved the structural crisis of the welfare state with emphasis on market efficiency, undermining the social equity goals essential to public service." Explain.'],
+  ['pa1_u01',2026,'15M','NPM and New Public Service','"Modernization of public services has become an unavoidable priority of governments worldwide." Discuss the key global trends driving the modernization of public services.'],
+  ['pa1_u01',2025,'10M','Public Choice approach','Imperfect market and political factors limit the application of Public Choice approach. Explain.'],
+  ['pa1_u01',2025,'20M','NPA','New Public Management has actually been a transitory state in evolution from traditional Public Administration to what is here called New Public Governance. Examine.'],
+  ['pa1_u01',2025,'15M','NPA','The foundations of Public Administration, New Public Management and Public Governance rest on \'rule of law\'. Discuss.'],
+  ['pa1_u01',2025,'20M','LPG','The objective of LPG and NPM was to limit government functions and reduce public expenditure. However both functions and expenditure has increased. Account for the paradox.'],
+  ['pa1_u01',2024,'10M','Wilson\'s vision','"Politics-administration dichotomy debate is still alive." Comment.'],
+  ['pa1_u01',2024,'15M','Good governance','Good governance adds normative and evaluative attributes to the process of governing. Comment.'],
+  ['pa1_u01',2024,'15M','NPM and New Public Service','New Public Governance, an emerging paradigm, is contrasted with market-based approach of New Public Management. Comment.'],
+  ['pa1_u01',2023,'10M','Meaning, scope and significance','Public administration horizons have been expanding to cater to the complex needs of the citizens in the globalised era. Explain.'],
+  ['pa1_u01',2023,'15M','NPA','Minnowbrook III emphasized the importance of empirical research in generating valuable insights for public administration and recognized the need to tailor education in the field to different regional contexts. Examine.'],
+  ['pa1_u01',2022,'10M','NPM','Public Management takes \'what\' and \'why\' from Public Administration and \'how\' from Business Management. Elaborate.'],
+  ['pa1_u01',2022,'15M','NPS','New public service celebrates what is distinctive, important and meaningful about public service. Discuss.'],
+  ['pa1_u01',2022,'15M','Good governance','Regulatory governance frameworks have become essential building blocks of world society. Discuss their potential and impact.'],
+  ['pa1_u01',2021,'10M','Good governance','"Governance is about managing self-organizing networks." Elaborate.'],
+  ['pa1_u01',2021,'15M','NPA','Public administration has been viewed as a socially embedded process of collective relationship, dialogue and action. Examine in light of Third Minnowbrook Conference.'],
+  ['pa1_u01',2021,'15M','LPG','Regulation is an old but increasingly necessary mode of social coordination and political intervention into societal processes. Examine in context of globalization.'],
+  ['pa1_u01',2021,'20M','NPS','The new public service model approaches governance on the premises of an active and involved citizenship, wherein the role of public officials is to facilitate opportunities for citizens\' engagement in governance. Explain.'],
+  ['pa1_u01',2020,'10M','Meaning, scope and significance','"The strength of Public Administration is in its exploration of the complexities and nuances of public policy making and implementation." Discuss.'],
+  ['pa1_u01',2020,'20M','Good governance','The movement towards governance as an organizing concept is because focus has been shifting from bureaucratic state to \'hollow state\' and \'third-party government\'. Critically examine.'],
+  ['pa1_u01',2020,'15M','NPS','New Public Service emphasizes democracy and citizenship as the basis for public administration theory and practice. Elucidate.'],
+  ['pa1_u01',2020,'15M','NPM','"Accountability under New Public Management has undergone a radical change, although the focus has continued to remain on management." Comment'],
+  ['pa1_u01',2019,'10M','Meaning, scope and significance','"Public Administration is constantly being reinvented because it is contextual." Elaborate.'],
+  ['pa1_u01',2019,'20M','Good governance','"Governance is neither a paradigm nor a panacea for all the ills of government. It may be a more useful approach when other methods fail in providing public service." Critically evaluate.'],
+  ['pa1_u01',2019,'15M','Good governance','With the entry of the concept of \'good governance\' the discipline of Public Administration has shed its statist character. Explain.'],
+  ['pa1_u01',2019,'15M','NPS','Has New Public Management failed in promoting a democratic polity? Analyse in the contexts of individual as a citizen and individual as a customer.'],
+  ['pa1_u01',2019,'20M','LPG','"Globalization has constructed the administrative state to save and serve corporate power structure." Discuss how transnational corporations impact government and public administration.'],
+  ['pa1_u01',2018,'10M','Meaning, scope','"The scope of the discipline of Public Administration is determined by what an administrative system does." Does it mean that the scope of this discipline is boundaryless? Explain.'],
+  ['pa1_u01',2018,'10M','NPS','"New Public Service approach is an improvement over its predecessor, New Public Management." Discuss.'],
+  ['pa1_u01',2018,'15M','NPA','"The Phenomenological Approach advocated by the New Public Administration has obstructed the path of theory building in Public Administration." Comment.'],
+  ['pa1_u01',2018,'15M','Meaning, scope','"Political and administrative systems have reciprocal relationship." Discuss.'],
+  ['pa1_u01',2017,'10M','Wilson\'s vision','Even after 130 years of its publication, Woodrow Wilson\'s essay "The Study of Administration" continues to have great relevance even today." Comment'],
+  ['pa1_u01',2017,'20M','NPM','New Public Management has been branded by certain scholars as \'Neo-Taylorism\'. Is it a justified comparison? What factors have led to the decline of NPM so soon after its birth?'],
+  ['pa1_u01',2017,'20M','Evolution','"With every major transformation in the applied world of Public Administration, the study of Public Administration has grown in scope and intensity." Discuss the relationship between evolution of discipline and profession.'],
+  ['pa1_u01',2016,'10M','Meaning, scope','"Public Administration is the translation of politics into reality that citizens see everyday." (Donald F. Kettl and James W. Fesler) Explain.'],
+  ['pa1_u01',2016,'15M','NPA','"The New Public Administration has seriously jolted the traditional concepts and outlook of the discipline and enriched the subject by imparting wider perspective by linking it closely to the society." (Felix A. Nigro and Lloyd G. Nigro) Elucidate.'],
+  ['pa1_u01',2016,'15M','Good governance','"Good governance is ensuring respect for human rights and the rule of law, strengthening democracy, promoting transparency and capacity in Public Administration." (Kofi Annan) Critically examine criteria of good governance by UN and Nayef Al-Rodhan.'],
+  ['pa1_u01',2015,'15M','Public Choice','Discuss how the Public Choice Theory promotes the concept of \'Steering\' and undermines the concept of \'Rowing\' in administration.'],
+  ['pa1_u01',2015,'15M','LPG','"Globalisation has transformed the nature and character of State from traditional administrative Welfare State to a Corporate State." Analyse changes in public administration.'],
+  ['pa1_u01',2014,'15M','Meaning, scope','"British philosophy of Administration is based on a unification of science of Administration with ethics." Analyze.'],
+  ['pa1_u01',2014,'15M','Good governance','"Governance theory and the notion of governmentality have many points of convergence, but they run on parallel lines." Comment.'],
+  ['pa1_u01',2014,'15M','NPM','"New public management and post new public management reforms initiatives ever affected the balance between managerial, political, administrative, legal, professional and social accountability." Analyse.'],
+  ['pa1_u01',2013,'15M','Meaning, scope','How did traditional public administration "resolve a fundamentally irresolvable problem- creating an administration strong enough to be effective but not so strong enough to endanger accountability"?'],
+  ['pa1_u01',2013,'15M','Public Choice','What is administrative elitism? How does it evolve in public administration? Elaborate with historical examples.'],
+  ['pa1_u01',2013,'15M','LPG','"In the globalized public administration, hierarchy creates more ethical problems than it solves ...." Comment.'],
+  ['pa1_u01',2013,'15M','NPM','"New Public Management may have neither been the saviour its enthusiasts promised nor the devil its critics worried it world be." Discuss.'],
+  ['pa1_u01',2012,'15M','Evolution','How would you trace the development of Public Administration in terms of different paradigms from the politics/administration dichotomy of 1900-1926 to the rise of Public Administration after NASPAA in 1970?'],
+  ['pa1_u01',2012,'15M','Public Choice','\'On a more sophisticated plane public choice is concerned with "Pareto optimality", or at least with "Pareto improvements"; Comment.'],
+  ['pa1_u01',2011,'15M','Evolution','In the evolution of the discipline of Public Administration, Minnowbrook Conference I, II and III reflect the discipline\'s reconceptualization and its changing values. Elucidate.'],
+  ['pa1_u01',2011,'15M','Public Choice','Whereas Downs\' model is largely dependent on a theory of psychological motivation, Niskanen\'s model is framed by neo-classical thinking. Discuss public choice approach to decision-making.'],
+  ['pa1_u01',2011,'15M','Good governance','Civil Servants must be social moralists in action, living up to Paul Appleby\'s dictum that \'responsible government is ethical government.\' Examine in light of good governance.'],
+  ['pa1_u01',2011,'15M','Entrepreneurial Government','\'A crisis of credibility\' in the administrative system can be overcome only by \'reinventing government\'. Comment.'],
+  ['pa1_u01',2010,'15M','Meaning, scope','"The study of administration should start from the base of management rather than the foundation of law." Explain.'],
+  ['pa1_u01',2010,'15M','NPA','"New Public Management is dead; long live digital era of governance." Comment.'],
+  ['pa1_u01',2010,'15M','Good governance','"Not merely governance but good governance is the key factor in achieving the United Nations Millennium Goals." Explain.'],
+  ['pa1_u01',2009,'15M','Wilson\'s vision','"The field of Public Administration is a field of business." (Woodrow Wilson).'],
+  ['pa1_u01',2009,'15M','Evolution','From Woodrow to Herbert Simon most writers on administration have taken the achievement of efficiency as the central objective. Justify with references to major writers.'],
+  ['pa1_u01',2009,'15M','NPA','"New Public Administration is ... a revolution or radicalism in worlds, and (at best) status-quo in skills or technologies."'],
+  ['pa1_u01',2009,'15M','NPM','It is said that "the perspective of public administration, developed over a century... has received a jolt from the novelty of New Public Management." Bring out core values of traditional PA and how NPM changed/retained them.'],
+  ['pa1_u01',2008,'15M','Wilson\'s vision','"Calling Woodrow Wilson, the father of Public Administration is doing injustice to equally or even more eminent contributions made prior to him." Comment.'],
+  ['pa1_u01',2008,'15M','NPM','"In the last two decades, almost all countries of the world have experienced transformations in their administrative systems." Explain in context of NPM Movement.'],
+  ['pa1_u01',2007,'15M','Meaning, scope','"Public and Private Administrations are two species of the same genus, but they also have special values and techniques of their own." Comment.'],
+  ['pa1_u01',2006,'15M','Meaning, scope','"If public administration is to play a major legitimising role in governing our complex society, it needs to be more fully conceptualised." Discuss.'],
+  ['pa1_u01',2005,'15M','Wilson\'s vision','"Administrative questions are not political questions." Discuss.'],
+  ['pa1_u01',2004,'15M','Good governance','Democracy and good governance are contradictions in terms. Discuss with examples.'],
+  ['pa1_u01',2003,'15M','Evolution','Give an account of major landmarks in the growth of the discipline of Public Administration in the 20th century and possible trends in 21st century.'],
+  ['pa1_u01',2003,'15M','Evolution','"The advent of the concept of \'roll back of the state\' since the nineteen eighties has been altering the role of Public Administration but certainly not diminishing its central place in human society." Discuss.'],
+  ['pa1_u01',2003,'15M','NPM','"The \'New Public Management\' (NPM) is an incarnation of a new model of public sector management in response of the challenges of liberalization, international competitiveness and technological changes." Explain.'],
+  ['pa1_u01',2002,'15M','Meaning, scope','"Though there are certain points of similarity between public and private administration yet no private organisation can ever be exactly the same as a public one." -Examine.'],
+  ['pa1_u01',2002,'15M','Evolution','Describe the evolution of the discipline of public administration with special emphasis on post-1970 developments.'],
+  ['pa1_u01',2001,'15M','Meaning, scope','"Publicness" of public Administration in an ideal democratic government remains the ultimate value in theory and practice.\' Elucidate.'],
+  ['pa1_u01',2001,'15M','NPA','Minnowbrook Conference in USA identified four features crucial to \'new public administration\'; Explain.'],
+  ['pa1_u01',2000,'15M','Meaning, scope','"A science of administration would be a body of formal statements describing invariant relationships between measurable objects, units, or elements." (Fritz Morstein Marx) Comment.'],
+  ['pa1_u01',2000,'15M','Evolution','"......The paradigms of public administration may be understood in terms of locus and focus." - Golembiewski. Describe the "five-paradigms" of Nicholas Henry.'],
+  ['pa1_u01',1999,'15M','Meaning, scope','"What do you understand by the term under administration? What are the issues involved in it?"'],
+  ['pa1_u01',1999,'15M','Evolution','Examine the growth of the discipline of Public Administration as a response to the developing capitalistic system in the U.S.A.'],
+  ['pa1_u01',1999,'15M','LPG','"Public Undertakings have received a raw deal in the wake of liberalism and privatization. Comment.'],
+  ['pa1_u01',1999,'15M','Good governance','"Elaborate the World Bank\'s concept of \'Good Governance\'."'],
+  ['pa1_u01',1998,'15M','Meaning, scope','"As long as the study of public administration is not comparative, claim for a \'science of public administration\' sounds rather hollow." Explain.'],
+  ['pa1_u01',1998,'15M','Meaning, scope','"The scope of administration is determined by the scope of government functions which is decided politically". Comment.'],
+  ['pa1_u01',1998,'15M','NPA','"The themes developed at 1988 MINNOWBROOK conference largely focus on the current and future visions in the field of public administration." Elucidate.'],
+  ['pa1_u01',1997,'15M','Meaning, scope','"In the science of administration, whether public or private, the basic \'good\' is efficiency." Comment.'],
+  ['pa1_u01',1996,'15M','Meaning, scope','How far is it true to state that the bureaucratic state began to displace the administrative state when predominant function changed from regulation to operation of business?'],
+  ['pa1_u01',1996,'15M','Meaning, scope','"The scope of public Administration is ever expanding." Comment.'],
+  ['pa1_u01',1995,'15M','Meaning, scope','A theory of public administration means in our time a theory of politics also. Comment.'],
+  ['pa1_u01',1995,'15M','NPA','New Public Administrationists are likely to be forthright advocates for social equity and would doubtless seek a supporting clientele. Comment.'],
+  ['pa1_u01',1994,'15M','Meaning, scope','"The postwar formulations of White and Pfiffner reflect the new \'public policy\' orientation-the conception of administration as a political process." Comment.'],
+  ['pa1_u01',1994,'15M','Evolution','"Most of the propositions that make up the body of administrative theory today share, unfortunately, this defect of proverbs." Comment.'],
+  ['pa1_u01',1994,'15M','NPA','Explicate the theoretical premises of \'New Public Administration\' and show how far their concerns were accommodated in Public Administration.'],
+  ['pa1_u01',1993,'15M','Meaning, scope','How does public administration differ in the developed and developing societies? How far can it modernise the traditional political culture of developing countries?'],
+  ['pa1_u01',1993,'15M','Meaning, scope','Waldo speaks of the fears of F.M. Mark that Public administration has grown so broad... that it stands "In danger of disappearing completely as a recognizable focus of study." Comment.'],
+  ['pa1_u01',1991,'15M','Meaning, scope','\'The identity and scope of public Administration both as an academic discipline and government in operation, have always been matters of continuing debate and controversy.\' Discuss.'],
+  ['pa1_u01',1991,'15M','Meaning, scope','\'Public Administration consists of all those operations having for their purpose the fulfilment or enforcement of Public Policy.\' Comment.'],
+  ['pa1_u01',1990,'15M','Meaning, scope','\'......the development, if not survival of civilisation depends on the science and practice of administration.\' Comment.'],
+  ['pa1_u01',1989,'15M','Meaning, scope','"Popular belief is that ownership change from public to private brings about improved performance." Comment.'],
+  ['pa1_u01',1989,'15M','Meaning, scope','Management of the flow of work upward & downward within human hierarchies and between human hierarchies is the art of administration. (Appleby). Comment.'],
+  ['pa1_u01',1989,'15M','NPA','The essence of New Public Administration is "some sort of movement in the direction of normative theory, philosophy, social concern & activism." (Waldo). Comment.'],
+  ['pa1_u01',1989,'15M','Public Choice','"Public Administration today stands at the crossroads of public choice theory, pluralism, corporatism & elitism." Discuss.'],
+  ['pa1_u01',1988,'15M','Meaning, scope','Do you think that contemporary Administrative Theory supports the \'art\' of public administration and generally tends to place less emphasis on the \'science\' of public administration?'],
+  ['pa1_u01',1987,'15M','NPA','\'Deductive-nomological and inductive-probabilistic approaches dominate new public administration.\' (Marini) Discuss.'],
+
+  // Unit 1-02 Administrative Thought (112 Qs)
+  ['pa1_u02',2026,'10M','Scientific Management','The ideas of Frederick Taylor remain highly relevant in today\'s business world, in both the public and private sectors, including the \'gig economy\'. Comment.'],
+  ['pa1_u02',2026,'15M','Likert, Argyris, McGregor','Douglas McGregor\'s \'Professional Manager\' is a rational, emotive individual whose primary role is to work through the differences and build a managerial team. Explain how his idea is distinct from Theory \'Y\'.'],
+  ['pa1_u02',2026,'20M','Weber','Bureaucratic features have remained constant in organisations despite the development of different forms under NPM and Public Governance approaches. Give reasons for the persistence of these bureaucratic features.'],
+  ['pa1_u02',2025,'10M','Classical Theory','Is Herbert Simon justified in criticizing some principles of administration as proverbs? Analyse.'],
+  ['pa1_u02',2025,'15M','Mary Parker Follett','Mary Parker Follett pioneered the evolution of socio-psychological approach to the study of organizations. Explain.'],
+  ['pa1_u02',2025,'15M','Weber','Bureaucracy constitutes the imaginary state and is the spiritualism of the State. Explain.'],
+  ['pa1_u02',2024,'15M','Scientific Management','Scientific Management and Human Relations theory are two distinct approaches for improving efficiency and production. Explain.'],
+  ['pa1_u02',2023,'10M','C.I. Barnard','Efficiency, in the specialized sense, is an organization\'s capacity to offer effective inducements in sufficient quantity to maintain the equilibrium of the system. Analyze.'],
+  ['pa1_u02',2023,'20M','Mary Parker Follett','Follett firmly advocated for cultivating interdependence and collaboration among individuals as the key to resolving conflicts and establishing more harmonious and all encompassing social structures. Discuss.'],
+  ['pa1_u02',2022,'10M','Likert, Argyris, McGregor','Every human organisation shall start from System-I and ultimately end up with System-IV. Comment on Likert\'s statement.'],
+  ['pa1_u02',2022,'10M','Classical Theory','Classical Organisation Theory formed the bedrock for the modern organisation theories. Analyse.'],
+  ['pa1_u02',2022,'15M','Human Relations School','Human relationists postulate that \'what is important to a worker and what influences his/her productivity level may not be the organisational chart but his or her associations with other workers\'. Is it more relevant today?'],
+  ['pa1_u02',2022,'20M','C.I. Barnard','Barnard posits the zone of indifference as the human condition that animates authority relationships and cooperation in modern organisations. Examine.'],
+  ['pa1_u02',2022,'10M','Weber','Weber\'s construct of bureaucracy has served a great heuristic purpose in furthering research in the field of Comparative Public Administration. Do you agree? Give reasons.'],
+  ['pa1_u02',2021,'10M','Simon','Two-dimensional taxonomy was used by Herbert Simon to describe the degree to which decisions are programmed or non-programmed." Explain.'],
+  ['pa1_u02',2021,'10M','Scientific Management','Fayol and Taylor had different management perspectives, while having similar goal of organizational efficiency. Comment.'],
+  ['pa1_u02',2021,'20M','Behavioural Approach','Behavioural approach has been questioned on the basis of its utility in the analysis of administrative problems. Discuss weaknesses and shifts made therein.'],
+  ['pa1_u02',2021,'15M','Weber','Neo-Weberian State involves changing the model of operation of administrative structures into a model focussed on meeting citizens\' needs. Discuss.'],
+  ['pa1_u02',2020,'10M','Scientific Management','Principles of analysis and principles of action were not differentiated in Taylor\'s scientific management. Comment'],
+  ['pa1_u02',2020,'10M','Simon','Administrative man bridges the psychological man and the rational man. Explain.'],
+  ['pa1_u02',2020,'15M','Human Relations School','"Productivity is not the result of working conditions but the result of emotional response of workers to work performed." Are Elton Mayo\'s findings relevant in contemporary organizations?'],
+  ['pa1_u02',2019,'10M','Weber','"Bureau pathology denigrates competence in organizations." Explain.'],
+  ['pa1_u02',2019,'10M','C.I. Barnard','"Chester Barnard in \'The Functions of the Executive\' injected \'the social\' in the study of organization. Explain how the executive is expected to play a much greater role than a manager."'],
+  ['pa1_u02',2019,'15M','Mary Parker Follett','Mary Parker Follett traced the foundational value of business and enterprise on her way to understand the organism of governmental machinery. Comment.'],
+  ['pa1_u02',2018,'10M','Weber','"The concepts of rationality and efficiency are intertwined in the bureaucratic analysis of Max Weber." Comment.'],
+  ['pa1_u02',2018,'10M','Simon','"Herbert Simon\'s book Administrative Behavior presents a synthesis of the classical and behavioural approaches to the study of Public Administration." Explain.'],
+  ['pa1_u02',2018,'20M','Dwight Waldo','Dwight Waldo in his book, The Administrative State emphatically mentions that the roots of administrative theory lie in political theory. Critically examine Waldo\'s contention.'],
+  ['pa1_u02',2017,'10M','Human Relations School','"What is distinctive about the Classical and Human Relations Schools of administration is their complementarity to each other." Analyse'],
+  ['pa1_u02',2017,'10M','Mary Parker Follett','"Conflict is the appearance of differences— differences of opinions and of interests". (Mary Parker Follett). Comment'],
+  ['pa1_u02',2017,'20M','Likert, Argyris, McGregor','The Participative Management School of Argyris and Likert advocates democracy within the administrative system. Will this approach be equally useful to developing countries with evolving democracies?'],
+  ['pa1_u02',2017,'15M','C.I. Barnard','"Executive positions imply a complex morality and require a high capacity of responsibility"- (Chester Barnard). Comment.'],
+  ['pa1_u02',2016,'10M','Scientific Management','"Taylorism is considered very controversial despite its popularity." (Stephen P. Waring) Comment.'],
+  ['pa1_u02',2016,'20M','Likert, Argyris, McGregor','"Douglas McGregor\'s Theory X and Theory Y describe two contrasting models of workforce motivation applied by managers in an organization." Examine.'],
+  ['pa1_u02',2015,'15M','Weber','"Weberian model of bureaucracy lacks emotional validity when applied to modern democratic administration." Comment.'],
+  ['pa1_u02',2015,'15M','Mary Parker Follett','"Follett\'s work was not directed towards the resolution of the conflict of ideas, but towards the resolution of structural conflicts between workers and capitalists." Critically evaluate Follett\'s idea of dynamic administration.'],
+  ['pa1_u02',2015,'15M','C.I. Barnard','"Contemporary Organisational theory seems further afield of Chester Barnard\'s Functions of the Executive than of organisational ecology." Examine in light of ecological elements in Barnard\'s thought.'],
+  ['pa1_u02',2015,'15M','Dwight Waldo','Waldo\'s \'The Administrative State\' provides a fundamental challenge to some of the orthodox premises. Explain.'],
+  ['pa1_u02',2014,'15M','Scientific Management','"Taylor\'s ideas need modification in the context of post-industrial economies in contemporary era." Justify with reasons.'],
+  ['pa1_u02',2014,'15M','Likert, Argyris, McGregor','According to McGregor, "true professional help is not in playing God with the client, but in placing professional knowledge and skills at the client\'s disposal." Justify how theory-y is indicative and not prescriptive.'],
+  ['pa1_u02',2014,'15M','Karl Marx','"Karl Marx\'s interpretation of bureaucracy was rooted in the history of the nature of the State". Evaluate.'],
+  ['pa1_u02',2013,'15M','Classical Theory','"The design of the physical structure, the anatomy of the organization came first, and was indeed the principal consideration." "An organisation is a system of inter-related social behaviours of participants." Analyse these statements and evaluate contributions of respective approaches.'],
+  ['pa1_u02',2013,'15M','Classical Theory','Structural theory is, by and large, grounded in classical principles of efficiency, effectiveness and productivity. Explain.'],
+  ['pa1_u02',2013,'15M','Simon','"Decisions are not made by \'organizations\', but by \'human beings\' behaving as members of organizations." How do Bernard and Simon conceptualize relation between decisions of individual employee and organizational authority?'],
+  ['pa1_u02',2013,'15M','Likert, Argyris, McGregor','The theory of \'organizational incompetence\' has two separate and distinct faces. Examine Chris Argyris\' views on this.'],
+  ['pa1_u02',2012,'15M','Scientific Management','In what respects is Taylor\'s \'Scientific Management\' or classical motivational theory different from the classical organizational theory expounded by Gulick, Urwick etc?'],
+  ['pa1_u02',2012,'15M','Scientific Management','What light does Antonio Gramsci\'s critique of Taylorism throw on its socio-psychological underpinnings?'],
+  ['pa1_u02',2012,'15M','Weber','\'In the canonization of this abstract idea of \'staatsraison\' are inseparably woven the sure instincts of the bureaucracy for the conditions which preserve its own power in the State\' (Weber). Explain.'],
+  ['pa1_u02',2012,'15M','Simon','\'Three features characterize Simon\'s original view of bounded rationality: search for alternatives, satisficing, and aspiration adaptation.\' Elucidate.'],
+  ['pa1_u02',2011,'15M','Mary Parker Follett','Critically examine conflict resolution according to M.P. Follett. Explain how McGregor took forward her ideas to the context of complex organizations.'],
+  ['pa1_u02',2011,'15M','Systems Approach','The Systems Approach is relevant even today for organisational analysis. Discuss how Chester Barnard and David Easton adopted this approach in their respective areas of study.'],
+  ['pa1_u02',2010,'15M','Classical Theory','Explain the \'Peter Principle\' in respect of promotion policy in a hierarchical organisation.'],
+  ['pa1_u02',2010,'15M','Simon','"Simon\'s identifying decision-making as the core field of public administration appears logically acceptable but his positivist underpinning is problematic." Critically examine.'],
+  ['pa1_u02',2010,'15M','Likert, Argyris, McGregor','"In McGregor\'s view, the managerial cosmology meaningfully addresses the understanding of manager and his role perceptions." Explain.'],
+  ['pa1_u02',2010,'15M','Likert, Argyris, McGregor','"The successful management leaders are found in Likert\'s \'System-4\' approach to organisational leadership." Examine.'],
+  ['pa1_u02',2009,'15M','Scientific Management','"Taylor\'s contribution was not a set of general principles for organising work efficiency, but a set of operating procedures that could be employed in each concrete situation to secure their application."'],
+  ['pa1_u02',2009,'15M','Weber','Consider the statements below: "Technically, the bureaucracy represents the purest type of legal-rational authority."; "Bureaucracy does not represent the only type of legal authority." Identify theoretical context and analyse.'],
+  ['pa1_u02',2009,'15M','C.I. Barnard','"The Barnard - Simon Theory of Organisation is essentially a theory of motivation." Comment.'],
+  ['pa1_u02',2008,'15M','Mary Parker Follett','"Mary Parker Follett was far ahead of her times." Discuss.'],
+  ['pa1_u02',2007,'15M','Scientific Management','"Taylor\'s scientific management ignored social and psychological factors." Comment.'],
+  ['pa1_u02',2007,'15M','Likert, Argyris, McGregor','Analyse McGregor\'s Theory X and Theory Y. Do you agree that with every passing year, McGregor\'s message has become more relevant and more important? Substantiate.'],
+  ['pa1_u02',2006,'15M','Classical Theory','Discuss the main approaches to increase the efficiency of government and public administration.'],
+  ['pa1_u02',2006,'15M','Classical Theory','Critically examine the Classical Science of Administration with special reference to its criticism by Dwight Waldo and Robert Dahl.'],
+  ['pa1_u02',2006,'15M','Mary Parker Follett','"The main problem with Mary Parker Follett\'s work is that her idealism is showing." Explain.'],
+  ['pa1_u02',2006,'15M','Human Relations School','To what extent has the human relations movement contributed to the knowledge and practice within the field of personnel administration?'],
+  ['pa1_u02',2006,'15M','Simon','"Simon\'s work has had major implications for the study of public administration and the practice of public administration professionalism." Comment.'],
+  ['pa1_u02',2005,'15M','Classical Theory','"The failure of classical science of administration lies in its capacity to confront theory with evidence." Discuss.'],
+  ['pa1_u02',2005,'15M','Mary Parker Follett','In Follett\'s view, "authority belongs to the job and stays with the job." Explain.'],
+  ['pa1_u02',2005,'15M','C.I. Barnard','"Organisation is a system of consciously coordinated activities or forces of two or more persons." Comment.'],
+  ['pa1_u02',2004,'15M','Weber','Weber\'s ideas of impersonal detachment and esprit de corps are incompatible. Explain.'],
+  ['pa1_u02',2004,'15M','Weber','"Bureaucracy can exist only where the whole service of the state is removed from the common political of the people, its chiefs as well as rank and file. Its motives, its objectives, its policy, its standards must be bureaucratic." - Discuss.'],
+  ['pa1_u02',2003,'15M','Weber','"Weberian model of bureaucracy lacks empirical validity when applied to modern democratic administration." Examine.'],
+  ['pa1_u02',2002,'15M','Human Relations School','Explain the contribution of George Elton Mayo to the development of the Human Relations School. How did behavioural scientists modify his basic findings?'],
+  ['pa1_u02',2001,'15M','Weber','Critically examine the models of Max Weber and Chester I Barnard with reference to \'bureaucratic authority\'.'],
+  ['pa1_u02',2001,'15M','C.I. Barnard','\'The inculcation of belief in the real existence of a common purpose is an essential executive function\'; Comment.'],
+  ['pa1_u02',2001,'15M','Simon','The \'decision-making scheme\' and \'satisficing model\' of Herbert A Simon is the major component of administrative theory. Comment.'],
+  ['pa1_u02',2000,'15M','C.I. Barnard','"a more thorough consideration leads to the understanding that communication, authority, specialisation and purpose are all aspects comprehended in coordination."- (Chester I. Barnard) Comment.'],
+  ['pa1_u02',2000,'15M','Simon','"Administrative efficiency is enhanced by keeping at a minimum the number of organizational levels through which a matter must pass before it is acted upon." -(Herbert A. Simon) Comment.'],
+  ['pa1_u02',1999,'15M','Weber','"It is not weak but strong bureaucracy that creates concern in democracy." Comment.'],
+  ['pa1_u02',1999,'15M','Simon','"The basic question in the relationship between political and permanent executives is the separation of facts and values at the operational level." Comment.'],
+  ['pa1_u02',1998,'15M','C.I. Barnard','Why is it that the behavioural approach to the study of organisations is a continuous phenomenon? Discuss Chester Barnard\'s contributions to this approach.'],
+  ['pa1_u02',1997,'15M','Weber','"Once fully established, bureaucracy is among those social structures which are the hardest to destroy." Comment.'],
+  ['pa1_u02',1997,'15M','Human Relations School','Examine the basic postulates of the Human Relations Theory and show how far it differs from the classical theory of organizations.'],
+  ['pa1_u02',1997,'15M','Miscellaneous','"That is, to be successful administrator one must have a catholic curiosity." Comment.'],
+  ['pa1_u02',1996,'15M','Classical Theory','In a hierarchy every employee tends to rise to his level of incompetence. Comment.'],
+  ['pa1_u02',1996,'15M','Classical Theory','Although the theory of V.A. Graicunas is admittedly crude, it is useful as reference against which variations between organisations as well as within organisation can be examined. Comment.'],
+  ['pa1_u02',1996,'15M','Weber','Bureaucracy is "a system of government the control of which is so completely in the hands of officials that their power jeopardizes the liberties of ordinary citizens." Comment.'],
+  ['pa1_u02',1996,'15M','C.I. Barnard','Show how Barnard while analysing the multiplicity of satisfactions, clearly identifies four specific inducements.'],
+  ['pa1_u02',1995,'15M','Simon','"The study of decision-making is proceeding in so many directions that we can lose sight of the basic administrative processes that Barnard and Simon were trying to describe and that so many men have been trying to improve." Elucidate.'],
+  ['pa1_u02',1994,'15M','Scientific Management','"Taylor\'s Scientific Management already offered a \'humanistic\' theory of motivation, with its democratic and participatory emphases, that was hardly improved on by Elton Mayo and others." Comment.'],
+  ['pa1_u02',1994,'15M','Simon','"As March and Simon point out, there seems to exist a \'Gresham\'s Law\' of decision-making." Explain.'],
+  ['pa1_u02',1993,'15M','Weber','"The transition to a study of the negatives aspects of bureaucracy is afforded by the application of Veblen\'s concept of trained incapacity." Examine.'],
+  ['pa1_u02',1993,'15M','Human Relations School','"The Hawthorne researches demonstrate the need to analyse organisations as living social structures." Comment.'],
+  ['pa1_u02',1993,'15M','Simon','"Though somewhat unwittingly, Herbert Simon and James March have provided, the muscle and the flesh to the Weberian (bureaucratic) skeleton." Comment.'],
+  ['pa1_u02',1992,'15M','Scientific Management','\'Taylor\'s Scientific Management had a major influence on the growing reform and economy movements in Public Administration.\' Comment.'],
+  ['pa1_u02',1992,'15M','Weber','\'Bureaucracy thrives under the cloak of ministerial responsibility in a parliamentary democracy\'; Comment.'],
+  ['pa1_u02',1992,'15M','Human Relations School','Evaluate the contributions of George Elton Mayo to Administrative organization. Do you consider his contributions as great innovations of modern times?'],
+  ['pa1_u02',1992,'15M','Simon','\'Simon explains that decision-making basically involves choice between alternative plans of action and choice in turn, involves facts and values.\' Comment.'],
+  ['pa1_u02',1991,'15M','Miscellaneous','\'The Chief Executive is a trouble shooter, a supervisor, and a promoter of the future programme\'; Comment.'],
+  ['pa1_u02',1990,'15M','Classical Theory','Compare the relative merits of the classical theory of organisation and the systems approach.'],
+  ['pa1_u02',1990,'15M','Human Relations School','\'Mayo was a behavioural scientist long before the term became popular.\' Comment.'],
+  ['pa1_u02',1989,'15M','Classical Theory','Elucidate whether increasing organizational size gives rise to dialectical forces having opposite organization effects.'],
+  ['pa1_u02',1989,'15M','Weber','For charisma to be transformed into a permanent routine structure, it is necessary that its anti-economic character should be altered. (Weber). Comment.'],
+  ['pa1_u02',1989,'15M','Human Relations School','"From Taylorism to Mayoism the organisation theory has travelled a long road in quest of Organisational Effectiveness." Comment.'],
+  ['pa1_u02',1989,'15M','Simon','Argue for and against the Simonian perspective that the "decisional science envelopes decisional structure, decisions and their feedback not in an integrated manner but anything other than that."'],
+  ['pa1_u02',1988,'15M','Classical Theory','"Managing means looking ahead, which makes the process of prevoyance a central business activity." (Henry Fayol). Comment.'],
+  ['pa1_u02',1988,'15M','Weber','"Hierarchy of authority and the system of rules ensure depersonalization and efficiency." (Max Weber). Comment.'],
+  ['pa1_u02',1988,'15M','Human Relations School','"Many problems of Worker-Management co-operation were the results of the emotionally based attitudes of the workers rather than objective difficulties in the situation." (Elton Mayo). Comment.'],
+  ['pa1_u02',1988,'15M','Simon','Discuss the Simonian concept of \'satisficing\' as a bridge between rational and non-rational perspectives on organizations.'],
+  ['pa1_u02',1987,'15M','Scientific Management','\'Scientific Management is a primitive tool for industrial polyarchies.\' (Dahl). Explain.'],
+  ['pa1_u02',1987,'15M','Classical Theory','Describe the institutional and organisational consequences of delegation of authority.'],
+  ['pa1_u02',1987,'15M','Classical Theory','\'The law of Graicunas about the span of relationships in an organisation states a partial truth\'; Comment.'],
+  ['pa1_u02',1987,'15M','Simon','\'The first stage (in administrative decision-making) is what I call "Intelligence", the second represents "Designin" and the last stage is "Choice". Critically examine the Simonian Model of Rational Decision-Making in administration.'],
+
+  // Unit 1-03 Administrative Behaviour (62 Qs)
+  ['pa1_u03',2026,'10M','Communication','A transparent organisation keeps the staff in the loop. Describe.'],
+  ['pa1_u03',2026,'15M','Motivation theories','Individuals\' perception of fairness and equity at the workplace motivates them to give their best. How can fairness and equity be reinforced to improve productivity in an entity? Discuss.'],
+  ['pa1_u03',2026,'20M','Motivation theories','Abraham Maslow propounded the theory of needs, which identified the basic needs that human beings have in order of their importance. McClelland believes that we all have three motivators, and individuals with different motivators exhibit distinct characteristics. Critically examine.'],
+  ['pa1_u03',2025,'10M','Decision-making','The fine art of decision-making is not making decisions that others can make. Comment.'],
+  ['pa1_u03',2025,'20M','Leadership','In conflict situations in organizations, leadership migrates to the aggressive and relegates the emotionally matured to the background. Discuss.'],
+  ['pa1_u03',2025,'15M','Leadership','Leadership is not only about taking credit for success but also owning up and being accountable for failures. Elucidate.'],
+  ['pa1_u03',2024,'10M','Communication','"Formal organisations are made up of informal groups." Discuss.'],
+  ['pa1_u03',2024,'10M','Communication','"Grapevine is a necessary evil." Examine.'],
+  ['pa1_u03',2024,'20M','Motivation theories','McGregor\'s Theory X and Theory Y provide insights into human motivation at the workplace differently. Examine in detail.'],
+  ['pa1_u03',2024,'20M','Motivation theories','ERG theory of motivation attempts to reconceptualize the theory of Hierarchy of Needs. Comment.'],
+  ['pa1_u03',2023,'10M','Decision-making','"The process of decisions ......... is largely a technique of narrowing choices." Explain.'],
+  ['pa1_u03',2023,'15M','Motivation theories','"Intrinsic motivation in comparison to extrinsic motivation leads to enhanced performance and creativity." Examine.'],
+  ['pa1_u03',2023,'20M','Leadership','"Reddin model of leadership added third dimension to the existing two basic dimensions of leadership identified by Ohio Studies and Blake and Mouton." Elucidate.'],
+  ['pa1_u03',2023,'15M','Motivation theories','"Two-factor theory entails certain factors in workplace resulting in job satisfaction, while others, if absent, lead to dissatisfaction." Discuss.'],
+  ['pa1_u03',2022,'15M','Leadership','Transformational leadership requires high degree of coordination, communication and cooperation. Explain.'],
+  ['pa1_u03',2022,'15M','Communication','Strategic communication ought to be an agile management process. Discuss the conceptualization of strategic communication for the government actions.'],
+  ['pa1_u03',2022,'20M','Leadership','\'Leadership is seen as dealing with change, whereas administration is viewed as coping with complexity.\' In this context, discuss the contextuality of leadership and administration for the success of organisations.'],
+  ['pa1_u03',2022,'15M','Decision-making','Performance problems are rarely caused simply by lack of training and rarely can performance be improved by training alone. Critically analyse the statement.'],
+  ['pa1_u03',2021,'10M','Motivation theories','Examine the approach of public service motivation as an inducement to bring the desired level of efficiency in public service delivery.'],
+  ['pa1_u03',2021,'15M','Leadership','Nothing in public administration is more important, interesting or mysterious than leadership. Analyze the statement in the context of strategic leadership.'],
+  ['pa1_u03',2020,'20M','Decision-making','"\'Performance information use\' is a form of organizational behaviour that is influenced by individual, job, organizational and environmental factors." Critically analyze.'],
+  ['pa1_u03',2020,'15M','Motivation theories','"The content and process theories of motivation have the same focus but are different in approaches." Do you agree? Give reasons.'],
+  ['pa1_u03',2019,'10M','Decision-making','"If there is ever to be a science of Public Administration it must derive from an understanding of man\'s behaviour." Explain.'],
+  ['pa1_u03',2018,'10M','Leadership','"A leader is a people\'s developer" (Napoleon). Which aspects of subordinates\' development can be positively influenced by a leader? Discuss.'],
+  ['pa1_u03',2018,'20M','Communication','Communication represents the "Nerves of Government" (Karl Deutsch). How can the communication system in the government be made more effective, responsive and motivational?'],
+  ['pa1_u03',2018,'15M','Motivation theories','"Chester Barnard\'s model of \'Contribution-Satisfaction Equilibrium\' is still considered a logical model of organisational motivation." Do you agree? Give arguments.'],
+  ['pa1_u03',2017,'10M','Leadership','"Leaders do the right things; managers do them rightly"- (Warren Bennis). Is this distinction by him valid? Explain.'],
+  ['pa1_u03',2017,'15M','Motivation theories','"Abraham Maslow\'s \'Hierarchy of Needs\' and Frederick Herzberg\'s \'Two Factor Theory\' have commonalities in the analysis of human motivation." Comment'],
+  ['pa1_u03',2016,'10M','Morale','"Morale can drive an organization forward or can lead to employees\' discontent, poor job performance and absenteeism." Examine.'],
+  ['pa1_u03',2016,'20M','Leadership','"Blake and Mouton defined leadership styles based on two dimensions-concern for people and concern for production. In the light of the statement, discuss the Managerial Grid Model. Explain with reason which one of the styles is the best."'],
+  ['pa1_u03',2015,'15M','Communication','"Information constitutes the life-blood of the functioning of an organisation." Explain the utility and significance of communication in decision-making.'],
+  ['pa1_u03',2015,'15M','Leadership','Do you agree with the view that the charismatic approach of the mid-1970s is a "new version" of the Classical Trait Theory of Leadership? Give reasons.'],
+  ['pa1_u03',2013,'15M','Morale','What is the nature of psychological contract pursued by organizational management through authority and the employees through exertion of upward influence?'],
+  ['pa1_u03',2013,'15M','Motivation theories','Read the following instances carefully and suggest what specific perspectives on organizational psychology of motivation would help the concerned organization to reconcile the needs of the following four persons with the needs of the organization: (i) Mr. A... (ii) Mr. B... (iii) Dr. C... (iv) Mr. D...'],
+  ['pa1_u03',2012,'15M','Motivation theories','\'Man\'s motives ... in different subparts of the same organization may be different\' (Edger Schein). Discuss.'],
+  ['pa1_u03',2012,'15M','Leadership','Leadership is the \'influential increment over and above mechanical compliance with the routine directives of the organization\' (Katz and Kahn). Analyze.'],
+  ['pa1_u03',2008,'15M','Decision-making','Examine the respective roles of facts and values in the decision-making process. Is it possible to make value-free decisions in government system? How can government decisions be made more rational?'],
+  ['pa1_u03',2008,'15M','Leadership','"Leaders do the right things; managers do them rightly." (Bennis) Comment.'],
+  ['pa1_u03',2007,'15M','Morale','What is meant by morale? There is a belief that "moral and productivity go hand in hand and higher the morale, higher the productivity." Do you agree? Substantiate.'],
+  ['pa1_u03',2004,'15M','Motivation theories','"Motivation theory is not synonymous with behaviour theory. The motivations are only one class of determinants of behaviour while behaviour is almost always biologically, culturally and situationally determined as well." Comment.'],
+  ['pa1_u03',2003,'15M','Morale','What is morale? State its significance and suggest methods to foster and sustain morale in an organization.'],
+  ['pa1_u03',2002,'15M','Motivation theories','Compare Abraham Maslow\'s theory of motivation and Herzberg\'s motivation - hygiene theory. Do you think that they are universally applicable? If not, why not?'],
+  ['pa1_u03',2001,'15M','Communication','\'The nature and role of communication in administration indicates that "Communication is authority"; Comment.'],
+  ['pa1_u03',2000,'15M','Communication','"Information constitutes the life-blood of the functioning of organization." In the light of this statement, explain the utility and importance of communication in decision-making.'],
+  ['pa1_u03',1998,'15M','Decision-making','"\'Consensus\' and \'Unanimity\' are used as styles in decision-making." Comment.'],
+  ['pa1_u03',1998,'15M','Communication','"Communication holds the organisation together." Comment.'],
+  ['pa1_u03',1997,'15M','Motivation theories','"Frederick Herzberg\'s Two-factor theory is more or less an extension of Abraham Maslow\'s theory of motivation." Explain.'],
+  ['pa1_u03',1995,'15M','Communication','Authority has been defined in part as a "character of a communication in a formal organisation." Comment.'],
+  ['pa1_u03',1995,'15M','Motivation theories','"The interest or power group base provides a member of an organisation with negotiable goods that can be cashed in for recognition, status and rewards." Examine.'],
+  ['pa1_u03',1994,'15M','Communication','Bring out the importance of communication in administrative organisations. What are the drawbacks in upward communication?'],
+  ['pa1_u03',1994,'15M','Leadership','"Thus, the endurance of organisation depends upon the quality of leadership." Comment.'],
+  ['pa1_u03',1993,'15M','Decision-making','"While the entrepreneur makes strategic decisions, the manager makes tactical ones." Elucidate.'],
+  ['pa1_u03',1993,'15M','Motivation theories','"A managerial leader should effectively communicate to motivate his team." How do Maslow and Herzberg see this inter linkage between motivation and communication?'],
+  ['pa1_u03',1991,'15M','Motivation theories','Compare the relative merits of Maslow\'s Theory of Human Needs and Herzberg\'s conception of Motivation and Hygiene Theory.'],
+  ['pa1_u03',1990,'15M','Decision-making','\'A management which takes its environment as given...... is pursuing a dangerous course.\' Comment on the environment of decision-making.'],
+  ['pa1_u03',1990,'15M','Communication','\'Without communication, there can be no organisation\'. Discuss the importance of communication in Public Administration.'],
+  ['pa1_u03',1990,'15M','Leadership','\'A leader must always adapt his behaviour to take account of the persons whom he leads.\' Comment.'],
+  ['pa1_u03',1989,'15M','Motivation theories','Outline the intrinsic and extrinsic rewards that motivate the public employees to achieve personal and organizational goals.'],
+  ['pa1_u03',1988,'15M','Decision-making','Elucidate the socio-psychological bases of individual and group behaviour in a complex organization.'],
+  ['pa1_u03',1988,'15M','Motivation theories','"Adam nature of man seeks the avoidance of dissatisfaction and is basically concerned with the job environment: Abraham nature of man seeks satisfaction in job content." (Frederick Herzberg). Comment.'],
+  ['pa1_u03',1987,'15M','Communication','Critically examine the functions of administrative leadership. What role does communication play in improving the quality of administrative decisions in goal setting and goal getting by public servants.'],
+  ['pa1_u03',1987,'15M','Motivation theories','\'Contributions of Maslow and Herzberg have deepened our understanding about the State of morale and motivation of the public servants.\' Comment.']
+];
+
+// Batch 2 Complete Mains PYQs (1987-2026) for Units 1-04 (56), 1-05 (53), 1-06 (48), 1-07 (53), 1-08 (57) = 267 Qs
+const BUILT_IN_PUBAD_P1_PYQS_BATCH2 = [
+  // Unit 1-04 Organisations (56 Qs)
+  ['pa1_u04',2026,'15M','Organisation theories','There is no single best way to manage an organisation. Instead, it is about the optimal structure and strategic fit between the organisation\'s internal sub-systems and its dynamic external environment. Elucidate.'],
+  ['pa1_u04',2026,'15M','Structure and forms','Hierarchical structures do not align with the modern business world. Discuss the different forms of structuring modern organisations.'],
+  ['pa1_u04',2025,'15M','Public-Private Partnerships','Under the New Public Management framework \'Public Private Partnership\' challenges the entropy of closed and open models of organization. Analyse.'],
+  ['pa1_u04',2024,'10M','Headquarters-field relations','Healthy Headquarters and Field Agencies relationship thrives on effective communication. Comment.'],
+  ['pa1_u04',2024,'15M','Regulatory Authorities','Regulatory authorities are independent and effective for controlling service delivery activities but are subjected to extraneous factors. Do you agree? Give reasons.'],
+  ['pa1_u04',2023,'15M','Public-Private Partnerships','"Public- Private Partnerships (PPPs) have been justified in various ways over time that seek to privatise public services for the profit of private entities." Do you agree?'],
+  ['pa1_u04',2023,'20M','Organisation theories','"Organization theory is not a single theory with a loosely knit of many approaches to organizational analysis, and it provides different answers to different situations." Comment.'],
+  ['pa1_u04',2022,'10M','Organisation theories','Classical Organisation Theory formed the bedrock for the modern organisation theories. Analyse.'],
+  ['pa1_u04',2022,'15M','Regulatory Authorities','Regulatory governance frameworks have become essential building blocks of world society. Discuss their potential and impact in fulfilling the hopes and demands.'],
+  ['pa1_u04',2021,'15M','Public-Private Partnerships','Public-private partnership phenomenon has been transformed into a type of governance scheme or mechanism. Discuss its capacity to overcome future challenges.'],
+  ['pa1_u04',2020,'10M','Boards and commissions','Departments, Boards and Commissions as forms of organization are dissimilar in the context of accountability and responsibility." Analyse.'],
+  ['pa1_u04',2020,'15M','Structure and forms','"Organizations of the future will be organic-adaptive structures but temporary systems." Discuss how Warren Bennis characterises the new form of organization.'],
+  ['pa1_u04',2020,'10M','Structure and forms','"Markets, hierarchies and networks represent Modern governing structures in government." Explain.'],
+  ['pa1_u04',2019,'15M','Regulatory Authorities','"The advent of the regulatory regimes indicates the demise of the arbitrator state." Comment.'],
+  ['pa1_u04',2019,'20M','Organisation theories','Contingency theory of organization is founded on the interplay of \'external fit\' and \'internal fit\'. Discuss.'],
+  ['pa1_u04',2018,'15M','Public-Private Partnerships','Discuss the essential characteristics of public sector-centred and market-centred perspectives in Public Private Partnerships and also compare the two.'],
+  ['pa1_u04',2018,'15M','Headquarters-field relations','"An effective Management Information System (MIS) is the key to successful headquarter-field relationships." Comment.'],
+  ['pa1_u04',2018,'20M','Structure and forms','"Form of an organisation influences the success of a public enterprise, but the choice of a form has always remained problematic." Discuss in context of comparative merits and limitations of departments, corporations, companies and boards.'],
+  ['pa1_u04',2017,'15M','Organisation theories','"Systems Theory" in essence is not a theory, but an approach to the study of administrative phenomena." Comment.'],
+  ['pa1_u04',2016,'10M','Ministries, corporations, companies','"The autonomy of Public Corporations raised a great debate about their internal working and external relation with the Ministers and the Parliament." Discuss.'],
+  ['pa1_u04',2016,'20M','Regulatory Authorities','"If the Regulatory Commissions are wholly independent, they are completely irresponsible for the doing of very important policy determining and administrative work .... on the other hand, to rob the commissions of their independence is seriously to menace the impartial performance of their judicial work." (Cushman) Examine.'],
+  ['pa1_u04',2015,'15M','Public-Private Partnerships','"PPPs serve too many parties and too many interests ... to be focussed." Identify in the context of the statement, the parties involved in Public-Private Partnerships and their conflicting aims.'],
+  ['pa1_u04',2014,'15M','Organisation theories','What are the implications of the post-structuralist perspective on the discrete aspects of Public Administration, coming from its epistemological positions?'],
+  ['pa1_u04',2014,'15M','Organisation theories','How does the Strategic Contingencies Theory of organizational design deal with problems arising from sub-unit centrality and non-substitutability?'],
+  ['pa1_u04',2014,'15M','Structure and forms','"The notion of informal organisation is a residual or cafeteria concept of diverse and sprawling contents." How does Gouldner established the need for understanding the interdigitations between the formal and informal organisation?'],
+  ['pa1_u04',2014,'15M','Regulatory Authorities','"Delegation to independent agencies has taken place in an interdependent progress driven by emulation." Discuss in context of independent regulatory agencies.'],
+  ['pa1_u04',2013,'15M','Structure and forms','"A variety of different organizational arrangements can be used to provide different public goods and services." Explain the theory underlying this proposition and its potential contribution.'],
+  ['pa1_u04',2013,'15M','Public-Private Partnerships','"To talk about the regulatory framework is to talk about governance." Analyse in context of PPPs and identify elements of regulation.'],
+  ['pa1_u04',2012,'15M','Organisation theories','(i) \'The essence of the contingency theory paradigm is that organizational effectiveness results from fitting characteristics of the organization, such as its structure, to contingencies that reflect the situation of the organization.\' Give your reactions. (ii) Show how this \'fitting\' differs from \'coping\' with \'stress\' emphasized by systems theory.'],
+  ['pa1_u04',2010,'15M','Centralisation and decentralisation','Explain the impact of privatisation on public administration with special reference to the issue of user fees, Public-private partnership, and Outsourcing technique.'],
+  ['pa1_u04',2009,'15M','Ministries, corporations, companies','"There is no doubt the departmentalisation is fraught with complexities. These are in part technical, in part political." Discuss.'],
+  ['pa1_u04',2008,'15M','Ministries, corporations, companies','"To claim that a company or a corporation form is always more effective than an outdated view. The real test of a sound structure is its capacity to balance decisional autonomy and operational flexibility with optimal accountability." Critically examine.'],
+  ['pa1_u04',2007,'15M','Structure and forms','"The distinction between line and staff is relative rather than absolute." Discuss.'],
+  ['pa1_u04',2002,'15M','Ministries, corporations, companies','"Public corporations are not an end in themselves but an extension of the government activities designed to promote public welfare." - Substantiate.'],
+  ['pa1_u04',2001,'15M','Structure and forms','A fairly adequate analysis of the Administrative Organization in Government is possible when we treat \'bureaucracy\' as a \'structure\' and \'administration\' as a \'function\'. Discuss.'],
+  ['pa1_u04',2001,'15M','Structure and forms','Why do all administrative organizations consider \'hierarchy\' as the many splendoured technique? Discuss.'],
+  ['pa1_u04',1999,'15M','Organisation theories','"The process of change may create crises in the system." Comment.'],
+  ['pa1_u04',1999,'15M','Boards and commissions','"The Commission form of organisation would tend to be a \'headless fourth branch\' of government." Comment.'],
+  ['pa1_u04',1998,'15M','Structure and forms','Differentiate between managerial and functional aspects of co-ordination. How is co-ordination achieved?'],
+  ['pa1_u04',1998,'15M','Headquarters-field relations','"Headquarter and Field relationships determine the tenor of implementation of programmes." Comment.'],
+  ['pa1_u04',1997,'15M','Structure and forms','"Theoretically the Board administration violates the distinction between government and politics because through it politics is injected in the administration." Comment.'],
+  ['pa1_u04',1997,'15M','Centralisation and decentralisation','"Centralization inclines toward power and domination. Decentralization, on the other hand, inclines toward competition and self-determination." Discuss.'],
+  ['pa1_u04',1996,'15M','Organisation theories','Examine the view that systems theory, despite its promises to the contrary, followed similar patterns that characterised the structural classical theories.'],
+  ['pa1_u04',1995,'15M','Structure and forms','Hierarchic control, whereby instructions are passed down the line is not the only dimension of control. Comment.'],
+  ['pa1_u04',1995,'15M','Structure and forms','"Much of what the recruit learns in an organisation is communicated after the fashion of Bentham\'s \'dog law\'." Discuss.'],
+  ['pa1_u04',1994,'15M','Structure and forms','"The distinction between line authority and professional expertness is also less clear-cut in reality than the abstract concepts of line and staff make it appear." Discuss.'],
+  ['pa1_u04',1993,'15M','Centralisation and decentralisation','"Decentralization is never just a technical exercise, with intentions and effects neatly confined to questions of economy and efficiency." Comment.'],
+  ['pa1_u04',1992,'15M','Structure and forms','\'It is difficult to state any demarcating principle to differentiate between Line and Staff functions of agencies.\' Discuss.'],
+  ['pa1_u04',1992,'15M','Centralisation and decentralisation','\'Decentralization has a more important justification than mere administrative efficiency.\' Comment.'],
+  ['pa1_u04',1992,'15M','Ministries, corporations, companies','\'The Departmental pattern of undertaking does not offer the necessary autonomy, flexibility and entrepreneurship to Management\'. Examine.'],
+  ['pa1_u04',1991,'15M','Centralisation and decentralisation','Account for the growing tendency of centralization in the modern state.'],
+  ['pa1_u04',1991,'15M','Centralisation and decentralisation','\'The essence of delegation is to confer discretion upon others, to use their judgement in meeting specific problems within the framework of their duties.\' Comment.'],
+  ['pa1_u04',1991,'15M','Ministries, corporations, companies','\'A Public Corporation is a combination of Public ownership, public accountability and business managements for public ends.\' Comment.'],
+  ['pa1_u04',1988,'15M','Organisation theories','How does systems Theory help to delineate functional and dysfunctional characteristics of a public bureaucracy?'],
+  ['pa1_u04',1987,'15M','Structure and forms','\'And therefore, Modern Civilization has an unprecedented need of Organisation Development (OD).\' Comment.'],
+  ['pa1_u04',1987,'15M','Structure and forms','\'The distinction between line and staff is distinction without a difference.\' Comment.'],
+
+  // Unit 1-05 Accountability and Control (53 Qs)
+  ['pa1_u05',2026,'10M','Accountability and control','Have governments under governance become more transparent and accountable? Elucidate.'],
+  ['pa1_u05',2026,'15M','Legislative, executive, judicial control','The fine demarcation between judicial control and judicial overreach disappears when judicial prudence is replaced by activism. Critically examine.'],
+  ['pa1_u05',2025,'10M','Media, interest groups, NGOs','Has the media nixed its role in holding the governments accountable and ensuring transparency? Argue.'],
+  ['pa1_u05',2025,'20M','Civil society','The effectiveness of civil society in development process is only when state institutions are receptive to inputs from the civil society organizations. Discuss.'],
+  ['pa1_u05',2024,'10M','Media, interest groups, NGOs','Media has become more of a societal lens than an institutional lens. Analyse.'],
+  ['pa1_u05',2024,'20M','Social Audit','Strengthening social audit through appropriate ways will promote inclusive government. Comment.'],
+  ['pa1_u05',2024,'15M','Legislative, executive, judicial control','Ineffectiveness of legislative control over administration can stem from various factors, hence in ensuring effectiveness, a comprehensive approach is the need of the hour. Discuss.'],
+  ['pa1_u05',2023,'10M','Legislative, executive, judicial control','"The judiciary is playing a more positive role in policy formulation, not just in limiting government actions, but also in mandating them." Comment.'],
+  ['pa1_u05',2023,'10M','Citizen\'s Charter','"Citizen Charter\'s focus is on empowering citizens concerning public service delivery." Analyze.'],
+  ['pa1_u05',2023,'15M','Right to Information','"The backlash against Right to information (RTI) by the State hampered the citizen\'s right to know." Examine and point out the need to amend the RTI Act to provide protection to RTI activists.'],
+  ['pa1_u05',2022,'10M','Civil society','Interaction between the State and Civil society has hitherto been largely neglected, especially in developing countries. Examine.'],
+  ['pa1_u05',2022,'15M','Social Audit','Social auditing is not just saving the money, it creates positive impact on governance. Comment.'],
+  ['pa1_u05',2021,'10M','Civil society','In theory, the \'civil society organizations\' promote cooperation between people and public service organizations, but in practice, their activities restrict the promotion of government programmes. Analyze.'],
+  ['pa1_u05',2020,'15M','Citizen and Administration','Thrust on the citizen centricity and right based approaches, aim to empower the citizens. In the light of the above, has the administrative accountability improved? Justify your argument.'],
+  ['pa1_u05',2019,'15M','Media, interest groups, NGOs','"Media the Fourth estate is in chains." Examine the statement in the context of governmental accountability.'],
+  ['pa1_u05',2018,'15M','Citizen and Administration','"The political approach to Public Administration stresses on the values of representativeness, political responsiveness and accountability through elected officials to the citizenry" (David H. Rosenbloom). Comment.'],
+  ['pa1_u05',2018,'10M','Legislative, executive, judicial control','Edward Gibbon remarked: "Corruption, the most infallible symptom of Constitutional liberty." Critically examine this statement.'],
+  ['pa1_u05',2017,'15M','Civil society','Civil Society supplements and complements the State. However, its capacity and role depend upon the will of the State. Comment.'],
+  ['pa1_u05',2017,'15M','Media, interest groups, NGOs','When the media is controlled by vested interests, how can it control the vested interests in the government? How can the media become more responsible and impartial?'],
+  ['pa1_u05',2017,'15M','Social Audit','Can we say that statutory audit and social audit are two sides of the same coin? Or are they two separate coins with varying values?'],
+  ['pa1_u05',2016,'10M','Social Audit','"In spite of certain advantages, Social Audit arrangements have mostly been ineffective because there is no legal provision for punitive action." Comment.'],
+  ['pa1_u05',2016,'15M','Legislative, executive, judicial control','"The legislative control over administration is not as effective as it ought to be." Comment.'],
+  ['pa1_u05',2016,'15M','Civil society','"Civil society performs a key role in defending people against the State and market and in asserting the democratic will to influence the State." Analyze with suitable examples.'],
+  ['pa1_u05',2015,'15M','Legislative, executive, judicial control','"Legislative action is not subject to the rules of natural justice." Explain the exceptions to the rule of natural justice.'],
+  ['pa1_u05',2015,'15M','Media, interest groups, NGOs','How far do you agree with the view that the growing influence of media comes in the way of agenda-setting by the Government?'],
+  ['pa1_u05',2015,'15M','Citizen\'s Charter','"Right from the days of the \'peoples\' Charter\' to the new concept of \'Precariat Charter\', the concept of Citizen\'s Charter and its scope is constantly evolving." Comment.'],
+  ['pa1_u05',2014,'15M','Media, interest groups, NGOs','"Voluntary organizations have become tools of sensitization of governmental agencies." Comment.'],
+  ['pa1_u05',2014,'15M','Right to Information','"The right to information is not all about citizens empowerment, it essentially redefines the concept of accountability." Discuss.'],
+  ['pa1_u05',2013,'15M','Accountability and control','Public administration in the neo-liberal era is governed less by instruments of internal accountability and more by those of external accountability. Elaborate.'],
+  ['pa1_u05',2013,'15M','Citizen and Administration','"For those who use the euphemism of \'shared power\' for participation, the appropriate literature for guidance is practical politics, not organization and management." "Strong state and strong civil society are the need to develop both participatory democracy and responsive government."'],
+  ['pa1_u05',2012,'15M','Media, interest groups, NGOs','Should media exposure be included in rules for administrative accountability in India? State your views.'],
+  ['pa1_u05',2012,'15M','Civil society','Comment on the role of Civil Society in facilitating administrative accountability with special reference to the \'Janlokpal\' issue in India.'],
+  ['pa1_u05',2012,'15M','Right to Information','\'Open access to government records is ... the hallmark of a democratic government\', but \'governments are not hesitant about destroying records ... to weaken accountability\'. Argue.'],
+  ['pa1_u05',2011,'15M','Media, interest groups, NGOs','\'Media is a Parliament of citizens\'. Explain.'],
+  ['pa1_u05',2010,'15M','Citizen\'s Charter','Explain the basic principles underlying Citizen\'s Charter with special reference to its administrative philosophy: Promoting public accountability, Ensuring standards of public service.'],
+  ['pa1_u05',2008,'15M','Media, interest groups, NGOs','"Instruments of public accountability can be truly effective only if the people and their associations, backed by a responsible media, are assertively pro-active." Comment.'],
+  ['pa1_u05',2007,'15M','Right to Information','"Right to information promotes transparency and accountability in the working of every public authority." Explain.'],
+  ['pa1_u05',2006,'15M','Accountability and control','"Autonomy and accountability in Public Enterprises cannot walk together". Explain.'],
+  ['pa1_u05',2006,'15M','Civil society','Define the term \'civil society\'. How does civil society influence the public policy?'],
+  ['pa1_u05',2005,'15M','Legislative, executive, judicial control','What is judicial activism? How far has it been successful in exercising a check over administration?'],
+  ['pa1_u05',2004,'15M','Right to Information','Discuss the legal and political implications of Right to information. Is it a feasible concept in the developing countries?'],
+  ['pa1_u05',2003,'15M','Citizen and Administration','What are the various institutional devices available for the redressal of citizen\'s grievances against the excesses and malfunctioning of administration? How successful have they been?'],
+  ['pa1_u05',2003,'15M','Citizen\'s Charter','"\'Citizens\' charter\' is the most important innovation in the context of promotion of customer-orientation of administration." Discuss.'],
+  ['pa1_u05',2002,'15M','Civil society','"Civil society exists to ensure that government does provide good governance." Discuss.'],
+  ['pa1_u05',2000,'15M','Accountability and control','"The weakest aspect of Indian Administrative System is utter disregard of accountability." Examine the current mechanism for enforcing accountability and steps to make it effective.'],
+  ['pa1_u05',2000,'15M','Legislative, executive, judicial control','Write short note on Judicial control over administration in India and concept of judicial activism.'],
+  ['pa1_u05',1999,'15M','Legislative, executive, judicial control','"Public Interest Litigation is an effective innovation in realizing social justice." Comment.'],
+  ['pa1_u05',1999,'15M','Media, interest groups, NGOs','"Voluntarism is not anti-thesis of state-centricism." Comment.'],
+  ['pa1_u05',1998,'15M','Legislative, executive, judicial control','"Executive control over administration is much more real." Comment.'],
+  ['pa1_u05',1997,'15M','Legislative, executive, judicial control','"The controls exercised over administration by legislature are, in sum, of greater theoretical than practical efficiency." Comment.'],
+  ['pa1_u05',1996,'15M','Legislative, executive, judicial control','At one extreme, the vigour of judicial control may paralyse effective administration, at the other the result may be offensive bureaucratic tyranny, exactly where the balance may be best struck is a major problem of judicial administration relationship. Comment.'],
+  ['pa1_u05',1992,'15M','Accountability and control','It would be fatal for administration if the public functionaries indulge in procrastination, betray inaction, or move in circles simply because the demand for accountability has overawed and benumbed them.\' Comment.'],
+  ['pa1_u05',1987,'15M','Legislative, executive, judicial control','\'The Judicial Control over administration operates through a system of writs.\' Comment.'],
+
+  // Unit 1-06 Administrative Law (48 Qs)
+  ['pa1_u06',2026,'10M','Dicey','"Dicey\'s three principles of the \'Rule of Law\' have been further developed to meet the immense needs of a democratic society." Discuss.'],
+  ['pa1_u06',2026,'15M','Delegated legislation','Examine the tension between the functional efficiency of delegated legislation and the risks it poses to accountability and the rule of law.'],
+  ['pa1_u06',2025,'10M','Meaning, scope and significance','Administrative Law has evolved from the need to create a system of Public Administration under law. Elucidate.'],
+  ['pa1_u06',2025,'15M','Meaning, scope and significance','The principles of checks and balances count among the most fundamental constitutional values. Comment.'],
+  ['pa1_u06',2025,'20M','Delegated legislation','"Delegated legislation should be clear and should confine to the limits determined by the legislature." Explain how misuse of administrative discretion can be checked?'],
+  ['pa1_u06',2024,'15M','Administrative Tribunals','The development of administrative law in Welfare State has made administrative tribunals a necessity. Examine.'],
+  ['pa1_u06',2023,'15M','Delegated legislation','"Subordinate legislation has its drawbacks; this does not negate the fact that it is also quite beneficial." Examine.'],
+  ['pa1_u06',2022,'10M','Administrative Tribunals','All tribunals are courts, but all courts are not tribunals. Explain.'],
+  ['pa1_u06',2022,'20M','Delegated legislation','\'The administrative state is the creation of a power to bind us, with rules ... that are not made by legislature.\' Discuss the constitutionality of the administrative state and its future.'],
+  ['pa1_u06',2021,'15M','Administrative Tribunals','Judicial review, prevention of misuse or abuse of administrative power and provision of suitable remedies are the basic principles of administrative law. Justify how various organs of State uphold these principles.'],
+  ['pa1_u06',2020,'10M','Meaning, scope and significance','"Arbitrariness in the application of rule of law is a primary cause of poor governance." Discuss.'],
+  ['pa1_u06',2020,'20M','Meaning, scope and significance','"Developments in the field of Administrative Law reflect an increasingly blurred boundary between the state and society, and between justice and administration." Has administrative law become more constitutional than the Constitution itself? Argue.'],
+  ['pa1_u06',2019,'10M','Delegated legislation','"Delegated legislation has become a strategic tool in the hands of the executive despite its utility." Comment.'],
+  ['pa1_u06',2019,'15M','Meaning, scope and significance','"Red light and Green light theories provide contrasting approaches to the role of administrative law." Which of the two theories will be effective in achieving the objectives of administrative law? Justify your choice.'],
+  ['pa1_u06',2018,'10M','Dicey','"The Journey of Administrative Law has moved much beyond A. V. Dicey." Comment.'],
+  ['pa1_u06',2017,'10M','Meaning, scope and significance','"Administrative Law is recognised by its substance rather than its form." Discuss.'],
+  ['pa1_u06',2017,'15M','Delegated legislation','The principle of delegated legislation is, I think right, but I must emphasise that it is well for Parliament to keep a watchful and even zealous eye on it at all stages "- (Herbert Morrison) Analyze.'],
+  ['pa1_u06',2016,'15M','Meaning, scope and significance','The central concern of Administrative Law has been the legal limitation of administrative discretion." Give reasons.'],
+  ['pa1_u06',2015,'15M','Delegated legislation','"Delegated Legislation is a necessary evil." Comment.'],
+  ['pa1_u06',2014,'15M','Meaning, scope and significance','"The conceptual division between administrative and constitutional law is quite porous, and that along many dimensions, administrative law can be considered more constitutional in character than the constitutions." How would you justify the statement?'],
+  ['pa1_u06',2013,'15M','Administrative Tribunals','Discuss the views that \'tribunals should have the same degree of independence from the executive as that enjoyed by the Supreme Court and the High Courts, especially for those tribunals that look over the functions of High Courts."'],
+  ['pa1_u06',2012,'15M','Meaning, scope and significance','Would you agree that the strong Rechtsstaat version of the rule of law found on the Continent never existed in England because of its particular history?'],
+  ['pa1_u06',2012,'15M','Meaning, scope and significance','Why is le droit administratif regarded alongside the Napoleonic Code as the most notable achievement of French legal science?'],
+  ['pa1_u06',2012,'15M','Dicey','Do you think that there is an unresolved and often overlooked tension in Dicey\'s concept of rule of law, considering parliamentary sovereignty in English constitutional system runs counter to it?'],
+  ['pa1_u06',2011,'15M','Dicey','Make a critical assessment of Dicey\'s understanding of the Rule of Law and Droit Administratif.'],
+  ['pa1_u06',2011,'15M','Delegated legislation','Make out a case for Delegated Legislation.'],
+  ['pa1_u06',2007,'15M','Delegated legislation','"Delegated legislation is a necessary evil." Examine.'],
+  ['pa1_u06',2006,'15M','Meaning, scope and significance','"Today the content of administrative law is driven primarily by the scope of public administrative activity." Explain.'],
+  ['pa1_u06',2005,'15M','Meaning, scope and significance','"Today the content of administrative law is driven primarily by the scope of public administrative activity." Explain.'],
+  ['pa1_u06',2004,'15M','Delegated legislation','Delegated Legislation is not absolute. Explain.'],
+  ['pa1_u06',2002,'15M','Dicey','"Dicey was wrong not only in his concept of the rule of law, but he also overlooked the significance of the administrative law." - Comment.'],
+  ['pa1_u06',2000,'15M','Administrative Tribunals','Write short note on Effectiveness and utility of Central and State Administrative Tribunals.'],
+  ['pa1_u06',1999,'15M','Delegated legislation','"Increased delegated legislation is a phenomenon of a modern positive state." Elucidate.'],
+  ['pa1_u06',1998,'15M','Meaning, scope and significance','"Administrative Law in modern government system is inevitable." Comment.'],
+  ['pa1_u06',1997,'15M','Meaning, scope and significance','The central concern of administrative law has been the legal limitation of administrative \'discretion.\' Comment.'],
+  ['pa1_u06',1997,'15M','Delegated legislation','How far is it true to state that delegated legislation has become a present day necessity and it has come to stay, it is both inevitable and indispensable?'],
+  ['pa1_u06',1995,'15M','Meaning, scope and significance','The field of administrative law, after a century of litigation & adjudication, remains alive with simmering issues. Comment.'],
+  ['pa1_u06',1995,'15M','Delegated legislation','Bring out the reasons for the growth and the dangers of delegated legislation.'],
+  ['pa1_u06',1994,'15M','Meaning, scope and significance','"Administrative law is not a rigid, rule-bound barrier to good management." Discuss.'],
+  ['pa1_u06',1993,'15M','Meaning, scope and significance','How has the interest of judiciary in administrative decisions grown over the years? Has it extended the frontiers of administrative law?'],
+  ['pa1_u06',1993,'15M','Delegated legislation','"The most effective safeguard against the abuse of delegated legislation is not to delegate it in such a manner that it may invite abuse." Comment.'],
+  ['pa1_u06',1992,'15M','Meaning, scope and significance','\'Rule of law is the base of India\'s constitutional life, and administrative law seeks to ensure that this basic premise remains upheld and protected.\' Comment.'],
+  ['pa1_u06',1992,'15M','Delegated legislation','\'Increased legislative delegation should be considered as a phenomenon of the modern positive state.\' Discuss.'],
+  ['pa1_u06',1991,'15M','Administrative Tribunals','Administrative Tribunals are authorities outside the ordinary court system which interpret and apply the laws when acts of Public Administration are attacked in formal suits or by other established methods.\' Discuss.'],
+  ['pa1_u06',1990,'15M','Meaning, scope and significance','\'...... administrative law, with its creature administrative tribunals, is like martial law, the negation of law.\' Comment.'],
+  ['pa1_u06',1989,'15M','Meaning, scope and significance','"Administrative Law has the obligation to observe the principles of natural justice and fairness." Elaborate.'],
+  ['pa1_u06',1988,'15M','Administrative Tribunals','Administrative tribunals and judicial review are not only instruments of interpretation of law but also safeguards against administrative weaknesses and administrative excesses. Comment.'],
+  ['pa1_u06',1987,'15M','Dicey','\'The Droit Administratif violates Dicey\'s basic principles of Rule of Law.\' Comment.'],
+
+  // Unit 1-07 Comparative Public Administration (53 Qs)
+  ['pa1_u07',2026,'15M','Riggsian models','Critically analyse the differences between Ferrel Heady\'s focus on administrative structures and Fred Riggs\'s ecological \'Prismatic\' model. Which one provides a more effective tool for developing nations? Examine.'],
+  ['pa1_u07',2026,'20M','Current status of CPA','The advent of Comparative Public Administration not only widened the knowledge of Public Administration, but also contributed to developing its understanding in a cross-cultural and cross-national framework. Examine.'],
+  ['pa1_u07',2025,'20M','Riggsian models','F. W. Riggs\'s \'industria\'-interdependent economy is a precursor for some features of post-modern Public Administration. Analyse.'],
+  ['pa1_u07',2025,'15M','Current status of CPA','The basis of comparative study of Public Administration has evolved from institutional approach to the contemporary political economic process approach. Have all these approaches enabled the development of a theory of CPA? Justify.'],
+  ['pa1_u07',2024,'10M','Ecology and administration','The study of Public Administration must include its ecology. Discuss.'],
+  ['pa1_u07',2024,'15M','Historical and sociological factors','Undoubtedly, social and historical factors play a significant role in shaping administrative system, but side by side, understanding of these influences is essential for designing responsive governance structure. Examine.'],
+  ['pa1_u07',2024,'20M','Riggsian models','Riggs\' Prismatic Model has been criticised as overly gloomy and technical complex, but it remains as a useful starting point for Comparative Public Administration research. Analyse.'],
+  ['pa1_u07',2023,'10M','Administration in different countries','"The Constitution of French Republic does not prohibit ministers from being the leader of political party; it is customary that minister should not occupy such a post to ensure impartiality." Explain.'],
+  ['pa1_u07',2023,'20M','Current status of CPA','"The studies in Comparative Public Administration (CPA) got momentum in 1980\'s and 1990\'s with a new objective and orientation than its previous counterparts." Critically examine.'],
+  ['pa1_u07',2022,'10M','Historical and sociological factors','Weber\'s construct of bureaucracy has served a great heuristic purpose in furthering research in the field of Comparative Public Administration. Do you agree? Give reasons.'],
+  ['pa1_u07',2022,'20M','Riggsian models','\'The more exogenetic the process of diffraction, the more formalistic and heterogenous its prismatic phase; the more endogenetic the less formalistic and heterogenous.\' Examine this hypothesis of Riggs.'],
+  ['pa1_u07',2021,'20M','Current status of CPA','Integration of different streams of administrative thought to propound a universal administrative theory is hindered by the impact of culture. Critically examine.'],
+  ['pa1_u07',2021,'10M','Ecology and administration','The approach to the study of administration in its environmental context is especially more useful for developing countries. Comment.'],
+  ['pa1_u07',2021,'15M','Riggsian models','In modern context, Riggsian terms have not altogether disappeared, but have emerged in different forms with newer meanings. Discuss.'],
+  ['pa1_u07',2020,'10M','Current status of CPA','"Comparative Public Administration started with no paradigm of its own and developed none." Comment.'],
+  ['pa1_u07',2020,'20M','Ecology and administration','"Administrative ideas must be seen in the context of environment in which they develop." Examine the influence of NPM and ICT on comparative study of Public Administration.'],
+  ['pa1_u07',2019,'10M','Current status of CPA','The failure to discard its elitist character and west-centric orientation has led to the decline of Comparative Public Administration. Explain.'],
+  ['pa1_u07',2018,'20M','Historical and sociological factors','"Administrative systems across the world can be understood only in their respective historical and social contexts." Explain giving examples.'],
+  ['pa1_u07',2017,'20M','Riggsian models','"The Riggsian Models of Fused-Prismatic-Diffracted Societies and their administrative systems have been inspired by Max Weber\'s typology of Traditional Charismatic Legal-Rational Authorities." Analyse.'],
+  ['pa1_u07',2016,'10M','Riggsian models','"Riggs observed that three \'trends\' could be discerned in the comparative study of Public Administration." Discuss.'],
+  ['pa1_u07',2016,'20M','Riggsian models','"Fred Riggs continuously changed his theory in order to create the perfect model." Comment.'],
+  ['pa1_u07',2015,'15M','Historical and sociological factors','How does Ferrel Heady rationalize the three stages of development in comparative administration?'],
+  ['pa1_u07',2014,'15M','Riggsian models','Critically examine the Riggsian concept of differentiation in context of post-globalisation era.'],
+  ['pa1_u07',2013,'15M','Historical and sociological factors','"Comparative Public Administration both resembles and differs from modern organization theory." Elaborate.'],
+  ['pa1_u07',2013,'15M','Administration in different countries','"....in most cases .... Newly independent states, of the nations of Africa, Asia and Latin America, despite their differences .... Are in transition." (Ferrel Heady). What common features are indicative of their administrative patterns?'],
+  ['pa1_u07',2012,'15M','Current status of CPA','Comment on the reasons why universal theory remains elusive in comparative public administration.'],
+  ['pa1_u07',2012,'15M','Riggsian models','\'Riggs\'s classification of societies into fused, prismatic, and diffracted is built around the concept of differentiation.\' Analyze.'],
+  ['pa1_u07',2010,'15M','Riggsian models','"The Prismatic model of Riggs is equally applicable to developing as well as developed society." Comment.'],
+  ['pa1_u07',2009,'15M','Administration in different countries','"... non-western states often, if not always, have unbalanced politics, but these may not necessarily be bureaucratic politics." Discuss.'],
+  ['pa1_u07',2009,'15M','Riggsian models','Which of the model(s) in development administration is/are characterised by \'Selectivism\', \'Attainment\' and \'Poly-functionalism\'? Describe the corresponding theoretical roots & attributes.'],
+  ['pa1_u07',2008,'15M','Current status of CPA','"Truly comparative administrative studies are empirical, nomothetic and ecological." (Riggs) In this perspective, examine the current status of Comparative Public Administration.'],
+  ['pa1_u07',2007,'15M','Riggsian models','"Not to be comparative is to be naively parochial" (Riggs). Comment.'],
+  ['pa1_u07',2005,'15M','Historical and sociological factors','"No science of public administration is possible unless.... There is a body of comparative studies from which it may be possible to discover principles and generalities that transcend national boundaries and peculiar historical experiences." Discuss.'],
+  ['pa1_u07',2004,'15M','Current status of CPA','Explain the meaning, significance and Models of Comparative Public Administration.'],
+  ['pa1_u07',2002,'15M','Riggsian models','How did F.W. Riggs conceptualise the inter-actions between administrative systems and their environment?'],
+  ['pa1_u07',2001,'15M','Riggsian models','Critically comment on Riggsian Prismatic Sala model of administration of developing societies. To what extent Indian Administrative system exhibits prismatic characteristics?'],
+  ['pa1_u07',2000,'15M','Riggsian models','Critically examine the approach and methodology adopted by Fred W. Riggs in his study of prismatic and sala societies. What is valid-content of Raj Krishna\'s criticism of refraction?'],
+  ['pa1_u07',2000,'15M','Riggsian models','"Political environment conditions administrative system." - (F. W. Riggs) Comment.'],
+  ['pa1_u07',1999,'15M','Historical and sociological factors','"Instead of looking inward in their own values and requirements, the Asian countries looked outward." Comment.'],
+  ['pa1_u07',1999,'15M','Administration in different countries','Critically comment on the function of administrative capabilities with reference to developing countries.'],
+  ['pa1_u07',1996,'15M','Riggsian models','What, according to Riggs, are the three important characteristic features of the prismatic society?'],
+  ['pa1_u07',1995,'15M','Historical and sociological factors','A major problem with comparative public administration is that it has been behavioural. Comment.'],
+  ['pa1_u07',1995,'15M','Riggsian models','Riggs\'s key concepts have alerted the researcher that Weberian bureaucracy might not be entirely predictive of behaviour in most Third World countries. Comment.'],
+  ['pa1_u07',1994,'15M','Historical and sociological factors','"The main distinction between administration in western countries and in underdeveloped countries does not lie in differences in socio-cultural heritage but rather in the respective economic environments." Comment.'],
+  ['pa1_u07',1994,'15M','Current status of CPA','"The emphasis in most of the writings on comparative bureaucracy appears to be on the interaction between the administrative subsystem and the political system in which it exists." Comment.'],
+  ['pa1_u07',1993,'15M','Historical and sociological factors','"Comparative Public administration as a field of research is not so much comparative, as it is the study of Public administration in foreign countries." Comment.'],
+  ['pa1_u07',1992,'15M','Riggsian models','\'Riggs\'s approach and models may be considered as more sophisticated tools for describing and diagnosing administrative situations.\' Discuss.'],
+  ['pa1_u07',1991,'15M','Current status of CPA','\'The growth of comparative Public Administration is a continuing process and is of relevance for both operational and academic study of Public Administration.\''],
+  ['pa1_u07',1990,'15M','Current status of CPA','Discuss the major conceptual approaches to the study of Comparative Public Administration and explain how Max Weber is considered to be the foremost mentor in the field.'],
+  ['pa1_u07',1990,'15M','Riggsian models','Explain how the concept of \'clects\' and \'bazaar-canteen\' model explain the working of the administrative system in a developing society. Compare developed & developing society.'],
+  ['pa1_u07',1989,'15M','Riggsian models','The prismatic sala model "enables us to cope with many problems of transitional societies...." (Riggs). What are these problems and how can this model enable us to cope with them?'],
+  ['pa1_u07',1988,'15M','Riggsian models','"The nature of Prismatic Society adversely tells upon the phenomenon of administrative development which in-turn hinders the working of development administration." Comment.'],
+  ['pa1_u07',1987,'15M','Riggsian models','Distinguish between administrative development and administration of development. In what way is the former supplementary to the latter in a Prismatic Society?'],
+
+  // Unit 1-08 Development Dynamics (57 Qs)
+  ['pa1_u08',2026,'10M','State versus market','Is state-led development an artificial distortion of market forces? Analyse.'],
+  ['pa1_u08',2025,'10M','Women and SHGs','Economic development alone is not a sufficient component for women development and empowerment. Discuss.'],
+  ['pa1_u08',2025,'15M','State versus market','The role and responsibility of the State in the development process has been overemphasized and given undue importance. Critically examine.'],
+  ['pa1_u08',2024,'10M','Anti-development thesis','The Anti-Development Thesis is a critical perspective on the traditional development models. Comment.'],
+  ['pa1_u08',2024,'15M','State versus market','Balancing State intervention and Market freedom is the need of developing countries. Comment.'],
+  ['pa1_u08',2024,'20M','Bureaucracy and development','Bureaucracy in developing countries faces several challenges, and tackling of these will make them more responsive, adaptive, and align with development needs. Discuss.'],
+  ['pa1_u08',2023,'15M','Concept of development','"In explaining the \'development\', Weidner made a distinction between change in the output and change in the system itself; and warned that what is growth from one point of view may decline from another." Comment.'],
+  ['pa1_u08',2023,'15M','Women and SHGs','"Women empowerment is essential for sustainable development; hence it should not be reflected only in programmes but promoting concrete actions to ensure the participation across institutions and communities." Critically examine.'],
+  ['pa1_u08',2022,'10M','Concept of development','Development Administration \'embraces the array of new functions assumed by the developing countries\'. Explain.'],
+  ['pa1_u08',2022,'20M','Washington Consensus','The results of Washington Consensus were far from optimal for transitional economies. Discuss the change of direction towards post-Washington Consensus.'],
+  ['pa1_u08',2021,'10M','Women and SHGs','Gender equality and women\'s rights have laid down a strong foundation of development. Elaborate.'],
+  ['pa1_u08',2021,'10M','State versus market','It is widely agreed that the government ought to provide \'the goods that market fails to provide or does not provide efficiently\'. Argue.'],
+  ['pa1_u08',2021,'15M','State versus market','A striking feature of economic development is an apparent symbiotic evolution of strong States and strong market economies. Analyze.'],
+  ['pa1_u08',2020,'15M','Women and SHGs','Affirmative action in socio-economic development has not altogether eliminated discrimination. Discuss in context of women empowerment.'],
+  ['pa1_u08',2019,'10M','Development administration','Contractualism has become a favourite policy of the neoliberal forces, but not without its share of controversy. Argue.'],
+  ['pa1_u08',2019,'20M','Concept of development','"Development dynamics is marked by a dilemma: the concept of development has a built-in participatory orientation but the practice of development has been inherently exclusionary." Discuss.'],
+  ['pa1_u08',2019,'20M','Women and SHGs','In a society marked by social inequity and gender inequality women self-help groups are bound to play a marginal role. Do you agree? Give reasons.'],
+  ['pa1_u08',2018,'10M','Women and SHGs','"The issue of development of women is closely related to the issue of women in development." How can women become equal partners in the process of socio-economic development?'],
+  ['pa1_u08',2018,'10M','Concept of development','"The process of administrative development is generally slower than the process of socio-economic development." How can the speed of administrative development be made faster?'],
+  ['pa1_u08',2018,'20M','Bureaucracy and development','In order to be development-oriented, bureaucracies need to be innovative, flexible, citizen-centric and result-oriented... Do we need to go beyond traditional models of bureaucracy and create alternative structures? Elaborate.'],
+  ['pa1_u08',2018,'20M','Development administration','How does ethnocentrism impact development administration in achieving sustainable goals? Argue with examples.'],
+  ['pa1_u08',2017,'10M','Concept of development','"Development Administration and Administrative Development have a chicken and egg kind of relationship". -(Riggs). Elaborate.'],
+  ['pa1_u08',2017,'20M','State versus market','"Liberalisation, privatisation and globalisation have transformed the nature of development administration." Discuss.'],
+  ['pa1_u08',2017,'15M','Bureaucracy and development','"Bureaucracy has inbuilt limitations to act as the prime catalyst to multi-faceted development in a democratic country". Analyse with appropriate examples.'],
+  ['pa1_u08',2016,'15M','Bureaucracy and development','"Bureau-Shaping Model has been developed as a response to the Budget-Maximizing Model." Comment.'],
+  ['pa1_u08',2016,'10M','Women and SHGs','"Self-Help Groups are considered as one of the most significant tools to adopt participatory approach for economic empowerment of women." Comment.'],
+  ['pa1_u08',2015,'15M','Anti-development thesis','"The idea of development stands like a ruin in the intellectual landscape" and "it is time to dismantle this mental structure". (Wolfgang Sachs) Critically examine the anti-development thesis.'],
+  ['pa1_u08',2015,'15M','State versus market','"The problem is to achieve the right balance between a competitive market economy and an effective State: markets where possible; the State where necessary." Justify your answer.'],
+  ['pa1_u08',2015,'15M','Development administration','"Lenin\'s concept of Socialist management refers to directing the organisational development of Socialist society." Explain.'],
+  ['pa1_u08',2015,'15M','Women and SHGs','Show in what way the Gender and Development approach differs from the Woman and Development approach.'],
+  ['pa1_u08',2014,'15M','Concept of development','"The term Development Administration can be used only in a broad sense to mark the variety of approaches and point of view." Discuss.'],
+  ['pa1_u08',2014,'15M','Bureaucracy and development','"Adaptive, problem-solving, temporary systems of diverse specialists, linked together by coordinating executives in an organic flux-this is original form that will gradually replace bureaucracy". Discuss the \'end of bureaucracy\' thesis.'],
+  ['pa1_u08',2014,'15M','Bureaucracy and development','"Many Asian and African countries have inherited the colonial idea of civil service as a privileged elite. Hence, the social status of the civil services is an important aspect of the bureaucracy\'s unsuitability for change." Comment.'],
+  ['pa1_u08',2014,'15M','Women and SHGs','"Self-help groups have not only empowered women, but have also brought about attitudinal change among all stakeholders towards women development." Discuss.'],
+  ['pa1_u08',2013,'15M','Women and SHGs','"In organizational analysis, there is always gender around." (Gouldner). Argue.'],
+  ['pa1_u08',2012,'15M','Anti-development thesis','\'The anti-development thesis ... reduces development to an idea without history, impervious to change\', but for all its faults, development can be empowering.\' Discuss.'],
+  ['pa1_u08',2012,'15M','Women and SHGs','Given the importance of the issue of sex equality in development do you think the self-help group movement adequately addresses absence of women in the former mainstream development agenda?'],
+  ['pa1_u08',2011,'15M','Concept of development','Neither Edward Weidner nor Fred Riggs was able to describe the process of development administration adequately. Explain the drawbacks and weaknesses in their theoretical analyses.'],
+  ['pa1_u08',2011,'15M','Development administration','Indicate the milestones in the story of development from the Nehruvian Model to the Liberalisation Model.'],
+  ['pa1_u08',2010,'15M','Concept of development','"The concept of development is multi-dimensional and ever-expanding." Explain.'],
+  ['pa1_u08',2010,'15M','Development administration','"The market has become the new icon of developmentalism." Comment.'],
+  ['pa1_u08',2009,'15M','Women and SHGs','Consider the statements below: Self-Help Groups (SHGs) enable women to realise their full potential in some spheres of life. Self-Help Groups (SHGs) are providing avenues of political mobilisation. Examine implications and assess potential of SHGs.'],
+  ['pa1_u08',2008,'15M','Development administration','"In certain discourses, there is a reflected basic distrust against bureaucracy as an instrument of development." Do you think bureaucracy is more appropriate for regulatory administration than for development administration? What role of bureaucracy can be envisaged?'],
+  ['pa1_u08',2007,'15M','Concept of development','"People\'s participation is crucial to development administration." Comment.'],
+  ['pa1_u08',2006,'15M','Concept of development','Do you agree with the view that development administration has in recent years lost its impetus without making any significant intellectual breakthrough? Discuss.'],
+  ['pa1_u08',2005,'15M','Concept of development','"Development Administration is starved for theories which will guide the pooling of empirical knowledge, orient new research, and recommend administrative policy." Explain.'],
+  ['pa1_u08',2004,'15M','Development administration','Describe the changing profile of Development Administration and identify its efforts towards people\'s empowerment.'],
+  ['pa1_u08',2003,'15M','Concept of development','"Development Administration has two important aspects viz. \'the administration of development\' and \'the development of administration\'." Explain.'],
+  ['pa1_u08',2002,'15M','Concept of development','"Development administration is concerned with maximising innovation for development." - Discuss.'],
+  ['pa1_u08',1999,'15M','Bureaucracy and development','"The principle of bureaucratic neutrality is more superfluous and redundant in the context of developing countries." Comment.'],
+  ['pa1_u08',1998,'15M','Concept of development','What are the objectives of Development Administration? Also examine the demands D.A. places on the structure and practices of administration.'],
+  ['pa1_u08',1997,'15M','Concept of development','Development administration is basically an action-oriented, goal-oriented administrative system." Comment.'],
+  ['pa1_u08',1996,'15M','Anti-development thesis','An attack has been made on the "top down" character of the an alternative \'bottom up\' approach has been developed.\' Comment.'],
+  ['pa1_u08',1995,'15M','Concept of development','Outline the features of development administration and explain the reasons for its marginal performance.'],
+  ['pa1_u08',1991,'15M','Concept of development','\'Development administration calls for some revolutionary changes in the attitudes, behaviour, orientation and out-look of public services at all levels of administration.\' Comment.'],
+  ['pa1_u08',1989,'15M','Concept of development','Development administration is "an action-oriented goal oriented administrative system." (Edward Weidner). Comment.'],
+  ['pa1_u08',1988,'15M','Concept of development','Examine the positive and negative roles of ideology and culture in administrative development.']
+];
+
+// Batch 3 Complete Mains PYQs (1987-2026) for Units 1-09 (72), 1-10 (66), 1-11 (56), 1-12 (72) = 266 Qs
+const BUILT_IN_PUBAD_P1_PYQS_BATCH3 = [
+  // Unit 1-09 Personnel Administration (72 Qs)
+  ['pa1_u09',2026,'10M','Administrative ethics','Administrative ethics is an abstract concept, and in practice, is an unresolved dilemma between \'what is\' and \'what ought to be\'. Comment.'],
+  ['pa1_u09',2025,'10M','Administrative ethics','Values and ethics in civil services are shaped by global practices and trends. Explain.'],
+  ['pa1_u09',2025,'15M','Recruitment','Affirmative action for equal opportunity is a corner-stone in recruitment to public services. Discuss it in global context.'],
+  ['pa1_u09',2025,'15M','Human resource development','Can competency mapping linked to career development incentivise civil servants commitment to effective service delivery? Elaborate.'],
+  ['pa1_u09',2024,'10M','Code of conduct','Civil Servants should be allowed only to cast vote or to participate in the electoral process of the country. Examine.'],
+  ['pa1_u09',2024,'20M','Administrative ethics','A trend to adopt innovative practices in administrative ethics is gaining ground for improving public trust in government. Discuss.'],
+  ['pa1_u09',2024,'15M','Discipline, appraisal','Performance Management and Performance Appraisal are two distinct activities in Public Personnel Administration. Discuss.'],
+  ['pa1_u09',2023,'10M','Employer-employee relations','"Instead of conflicting, the employer-employee relationship should be one of mutual reliance." Explain.'],
+  ['pa1_u09',2023,'15M','Code of conduct','"In career advancement, civil servants are necessitated to political superiors and hence the phenomenon poses the challenges to civil service neutrality." Comment.'],
+  ['pa1_u09',2023,'15M','Human resource development','"Training is not a short affair, rather it is a step-by-step process of developing skills, habits, knowledge and aptitude." Elucidate.'],
+  ['pa1_u09',2022,'10M','Code of conduct','Standards are the foundation which do not replace regulations but complement them. Comment.'],
+  ['pa1_u09',2022,'15M','Human resource development','The environment and situational conditions under which the government operates have an important bearing on its human resource development practices. Examine.'],
+  ['pa1_u09',2022,'15M','Discipline, appraisal','Performance problems are rarely caused simply by lack of training and rarely can performance be improved by training alone. Critically analyse the statement.'],
+  ['pa1_u09',2022,'15M','Administrative ethics','Most civil service regimes still equate \'Public Sector Ethics\' with anti-corruption efforts. Discuss the insufficiency of Ethics-code in this background.'],
+  ['pa1_u09',2021,'10M','Discipline, appraisal','Performance appraisal needs to be seen beyond the mere suitability of the official for vertical promotion. Explain.'],
+  ['pa1_u09',2021,'15M','Administrative ethics','Civil servants generally tend to exhibit the values and ethical framework of the political executives under whom they function. Explain.'],
+  ['pa1_u09',2020,'10M','Administrative ethics','"Prevention of misconduct requires institutionalization of ethical values at the political and administrative levels." Justify.'],
+  ['pa1_u09',2020,'15M','Human resource development','Administrative reform is "an artificial inducement of administrative transformation against resistance." (Gerald Caiden). Identify the nature of resistance and inducements required to overcome it.'],
+  ['pa1_u09',2020,'15M','Discipline, appraisal','"Performance Management Framework enables a clear line of sight between planning, measuring and monitoring performance." Critically analyse.'],
+  ['pa1_u09',2019,'15M','Discipline, appraisal','A more effective system of performance appraisal should acknowledge the subjective elements in it and be less obsessed with the objective criteria. Elucidate.'],
+  ['pa1_u09',2019,'15M','Administrative ethics','The imperatives of administrative ethics are necessarily an antidote to "I was only obeying the orders" argument by public officials. Explain.'],
+  ['pa1_u09',2019,'15M','Human resource development','In the absence of a merit-based, fair and objective civil service a more partisan and corrupt government will emerge. Is the statement justified? Give reasons.'],
+  ['pa1_u09',2018,'15M','Administrative ethics','"Administrative values have no value unless they are valued by all stakeholders of the governance system." Comment.'],
+  ['pa1_u09',2018,'15M','Recruitment','"Lateral entry is an antidote to the complacency in civil service." Discuss.'],
+  ['pa1_u09',2018,'15M','Training','Currently, administrative training focuses more on improving efficiency than on transforming the attitudes and behaviour of civil servants. What type of training will you suggest to fill this gap? Elaborate.'],
+  ['pa1_u09',2017,'10M','Discipline, appraisal','"360° performance appraisal system is a rational idea, but it involves complex and inauthentic procedures." How can it be made foolproof?'],
+  ['pa1_u09',2017,'15M','Recruitment','Lateral entry of competent experts into the government will promote freshness and innovation, but it can create problems of accountability."'],
+  ['pa1_u09',2017,'20M','Human resource development','"Various components of Human Resources Management are inter-related." Discuss.'],
+  ['pa1_u09',2017,'15M','Administrative ethics','"Administrative ethics includes the code of conduct of civil servants, but goes beyond it as well." Discuss.'],
+  ['pa1_u09',2016,'10M','Training','"Training is considered as paid holidays." Comment.'],
+  ['pa1_u09',2016,'15M','Discipline, appraisal','"A central reason for utilization of Performance Appraisal is performance improvement of the employees." Analyze the needs of Performance Appraisal in an Organization.'],
+  ['pa1_u09',2016,'15M','Discipline, appraisal','"Disciplinary action may be informal and formal." Explain and point out the provisions made in the Constitution or Statute to check the misuse of power to take disciplinary action.'],
+  ['pa1_u09',2015,'15M','Position classification','"The position-classification attempts to establish a triangular relationship between duties and responsibilities, working conditions and qualification requirements." Elucidate.'],
+  ['pa1_u09',2015,'15M','Employer-employee relations','Analyse the relevance of Whitleyism in contemporary employer - employee relationship.'],
+  ['pa1_u09',2015,'15M','Code of conduct','Discuss in this connection the case for and against promotion based on seniority.'],
+  ['pa1_u09',2015,'15M','Administrative ethics','"Administrative ethics is a process of independently critiquing decision standards, based on core social values that can be discovered, within reasonable organisational boundaries that can be defined, subject to the personal and professional accountability." (Denhardt). Explain.'],
+  ['pa1_u09',2012,'15M','Recruitment','The \'selection model of recruitment rests on the assumption that the primary needs to be met are those of the organization.\' Examine.'],
+  ['pa1_u09',2011,'15M','Position classification','\'Position Classification can be problematic. A serious complaint in its practice is that it dehumanises the employee.\' Discuss.'],
+  ['pa1_u09',2010,'15M','Training','Distinguish fully between the syndicate method, role playing method, and T-Group training method in personnel management.'],
+  ['pa1_u09',2010,'15M','Promotion, pay, service conditions','Discuss in this connection the case for and against promotion based on seniority.'],
+  ['pa1_u09',2010,'15M','Administrative ethics','Briefly discuss the principles of ensuring ethics in public service as recommended in the Nolan Committee Report.'],
+  ['pa1_u09',2009,'15M','Position classification','It is said that \'position classification\', as originally conceived is sound in terms of its operational characteristics, but complicated and unresponsive in practice. Why is it still considered better than other models of civil service classification?'],
+  ['pa1_u09',2008,'15M','Human resource development','"To talk of administrative modernization and still continue with the conventional practice of public personnel administration is a gross incongruity." Offer suggestions to initiate radical reforms in Human Resource Management of public administrative systems.'],
+  ['pa1_u09',2008,'15M','Training','"Training has proved its incapacity to change the attitudes, behaviour and values of civil servants." Do you agree with this statement?'],
+  ['pa1_u09',2007,'15M','Training','"Training is essential not only for efficiency and effectiveness but also for broadening the vision of the employees." Substantiate.'],
+  ['pa1_u09',2007,'15M','Promotion, pay, service conditions','"The widening gap in emoluments of government employees versus the public sector corporations and private sector employees has a strong bearing on the motivation and ability to work." Comment.'],
+  ['pa1_u09',2005,'15M','Position classification','"If positions are the raw material of classification, class is the operating unit." Discuss.'],
+  ['pa1_u09',2005,'15M','Discipline, appraisal','Why do public organisations evaluate employees\' performance? How can performance evaluation systems affect employees\' behaviour? How can administration effectively evaluate employees?'],
+  ['pa1_u09',2004,'15M','Recruitment','Recruitment is the backbone of Public Administration. Explain.'],
+  ['pa1_u09',2004,'15M','Code of conduct','Civil Service neutrality is a thing of the Past. Discuss.'],
+  ['pa1_u09',2004,'15M','Administrative ethics','The administrator needs autonomy and discretion in much the same way as the politician needs control and intervention. Discuss.'],
+  ['pa1_u09',2003,'15M','Training','"Training is practical education in any profession, not only to improve skills but also to develop attitudes and scheme of values necessary for effective performance." Elaborate.'],
+  ['pa1_u09',2003,'15M','Administrative ethics','Account for the increasing corruption in Administration. Suggest remedies to curb administrative corruption.'],
+  ['pa1_u09',2002,'15M','Employer-employee relations','Analyse the constitutional, political and operational dimensions of employer - employee relations. What are your suggestions to bring about a satisfactory relationship between them?'],
+  ['pa1_u09',2002,'15M','Code of conduct','"The doctrine of political neutrality and anonymity is no more relevant to modern civil service." - Comment.'],
+  ['pa1_u09',2001,'15M','Discipline, appraisal','What techniques the Government of India have employed to evaluate (appraise) the performance of senior level employees, i.e., Class I and Class II? Are you satisfied with these techniques?'],
+  ['pa1_u09',2001,'15M','Grievance redressal','In what respects, the powers of proposed institution of Lok Pal in Bill already introduced in Indian Parliament, will strengthen the institution as compared to Parliamentary Commissioner of UK?'],
+  ['pa1_u09',2000,'15M','Career advancement','What opportunities are available to All India Services and state services in career development? Do you agree that days of generalists in modern administrative state are numbered?'],
+  ['pa1_u09',1999,'15M','Position classification','"The Generalist will always have an edge over the specialist." Substantiate the view.'],
+  ['pa1_u09',1998,'15M','Human resource development','"Public Personnel Administration is concerned with a number of functions." Elaborate. Why are PROCUREMENT and DEVELOPMENT functions important?'],
+  ['pa1_u09',1997,'15M','Code of conduct','How far is it true to state that for a developing democracy the concept of civil service neutrality is outdated; instead there is a need for a civil service with professional competence and commitment?'],
+  ['pa1_u09',1996,'15M','Human resource development','"It is said that the generalist rationale was part of a revealed truth. All of us should have known better, for in a world of increasing scientific and technical complexity, it has compelling inadequacies." Discuss.'],
+  ['pa1_u09',1996,'15M','Discipline, appraisal','Public Agencies have used a number of sources and procedures for measuring Performance. Comment.'],
+  ['pa1_u09',1996,'15M','Code of conduct','"Committed bureaucracy is unsuitable in a Parliamentary democracy." Comment.'],
+  ['pa1_u09',1995,'15M','Human resource development','"Be it an occupation or a profession, Public Personnel has certainly developed a series of subspecialists and techniques that, over the years, have combined to produce an organisational subsystem that must be staffed by experts if it is to meet the standards set by Public Personnel Administration." Explain.'],
+  ['pa1_u09',1994,'15M','Human resource development','"The administrator is a layman rather than a specialist; or at least he has about him something of the qualities of a layman." Comment.'],
+  ['pa1_u09',1992,'15M','Recruitment','Differentiate between the open and closed career systems. Do you favour the coexistence of both the systems for a balanced career development?'],
+  ['pa1_u09',1991,'15M','Administrative ethics','\'The Civil Servants must not forget that he is the servant, not the master of the community and that the official competence need not, and should not involve the loss of human touch.\' Examine.'],
+  ['pa1_u09',1990,'15M','Recruitment','\'Government has been slow in using modern methods for discovering executive talent.\' Examine the validity of the statement with reference to recruitment to higher civil service in India, USA and France.'],
+  ['pa1_u09',1990,'15M','Grievance redressal','\'Professional standards, ethics, philosophy, attitudes and ideology of public service are the means to promote accountability of Public Administration.\' Explain how career and no-Career Public Service is accountable to judiciary.'],
+  ['pa1_u09',1990,'15M','Code of conduct','\'Public interest demands the maintenance of political impartiality in the civil services.\' Comment.'],
+  ['pa1_u09',1987,'15M','Employer-employee relations','\'Whitleyism represents a typical British response to Trade Unionism by public servants.\' Comment.'],
+
+  // Unit 1-10 Public Policy (66 Qs)
+  ['pa1_u10',2026,'10M','Policy models','The objective of policy sciences is to develop policy knowledge for better policy-making. Comment.'],
+  ['pa1_u10',2026,'15M','Policy models','Rationality in policy-making is a challenge, and its absence is a predicament for the policy process. Examine.'],
+  ['pa1_u10',2025,'10M','Evaluation and review','Policy analysis process is limited if possible outcomes and alternate potential policies are neglected. Discuss.'],
+  ['pa1_u10',2025,'15M','Evaluation and review','Evaluate the role and scope of tacit knowledge and personal experience as an important source of knowledge in policy making process.'],
+  ['pa1_u10',2024,'15M','State theories and policy','Unless there is a sound mechanism for policy evaluation, policy formulation process remains redundant. Examine.'],
+  ['pa1_u10',2023,'10M','Evaluation and review','"Cost-benefit analysis is of great help to the policy makers in framing policies and providing advice on developing public policy." Examine.'],
+  ['pa1_u10',2023,'20M','Policy models','"Public policy-making is an effort to apply the methods of political analysis to policy areas but has concerns with processes inside the bureaucracy and stakeholders." Discuss.'],
+  ['pa1_u10',2022,'10M','Evaluation and review','Policy evaluation contributes fundamentally to sound public governance. Discuss.'],
+  ['pa1_u10',2022,'15M','Policy models','\'Lindblom regarded rational decision-making as an unattainable goal.\' In the light of the statement, suggest measures to avoid policy failures.'],
+  ['pa1_u10',2022,'15M','Planning and implementation','Failure of Public policies has often been attributed to problems of implementation, while implementors question the policy design. Discuss the contestation.'],
+  ['pa1_u10',2021,'20M','Policy models','Policy problems are increasingly tending towards being wicked. Discuss the capacity and preparedness of the State to tackle such problems.'],
+  ['pa1_u10',2021,'20M','Planning and implementation','The successful attainment of SDGs objectives largely depends upon the wisdom, experience and farsightedness of the actors involved and their willingness to cooperate in the implementation process. Analyze.'],
+  ['pa1_u10',2021,'15M','Conceptualisation','Groups work to elevate issues on the policy agenda or seek to deny other groups the opportunity to place issues. In this background, discuss the role of interest groups in agenda setting in the developing countries.'],
+  ['pa1_u10',2020,'10M','Evaluation and review','Has policy analysis become a major source of legitimation of status quo in political and social order? Discuss.'],
+  ['pa1_u10',2020,'15M','Policy models','Have political realities thwarted the move towards evidence based policy making? Critically examine.'],
+  ['pa1_u10',2020,'20M','Policy models','"Globalization is impacting the context of national policy making. The national policy agenda is becoming international." Explain.'],
+  ['pa1_u10',2020,'15M','Monitoring','"Collaboration and its cognates for public service delivery need to be viewed from the governance lenses." Comment.'],
+  ['pa1_u10',2019,'10M','Policy models','"Maximum social gain" in public policy making is an attractive goal which is rarely found in practices. Discuss.'],
+  ['pa1_u10',2018,'15M','Policy models','"A public policy without the active involvement of people in its formulation, implementation and evaluation is only a facade." How can this anomaly be corrected?'],
+  ['pa1_u10',2017,'15M','Planning and implementation','"Of all the processes involved in public policy, implementation is of greatest importance." Examine the impediments in policy implementation.'],
+  ['pa1_u10',2016,'10M','Policy models','"In Public Policy Making, \'Rationalism\' is the opposite of \'Incrementalism\'." Examine.'],
+  ['pa1_u10',2015,'15M','Policy models','"In the appreciative systems of policy makers, goals are subsidiary to norms and values." (Vickers). Explain.'],
+  ['pa1_u10',2015,'15M','Policy models','"The concept of political feasibility in policy alternative is a probabilistic concept and is related to each policy alternative." Analyse Dror\'s contribution.'],
+  ['pa1_u10',2015,'15M','Planning and implementation','"Policy analysis is incomplete without taking into account policy delivery." Argue.'],
+  ['pa1_u10',2015,'15M','Planning and implementation','"The term policy implementation is, in some respects preferable to the label public administration." Argue.'],
+  ['pa1_u10',2014,'15M','Policy models','"Policies determine politics as governments constrain." Attempt a critique of this statement.'],
+  ['pa1_u10',2014,'15M','Policy models','According to Y. Dror, "The Science of Muddling through is essentially a reinforcement of pro inertia and anti-innovation ideas in policy-making." Comment.'],
+  ['pa1_u10',2014,'15M','State theories and policy','"The output studies approach to public policy analyses overstresses the rational techniques and allocative dimension of public policy." Analyse.'],
+  ['pa1_u10',2013,'15M','Policy models','"The policy process was not structured in the way required by bureaucratic planning. Arguably, incrementalism now stands most in contrast to neo-liberal rationality that impose markets against both gradual change and democratic liberalism." Analyse these two statements.'],
+  ['pa1_u10',2013,'15M','Planning and implementation','Suppose the Government of India is thinking of constructing a dam in a mountain valley girded by forests and inhabited by ethnic communities. What rational techniques of policy analysis should it resort to for coping with likely uncertainties and unforeseen contingencies.'],
+  ['pa1_u10',2013,'15M','Evaluation and review','"Public interest is still inadequate as a ground concept to evaluate public policy." Discuss.'],
+  ['pa1_u10',2012,'15M','Policy models','\'Policy judgements comprise reality judgements, value judgements and instrumental judgements\' (Geoffrey Vickers). Elucidate.'],
+  ['pa1_u10',2012,'15M','Policy models','Would you agree with Bachrach and Baratz that along with decisions, non-decisions are also part of policy? Give reasons.'],
+  ['pa1_u10',2012,'15M','Planning and implementation','\'Our normal expectation should be that new programs will fail to get off the ground and that, at best, they will take considerable time to get started. The cards in this world are stacked against things happening\' (Pressman and Wildavsky). Comment.'],
+  ['pa1_u10',2011,'15M','Policy models','Critically examine the following statements in the field of Policy Sciences: (i) The incrementalist paradigm posits a conservative tendency in public policy making. (ii) Dror\'s Optimal Model is a fusion of the economically rational model with the extra-rational model.'],
+  ['pa1_u10',2011,'15M','Policy models','\'Policy is being made as it is being administered and administered as it is being made.\' Comment.'],
+  ['pa1_u10',2010,'15M','Planning and implementation','"Public administration can be portrayed as a wheel of relationships focused on the formulation and implementation of public policy." Explain.'],
+  ['pa1_u10',2010,'15M','Evaluation and review','"Cost-benefit analysis is a very unsatisfactory view of evaluating public policy." Comment.'],
+  ['pa1_u10',2009,'15M','Policy models','"Yehezkel Dror\'s normative models of policy making tend to be academic in perspective with poor operational utility." Comment.'],
+  ['pa1_u10',2009,'15M','Conceptualisation','"... even if policies are well-organized, efficiently operated, widely utilized, adequately financed and supported, we may still ask, so what? Do they work? ... What about their costs, outputs and impact?" Discuss.'],
+  ['pa1_u10',2008,'15M','Monitoring','"Laxity in monitoring and evaluation can render even the best policies infructuous." Discuss.'],
+  ['pa1_u10',2007,'15M','Planning and implementation','"Implementation of a public policy is a process of discovering what works and what does not." Examine.'],
+  ['pa1_u10',2006,'15M','Planning and implementation','"Nothing comes across more strongly than the great naivete about policy implementation." Discuss.'],
+  ['pa1_u10',2005,'15M','Planning and implementation','Give an assessment of the processes of policy formulation and discuss the problems of policy implementation.'],
+  ['pa1_u10',2004,'15M','Policy models','Policy is a decision driven model of research use. Explain.'],
+  ['pa1_u10',2004,'15M','Policy models','Public Policy is not an independent variable and human history shows little evidence of systematic learning from policy experience. Discuss.'],
+  ['pa1_u10',2003,'15M','Planning and implementation','Comment on the role of public administration in policy making and its implementation. What are the other factors influencing the policy process?'],
+  ['pa1_u10',2002,'15M','Policy models','"Public policy is what politics is about." - Substantiate.'],
+  ['pa1_u10',1999,'15M','Policy models','Elucidate the political process of policy formulation. Bring out its distinguishing features in developing countries.'],
+  ['pa1_u10',1998,'15M','Planning and implementation','"Policy implementation in Less Developed Countries needs to be effective." Comment.'],
+  ['pa1_u10',1998,'15M','State theories and policy','"All policy-making is decision-making, but all decision-making is not policy-making." Elaborate. How does a policy emanate and what course does policy-making in government follow?'],
+  ['pa1_u10',1997,'15M','Policy models','"Policy-making does not end once a decision is made. The implementation of the decision can have just as great an impact on public policy as the decision itself." Discuss.'],
+  ['pa1_u10',1996,'15M','Policy models','Sketch an overview of the State of Public Policy Analysis as it is most likely to interest those who have a public administration perspective.'],
+  ['pa1_u10',1995,'15M','Planning and implementation','Explain how factors such as communications, resources, self interests and bureaucratic structures affect implementation of public policies.'],
+  ['pa1_u10',1994,'15M','Planning and implementation','Elucidate the concept of policy implementation. How does implementation assessment focus on the operation of a public policy?'],
+  ['pa1_u10',1994,'15M','Planning and implementation','"The basic issue of administrative accountability relates to that part of Public Administration which has something concrete to contribute towards not only policy execution but also policy formulation and policy adjudication." Comment.'],
+  ['pa1_u10',1993,'15M','Conceptualisation','"The activities of public administrators at various stages of the policy process illustrate the difficulty of divorcing politics from administration." Comment.'],
+  ['pa1_u10',1993,'15M','Planning and implementation','"One way of analysing implementation problems is to begin by thinking about what \'perfect administration\' would be like, comparable to the way in which economists employ the model of perfect competition." Discuss.'],
+  ['pa1_u10',1992,'15M','Policy models','\'Policy-making is a series of continuing dynamic processes which are plural and composite.\' Explain.'],
+  ['pa1_u10',1991,'15M','Conceptualisation','\'There has been an increasing emphasis on the need for policy formulation and policy analysis in order to ensure improved performance and to avoid ad hoc or fragmented approach to administration.\' Discuss.'],
+  ['pa1_u10',1991,'15M','Conceptualisation','\'Every public policy is a government decision aimed at solving a problem of its planning and implementation.\' Comment.'],
+  ['pa1_u10',1990,'15M','Policy models','\'The emerging discipline of policy science aims to work out solutions of problems in policy making.\' Comment.'],
+  ['pa1_u10',1989,'15M','Conceptualisation','"Policy process must take account of the political complexion of an authority, demography and the historical pattern of service." Comment.'],
+  ['pa1_u10',1988,'15M','Policy models','"Incrementalism in administration is not, in principle, a slow-moving tactic of conservatism, instead, it is a fast moving sequence of small changes that alter the status quo." Examine in light of desire of development administration for incrementalist policy-making.'],
+  ['pa1_u10',1988,'15M','Evaluation and review','Outline the traditional and Cost-Benefit approaches to policy-evaluation.'],
+  ['pa1_u10',1987,'15M','Planning and implementation','Define Public Policy. How does its formulation and implementation involve participation by administrators, voluntary agencies and pressure groups in a democracy?'],
+
+  // Unit 1-11 Techniques of Administrative Improvement (56 Qs)
+  ['pa1_u11',2026,'10M','Work study','Work study and Work measurement are techniques for improving administrative efficiency. Comment.'],
+  ['pa1_u11',2026,'15M','e-Governance and IT','New communication technology has not only enabled more robust public engagement with the government, but also serves as a new means of internal organizational teamwork. Discuss.'],
+  ['pa1_u11',2026,'15M','PERT, CPM','PERT provides a sophisticated framework for managing temporal uncertainties in large-scale projects. Evaluate the strategic utility and inherent limitations of this technique in complex environments.'],
+  ['pa1_u11',2025,'10M','e-Governance and IT','E-advocacy model of e-governance can facilitate democratization of public policy making. Discuss.'],
+  ['pa1_u11',2025,'15M','Network analysis, MIS','The efficacy of management aid tools depends on the purpose and appropriateness of tools and techniques. Explain with examples.'],
+  ['pa1_u11',2024,'10M','PERT, CPM','Critical Path Method (CPM) is a project management technique used to plan and manage project effectively. Discuss.'],
+  ['pa1_u11',2024,'15M','e-Governance and IT','The future of e-governance is shaped by emerging trends for making government services efficient and accessible. Analyse.'],
+  ['pa1_u11',2023,'10M','Network analysis, MIS','The ultimate goal of using Management Information System (MIS) is to increase values and Productivity in organizations. Explain.'],
+  ['pa1_u11',2023,'15M','e-Governance and IT','"Information Communication Technology (ICT) can harness the power of Artificial Intelligence (AI) to execute the policies more intelligently creating an efficient and effective Government." Examine and identify the challenges.'],
+  ['pa1_u11',2021,'10M','Network analysis, MIS','MIS has evolved and gone far beyond its traditional advantages due to technological advancements. Comment.'],
+  ['pa1_u11',2021,'15M','e-Governance and IT','ICT has immense potential to transform governance and empower citizens. Examine.'],
+  ['pa1_u11',2020,'20M','e-Governance and IT','"Disruptive nature of developments in Information Technology has changed the contours of e-governance in the last one decade." Analyse.'],
+  ['pa1_u11',2019,'10M','Network analysis, MIS','A narrow view of information comes in the way of successful implementation of MIS in organizations. Analyse.'],
+  ['pa1_u11',2019,'10M','e-Governance and IT','Has e-governance led to debureaucratization and decentralization? Assess its impact on bureaucratic inertia.'],
+  ['pa1_u11',2019,'15M','Work study','In the era of increasing stress on productivity, work study provides the road ahead for the administrators. Identify the positive attributes of work study.'],
+  ['pa1_u11',2018,'10M','e-Governance and IT','To what extent has e-governance made the administrative system more citizen-oriented? Can it (e-governance) be made more participative?'],
+  ['pa1_u11',2017,'10M','e-Governance and IT','"Digitalisation provides great impetus to E-governance". Discuss.'],
+  ['pa1_u11',2016,'15M','e-Governance and IT','"Information Technology brings efficiency and transparency to Public Administration." Examine with suitable examples.'],
+  ['pa1_u11',2016,'15M','Work study','"The term \'work study\' may be used in narrower and wider senses." Elucidate.'],
+  ['pa1_u11',2015,'15M','e-Governance and IT','"E-Governance creates a direct relationship between the Citizen and the State." Explain the changing role of the elected representatives.'],
+  ['pa1_u11',2015,'15M','PERT, CPM','"Comparative Performance Measurement (CPM) bridges everyday work experience with the broader horizons of comparativism." Explain.'],
+  ['pa1_u11',2015,'15M','PERT, CPM','"MIS, PERT and CPM have accelerated the process of reinventing O & M." Explain recent developments in managerial techniques.'],
+  ['pa1_u11',2014,'15M','O&M, MBO','Is Peter Drucker justified in saying, "Management principles should not tell us what to do, but only tell us what not to do"? Comment.'],
+  ['pa1_u11',2014,'15M','e-Governance and IT','"The bottom line for governance outcome rather than the outputs of government." Analyse in context of e-government and e-governance.'],
+  ['pa1_u11',2014,'15M','e-Governance and IT','"The technical and multidisciplinary nature of e-government has created an interdependent relationship within government between policymakers, program administrators and technical specialists." Analyse.'],
+  ['pa1_u11',2014,'15M','Network analysis, MIS','"The field of MIS is not necessarily an extension of computer science, but of management and organisation theory." Elucidate.'],
+  ['pa1_u11',2013,'15M','e-Governance and IT','The success rate of e-government projects in most developing countries is stated to be rather low. Assess the reason.'],
+  ['pa1_u11',2012,'15M','e-Governance and IT','\'The apparent demise of e-Government and e-Business as the main organizing principles of society has created the conditions for the rise of e-Governance from the ashes\' - Show distinctions between e-Government and e-Governance.'],
+  ['pa1_u11',2012,'15M','Network analysis, MIS','\'Relations are the building blocks of network analysis\' - Summarize the form and content of relations in \'network analysis\'.'],
+  ['pa1_u11',2012,'15M','PERT, CPM','Trace the background and development of PERT and enumerate the steps involved in the application of PERT.'],
+  ['pa1_u11',2012,'15M','PERT, CPM','Draw a simple PERT chart for a seminar planning project.'],
+  ['pa1_u11',2011,'15M','O&M, MBO','What are the main functions of an O and M office?'],
+  ['pa1_u11',2011,'15M','e-Governance and IT','A system of Information ties planning and control by managers to the operational system of implementation. Elaborate.'],
+  ['pa1_u11',2011,'15M','e-Governance and IT','E-governance is the final arrival of Max Weber\'s \'iron cage of rationality\'. Discuss.'],
+  ['pa1_u11',2010,'15M','e-Governance and IT','Do you think that is a sort of paradox between e-Governance and good governance? Explain fully.'],
+  ['pa1_u11',2009,'15M','PERT, CPM','"Techniques like PERT and CPM help in effective office management." Elaborate.'],
+  ['pa1_u11',2008,'15M','e-Governance and IT','"e-governance has the potentiality to emerge as the most effective instrument of efficiency, transparency and accountability." Comment.'],
+  ['pa1_u11',2007,'15M','O&M, MBO','Bring out the various techniques of O&M adopted in India to improve efficiency in administration.'],
+  ['pa1_u11',2006,'15M','e-Governance and IT','"The rise of information technology is an opportunity to overcome historical disabilities". Explain.'],
+  ['pa1_u11',2005,'15M','e-Governance and IT','In what ways and how can information technology play a crucial role in effective government-citizen interaction in the context of good governance?'],
+  ['pa1_u11',2004,'15M','e-Governance and IT','What is Information Technology? Describe its impact on Public Administration.'],
+  ['pa1_u11',2003,'15M','O&M, MBO','Examine the needs and facets of administrative reforms in the fast changing scenario of the 21st century. What are the obstacles to administrative reforms? Give suggestions.'],
+  ['pa1_u11',2003,'15M','e-Governance and IT','"Organisations today seem to information systems, but their investments often do not seem to make sense." Comment.'],
+  ['pa1_u11',2000,'15M','Work study','Write short note on Work study and work-measurement in Indian Administration.'],
+  ['pa1_u11',1998,'15M','Work study','"Work study succeeds because it is systematic in investigating a problem and also in developing a solution for it." Explain. Also discuss components of Work Study and their usefulness.'],
+  ['pa1_u11',1997,'15M','O&M, MBO','Bring out the importance of Organization and Methods (O&M). Do you think that there should be a separate O & M organization?'],
+  ['pa1_u11',1997,'15M','O&M, MBO','"Administrative reforms are induced changes in the machinery of government undertaken in order to bridge the gap between reality and desirability." Comment.'],
+  ['pa1_u11',1996,'15M','O&M, MBO','"Whatever its purpose it is true that reform always takes place against \'resistance\' and that failure to recognise the various sources of opposition, and to plan and to neutralise them, is a major reason for the widespread failure of reform efforts." Examine.'],
+  ['pa1_u11',1994,'15M','O&M, MBO','"The entire process of development and nation building hinges on the effectiveness of administrative reforms." Comment.'],
+  ['pa1_u11',1993,'15M','O&M, MBO','"Administrative reforms represent efforts, intended to enhance and/or expand the administrative and managerial capacity of Public administration to achieve national objectives or goals." Elucidate.'],
+  ['pa1_u11',1992,'15M','O&M, MBO','\'Administrative reform, by its very definition, seeks to apply new ideas to administration and thus entails new values.\' Comment.'],
+  ['pa1_u11',1991,'15M','O&M, MBO','\'There are widely different views not only about the context of O and M, but also concerning its relationship with other techniques concerned with improving effectiveness and efficiency.\' Discuss.'],
+  ['pa1_u11',1990,'15M','Work study','Work study comprises all \'systematic activities concerned with the investigation, recording, measurement and improvement of work.\' Comment.'],
+  ['pa1_u11',1989,'15M','e-Governance and IT','Do you think that sudden eruption of \'Information society\' has adapted and accelerated administrative development?'],
+  ['pa1_u11',1988,'15M','Network analysis, MIS','There is a need for intimate relation between Generalists, Specialists and the Management Information System (MIS). Comment.'],
+  ['pa1_u11',1988,'15M','PERT, CPM','Time may be regained as an alternative to reform, as by \'efflux of time\' remarkable powers may be acquired to resolve conflict. Comment.'],
+
+  // Unit 1-12 Financial Administration (72 Qs)
+  ['pa1_u12',2026,'10M','Financial accountability','"No tax shall be levied or collected except by authority of law." Analyse.'],
+  ['pa1_u12',2026,'15M','Monetary and fiscal policy','Deficit budgeting as a tool for stimulating economic development emerged with government investment and initiative. Is deficit budgeting still relevant in the era of liberal ideology? Justify your answer.'],
+  ['pa1_u12',2026,'20M','Financial accountability','Financial integrity, compliance with laws and performance standards, and efficient, economical and effective service delivery performance are mandatory for every government. Discuss existing practices in ensuring public financial accountability and suggestions to improve it.'],
+  ['pa1_u12',2025,'10M','Monetary and fiscal policy','Neo-liberal policies have enhanced the scope and opportunities of taxation for the government. Explain.'],
+  ['pa1_u12',2024,'10M','Accounts and audit','Auditing is not about finding faults, it is about ensuring the accuracy and integrity of financial information. Analyse.'],
+  ['pa1_u12',2024,'15M','Public borrowing and debt','Modern economists think public debt is an essential means of increasing employment and an element of economic policy, but it also shifts the burden to future generations. Analyse.'],
+  ['pa1_u12',2023,'10M','Monetary and fiscal policy','"Monetary Policy and fiscal policy are different; but both are used to regulate economy." Discuss.'],
+  ['pa1_u12',2023,'15M','Types of budgets','"Zero-based budgeting (ZBB) is based on programme efficiency rather than budget history." In light of this, examine advantages of ZBB over traditional budget.'],
+  ['pa1_u12',2023,'20M','Financial accountability','"The management of sound public finances used to be the backbone of administrative systems; but unfortunately, it has become the prisoner of populist policies." Critically evaluate.'],
+  ['pa1_u12',2022,'10M','Types of budgets','\'Outcome budgeting addresses the weaknesses of performance budgeting.\' Elaborate.'],
+  ['pa1_u12',2022,'15M','Types of budgets','A sound budgeting system is one which engenders trust among citizens that the government is listening to their concerns. Elaborate in context of budgetary governance.'],
+  ['pa1_u12',2022,'20M','Accounts and audit','The audit function has always been viewed as an integral part of government financial management. Discuss significance of internal audit in improving performance of government sector.'],
+  ['pa1_u12',2021,'20M','Financial accountability','Emphasis on cost control and reducing public expenditure has diverted the focus of government budgets from the basic objectives of reallocation of resources, bringing economic stability and promoting social equity. Examine.'],
+  ['pa1_u12',2021,'15M','Types of budgets','Zero-based budgeting was intended to get away from incrementalism, but ended up being the most incremental of any budgetary approach. Discuss.'],
+  ['pa1_u12',2020,'10M','Monetary and fiscal policy','"Fiscal policy should address the issues of inequity, intricacy and obscurantism." Explain.'],
+  ['pa1_u12',2020,'15M','Types of budgets','"Objectives of performance budgeting include improving expenditure prioritization, effectiveness and efficiency." Has performance budgeting worked effectively in governmental system? Argue.'],
+  ['pa1_u12',2019,'15M','Types of budgets','Is William Niskanen\'s "Budget Maximising Model" relevant today? Argue.'],
+  ['pa1_u12',2019,'20M','Financial accountability','Performance measurement remains an emerging issue but it is relegated to exclusively monitor and assess the use of funds. Discuss various non-financial parameters of performance measurement to evaluate public sector organizations.'],
+  ['pa1_u12',2019,'15M','Monetary and fiscal policy','Discuss the major areas of change in the Tax-Reforms of the post liberalisation era. How do you justify the importance of direct Tax reform in this context?'],
+  ['pa1_u12',2018,'15M','Monetary and fiscal policy','"Monetary policy of a country can help or hinder its development process." Discuss.'],
+  ['pa1_u12',2018,'15M','Types of budgets','"Sound Performance Auditing is impossible without systematic Performance or Outcome Budgeting." Explain relationship between the two.'],
+  ['pa1_u12',2017,'10M','Budgetary process','"Budgeting is a political process" - (Aaron Wildavsky)'],
+  ['pa1_u12',2017,'10M','Public borrowing and debt','"A large public debt forces the adoption of tax and spending policies that result into higher taxes and reduced services." Analyse.'],
+  ['pa1_u12',2017,'15M','Accounts and audit','"There can be no performance auditing without performance budgeting".'],
+  ['pa1_u12',2016,'10M','Public borrowing and debt','"Public borrowing produces different effects on the economy". Examine.'],
+  ['pa1_u12',2016,'20M','Monetary and fiscal policy','"Fiscal policy and monetary policy are the two tools used by the State to achieve its macroeconomic objectives." Examine and point out differences between the tools.'],
+  ['pa1_u12',2016,'20M','Types of budgets','"The key to understanding performance-based budgeting lies beneath the word \'result\'." Examine elements of performance-based budgeting.'],
+  ['pa1_u12',2015,'15M','Budgetary process','"No significant change can be made in the budgetary process without affecting the political process." (Wildavsky). Analyse.'],
+  ['pa1_u12',2014,'15M','Types of budgets','"Instead of reforms to budgetary process Wildavsky proposes to redefine the role of political institutions and rules by which politics leads to agreement on budget." Explain.'],
+  ['pa1_u12',2014,'15M','Types of budgets','Identify the main elements of program budgeting, output budgeting and new performance budgeting. What do they have in common with PPBS?'],
+  ['pa1_u12',2014,'15M','Accounts and audit','"The fact that we call something performance auditing means that we imply salient features which can distinguish it from other forms of enquiry." Discuss main measures or indicators of performance measurement.'],
+  ['pa1_u12',2013,'15M','Monetary and fiscal policy','"Economic reforms are a work in progress with the state reluctant to fully relinquish its reins." Discuss with regard to implementation of economic reforms in India.'],
+  ['pa1_u12',2013,'15M','Types of budgets','What new models of budgetary capacity and incapacity have emerged after the decline of Planning Programming Budgeting and Zero-based Budgeting?'],
+  ['pa1_u12',2013,'15M','Budgetary process','Budget allocation involves series of tensions between actors with different backgrounds, orientations and interests and between short-term goals and long-term institutional requirements. Discuss.'],
+  ['pa1_u12',2012,'15M','Budgetary process','\'Those who budget, deal with their overwhelming burdens by adopting heuristic aids to calculation\' (Wildavsky). Explain.'],
+  ['pa1_u12',2011,'15M','Types of budgets','An administrator uses the budget as a framework for communication and co-ordination, as well as for exercising administrative discipline throughout the administrative structure. Explain.'],
+  ['pa1_u12',2011,'15M','Types of budgets','\'Budget is a series of goals with price-tags attached.\' Explain.'],
+  ['pa1_u12',2011,'15M','Accounts and audit','Whereas \'value for money\' audit aims at economy and \'performance\' audit seeks efficiency, \'social\' audit goes beyond both, to examine effectiveness of a programme or activity. Examine with suitable illustrations.'],
+  ['pa1_u12',2010,'15M','Types of budgets','Distinguish between PPBS and performance budgeting.'],
+  ['pa1_u12',2008,'15M','Budgetary process','"Good economics and bad politics cannot coexist a sound budgetary process." Discuss in context of developmental challenges in countries experiencing competitive politics.'],
+  ['pa1_u12',2007,'15M','Types of budgets','What is performance budgeting? Bring out its merits, limitations and difficulties.'],
+  ['pa1_u12',2006,'15M','Types of budgets','"Successfully implementing budgeting approach requires favourable incentive structures." Discuss.'],
+  ['pa1_u12',2006,'15M','Accounts and audit','"Audit continues to be considered as something alien, something extraneous and something of the nature of an impediment." Explain.'],
+  ['pa1_u12',2005,'15M','Types of budgets','Why does the issue of budgeting as politics versus budgeting as analysis remain important in the budgeting process? Do you agree that some synthesis of the two positions seems possible? Illustrate.'],
+  ['pa1_u12',2005,'15M','Types of budgets','"The budget is an instrument of coordination." Explain.'],
+  ['pa1_u12',2003,'15M','Financial accountability','"Legislative controls over finances are inadequate and incomplete." Comment.'],
+  ['pa1_u12',2002,'15M','Types of budgets','Examine the government budget as an instrument of public policy and a tool of legislative control.'],
+  ['pa1_u12',2002,'15M','Accounts and audit','"Auditing in Government is an exercise in post-mortem." - Examine.'],
+  ['pa1_u12',2001,'15M','Monetary and fiscal policy','Critically examine the monetary and fiscal policies of Government of India in the decade 1991 to 2001. Do you think world financial institutions had a role to play in opening Indian economy to global forces?'],
+  ['pa1_u12',2001,'15M','Types of budgets','Burkhead says: \'Budget in Government is a vehicle of fiscal policy and a tool of management.\' Examine.'],
+  ['pa1_u12',2001,'15M','Accounts and audit','\'Statutory External auditing is one of the protectors of democracy in the parliamentary form of Government.\' Comment.'],
+  ['pa1_u12',2000,'15M','Types of budgets','Give reasons for the failure of Government of India to introduce the performance programme budgetary technique in Union Ministries. What type of budgetary system is being currently practiced in India and why?'],
+  ['pa1_u12',2000,'15M','Types of budgets','Write short note on Budget as an instrument of socio-economic transformation.'],
+  ['pa1_u12',1998,'15M','Types of budgets','"Budget is a tool which serves many purposes." Comment.'],
+  ['pa1_u12',1997,'15M','Monetary and fiscal policy','"Time-honoured and yet often not sufficiently appreciated are the fiscal techniques for securing responsible conduct of administrative business." Discuss.'],
+  ['pa1_u12',1996,'15M','Types of budgets','"Budgeting and fiscal administration require the public administrator to resolve a variety of operational, managerial and strategic issues." Examine.'],
+  ['pa1_u12',1995,'15M','Types of budgets','Program budgeting is often considered interchangeable with performance budgeting, but there is a significant difference, at least in theory. Comment.'],
+  ['pa1_u12',1995,'15M','Financial accountability','Describe the methods by which the Public Accounts Committee and the Estimates Committee control administration.'],
+  ['pa1_u12',1994,'15M','Types of budgets','Examine the view that during the last two decades Programming, Planning and Budgeting system and even Zero Base Budgeting have been driven out by political dissensions.'],
+  ['pa1_u12',1993,'15M','Types of budgets','Explain the principle involved in the preparation of budget. Assess the scope of budgetary techniques in financial management.'],
+  ['pa1_u12',1993,'15M','Accounts and audit','"Government has numerous ideal objectives, and three of these are closely linked to accounting and finance: efficiency, effectiveness and equality." Comment.'],
+  ['pa1_u12',1992,'15M','Types of budgets','What is performance budgeting? Do you agree with the statement that it is a tool of business management?'],
+  ['pa1_u12',1992,'15M','Types of budgets','\'Financial administration is a vital institution for economic and social in a poor country.\' Comment.'],
+  ['pa1_u12',1991,'15M','Financial accountability','Examine the nature of parliamentary control over the National Finances in India.'],
+  ['pa1_u12',1991,'15M','Accounts and audit','\'It (Audit) is the process of ascertaining whether the administrator has spent or is spending its fund in accordance with the terms of legislature which appropriated money.\' Comment.'],
+  ['pa1_u12',1990,'15M','Types of budgets','\'........ budget office needs accountants, statisticians and procedure analysis; it must provide a working climate in which these specialist skills are applied in a general context.\' Comment.'],
+  ['pa1_u12',1990,'15M','Accounts and audit','\'What the auditors know is auditing....... Which is not administration.\' Comment on the nature, importance and role of audit in administration.'],
+  ['pa1_u12',1989,'15M','Budgetary process','Give reasons for the failures on the part of bureaucracy and the legislature to supervise the enactment of the budgetary provisions.'],
+  ['pa1_u12',1989,'15M','Accounts and audit','"Public bureaucracies have not grown yet to adopt their accounting and auditing mechanisms to the ever-growing automation within them." Comment.'],
+  ['pa1_u12',1988,'15M','Types of budgets','"In so far as budgeting is successful or otherwise, it depends not only on its internal workings but upon the environment in which it operates." Explain.'],
+  ['pa1_u12',1987,'15M','Types of budgets','Explain Performance Budgeting and illustrate its need and utility in development administration.'],
+  ['pa1_u12',1987,'15M','Accounts and audit','\'The financial administration in modern times needs updating administrative cybernetics and Audit reforms.\' Comment.']
+];
+
 // STRICT ADMIN-ONLY CURRICULUM MERGER: runs ONLY when Admin (whoisdharm@gmail.com) is logged in!
 window.mergeBuiltInCurriculumIntoAdmin = function(targetState){
   const st = targetState || ST;
@@ -5160,48 +6275,117 @@ window.mergeBuiltInCurriculumIntoAdmin = function(targetState){
   if(!st || typeof st !== 'object') return false;
   if(!st.syllabusCatalog || typeof st.syllabusCatalog !== 'object') st.syllabusCatalog = {};
 
-  const gs4Meta = DEFAULT_SYLLABUS_DATA && DEFAULT_SYLLABUS_DATA.gs4
-    ? { label: DEFAULT_SYLLABUS_DATA.gs4.label, color: DEFAULT_SYLLABUS_DATA.gs4.color, icon: DEFAULT_SYLLABUS_DATA.gs4.icon }
-    : { label: 'GS Paper 4 – Ethics & Integrity', color: '#a855f7', icon: '🎯' };
-
-  if(!st.syllabusCatalog.gs4){
-    st.syllabusCatalog.gs4 = { ...gs4Meta, sections: [] };
-  }
-  const targetPaper = st.syllabusCatalog.gs4;
-  if(!Array.isArray(targetPaper.sections)) targetPaper.sections = [];
-
   const delSecs = new Set(st.deletedSyllabusSections || []);
   const delTopics = st.deletedSyllabusTopics || {};
   const clearedSet = new Set(st._clearedScopes || []);
   const tombSet = new Set(st._deletedIds || []);
   let changed = false;
 
-  BUILT_IN_GS4_ETHICS_SECTIONS.forEach(srcSec => {
-    if(delSecs.has(srcSec.id) || tombSet.has('sec:' + srcSec.id)) return;
-    let existing = targetPaper.sections.find(s => s && (s.id === srcSec.id || String(s.title || '').trim().toLowerCase() === srcSec.title.toLowerCase()));
-    if(!existing){
-      if(clearedSet.has(srcSec.id)){
-        targetPaper.sections.push({ id: srcSec.id, title: srcSec.title, topics: [] });
-      } else {
-        const dSet = new Set(delTopics[srcSec.id] || []);
-        const filtered = (srcSec.topics || []).filter(t => !dSet.has(t) && !tombSet.has('topic:' + srcSec.id + '::' + t));
-        targetPaper.sections.push({ id: srcSec.id, title: srcSec.title, topics: filtered });
-      }
+  const mergePaperSections = (paperKey, defaultMeta, builtInSections) => {
+    const pMeta = DEFAULT_SYLLABUS_DATA && DEFAULT_SYLLABUS_DATA[paperKey]
+      ? { label: DEFAULT_SYLLABUS_DATA[paperKey].label, color: DEFAULT_SYLLABUS_DATA[paperKey].color, icon: DEFAULT_SYLLABUS_DATA[paperKey].icon }
+      : defaultMeta;
+    if(!st.syllabusCatalog[paperKey]){
+      st.syllabusCatalog[paperKey] = { ...pMeta, sections: [] };
       changed = true;
-    } else if(!clearedSet.has(existing.id)){
-      if(!Array.isArray(existing.topics)) existing.topics = [];
-      const haveLower = new Set(existing.topics.map(t => String(t).trim().toLowerCase()));
-      const dSet = new Set(delTopics[existing.id] || []);
-      (srcSec.topics || []).forEach(t => {
-        const tl = String(t).trim().toLowerCase();
-        if(haveLower.has(tl)) return;
-        if(dSet.has(t) || tombSet.has('topic:' + existing.id + '::' + t) || tombSet.has('topic:' + srcSec.id + '::' + t)) return;
-        existing.topics.push(t);
-        haveLower.add(tl);
-        changed = true;
-      });
     }
+    const targetPaper = st.syllabusCatalog[paperKey];
+    if(!Array.isArray(targetPaper.sections)) targetPaper.sections = [];
+
+    builtInSections.forEach(srcSec => {
+      if(delSecs.has(srcSec.id) || tombSet.has('sec:' + srcSec.id)) return;
+      let existing = targetPaper.sections.find(s => s && (s.id === srcSec.id || String(s.title || '').trim().toLowerCase() === srcSec.title.toLowerCase()));
+      if(!existing){
+        const newSec = { id: srcSec.id, title: srcSec.title, topics: [] };
+        if(srcSec.unitNum) newSec.unitNum = srcSec.unitNum;
+        if(srcSec.pyqs) newSec.pyqs = srcSec.pyqs;
+        if(srcSec.yield) newSec.yield = srcSec.yield;
+        if(srcSec.keyThinkers) newSec.keyThinkers = srcSec.keyThinkers;
+        if(srcSec.roi) newSec.roi = JSON.parse(JSON.stringify(srcSec.roi));
+        if(!clearedSet.has(srcSec.id)){
+          const dSet = new Set(delTopics[srcSec.id] || []);
+          newSec.topics = (srcSec.topics || []).filter(t => !dSet.has(t) && !tombSet.has('topic:' + srcSec.id + '::' + t));
+        }
+        targetPaper.sections.push(newSec);
+        changed = true;
+      } else {
+        if(srcSec.roi && (!existing.roi || JSON.stringify(existing.roi) !== JSON.stringify(srcSec.roi))){
+          existing.roi = JSON.parse(JSON.stringify(srcSec.roi));
+          changed = true;
+        }
+        if(srcSec.unitNum && !existing.unitNum){ existing.unitNum = srcSec.unitNum; changed = true; }
+        if(srcSec.keyThinkers && !existing.keyThinkers){ existing.keyThinkers = srcSec.keyThinkers; changed = true; }
+        if(srcSec.yield && !existing.yield){ existing.yield = srcSec.yield; changed = true; }
+        if(srcSec.pyqs && !existing.pyqs){ existing.pyqs = srcSec.pyqs; changed = true; }
+        if(!clearedSet.has(existing.id)){
+          if(!Array.isArray(existing.topics)) existing.topics = [];
+          const haveLower = new Set(existing.topics.map(t => String(t).trim().toLowerCase()));
+          const dSet = new Set(delTopics[existing.id] || []);
+          (srcSec.topics || []).forEach(t => {
+            const tl = String(t).trim().toLowerCase();
+            if(haveLower.has(tl)) return;
+            if(dSet.has(t) || tombSet.has('topic:' + existing.id + '::' + t) || tombSet.has('topic:' + srcSec.id + '::' + t)) return;
+            existing.topics.push(t);
+            haveLower.add(tl);
+            changed = true;
+          });
+        }
+      }
+    });
+  };
+
+  // 1. GS 4 Ethics (8 chapters, 82 micro-topics)
+  mergePaperSections('gs4', { label: 'GS Paper 4 – Ethics & Integrity', color: '#a855f7', icon: '🎯' }, BUILT_IN_GS4_ETHICS_SECTIONS);
+
+  // 2. PubAd Paper 1 (12 official units + 2017-2026 ROI matrix)
+  mergePaperSections('optional1', { label: 'Paper I – Administrative Theory (Public Administration)', color: '#0284c7', icon: '🏛️' }, BUILT_IN_PUBAD_P1_SECTIONS);
+
+  // 3. PubAd Paper 1 Batch 1 (276 Qs: 1-01..1-03) & Batch 2 (267 Qs: 1-04..1-08) PYQs (1987-2026)
+  if(!st.chapterMainsPyqs || typeof st.chapterMainsPyqs !== 'object') st.chapterMainsPyqs = {};
+  const normPyqSig = (yr, q) => String(yr || '').trim() + '::' + String(q || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const existingPyqSigs = new Set();
+  const existingPyqIds = new Set();
+  Object.entries(st.chapterMainsPyqs).forEach(([k, arr]) => {
+    if(!k.startsWith('pa1_') || !Array.isArray(arr)) return;
+    arr.forEach(p => {
+      if(!p) return;
+      if(p.id) existingPyqIds.add(String(p.id));
+      existingPyqSigs.add(normPyqSig(p.year, p.question));
+    });
   });
+
+  const mergePubAdPyqBatch = (rows, idPrefix) => {
+    rows.forEach((row, idx) => {
+      const [secId, yr, marks, theme, question] = row;
+      if(delSecs.has(secId) || tombSet.has('sec:' + secId)) return;
+      const pid = idPrefix + secId + '_' + idx;
+      if(tombSet.has('pyq:' + pid) || existingPyqIds.has(pid)) return;
+      const sig = normPyqSig(yr, question);
+      if(existingPyqSigs.has(sig)) return;
+
+      const mappedTopic = PUBAD_P1_THEME_TO_TOPIC[secId + '::' + theme] || '__SECTION__';
+      const storageKey = secId + '::' + mappedTopic;
+      if(!Array.isArray(st.chapterMainsPyqs[storageKey])) st.chapterMainsPyqs[storageKey] = [];
+      st.chapterMainsPyqs[storageKey].push({
+        id: pid,
+        year: String(yr),
+        marks: String(marks || '15M'),
+        theme: theme,
+        chapter: mappedTopic === '__SECTION__' ? 'Miscellaneous' : mappedTopic,
+        question: question,
+        fodder: '',
+        status: 'pending',
+        createdAt: '2026-12-10'
+      });
+      existingPyqIds.add(pid);
+      existingPyqSigs.add(sig);
+      changed = true;
+    });
+  };
+
+  mergePubAdPyqBatch(BUILT_IN_PUBAD_P1_PYQS_BATCH1, 'pa1_b1_');
+  mergePubAdPyqBatch(BUILT_IN_PUBAD_P1_PYQS_BATCH2, 'pa1_b2_');
+  mergePubAdPyqBatch(BUILT_IN_PUBAD_P1_PYQS_BATCH3, 'pa1_b3_');
 
   if(changed){
     SYLLABUS_DATA = st.syllabusCatalog;
@@ -8747,7 +9931,7 @@ window.openPubAdVaultModal = function(){
 
 window.setPubAdVaultTab = function(tab){
   pavActiveTab = tab;
-  ['thinkers','arc','links','custom'].forEach(t => {
+  ['thinkers','arc','links','roi','custom'].forEach(t => {
     const btn = document.getElementById('pavt-' + t);
     if(btn) btn.className = 'btn btn-xs pav-tab-btn ' + (t === tab ? 'btn-primary' : 'btn-ghost');
   });
@@ -8828,6 +10012,70 @@ window.renderPubAdVaultContent = function(){
           </div>
         </div>
       `).join('') || '<div style="text-align:center;padding:24px;color:var(--muted-foreground)">No linkages match search.</div>'}`;
+
+  } else if(pavActiveTab === 'roi'){
+    const p1Sections = (ST.syllabusCatalog && ST.syllabusCatalog.optional1 && Array.isArray(ST.syllabusCatalog.optional1.sections))
+      ? ST.syllabusCatalog.optional1.sections
+      : [];
+    const roiUnits = p1Sections.filter(s => s && s.roi);
+    if(!roiUnits.length){
+      body.innerHTML = `
+      <div style="text-align:center;padding:36px;color:var(--muted-foreground)">
+        <div style="font-size:36px;margin-bottom:8px">📊</div>
+        <div style="font-size:14px;font-weight:700">Paper 1 ROI Matrix (2017–2026) Pending Master Publish</div>
+        <div style="font-size:12px;margin-top:4px">Curated 10-year Paper 1 ROI metrics appear once Admin publishes Master content.</div>
+      </div>`;
+      return;
+    }
+    const filtered = roiUnits.filter(u =>
+      !search || String(u.title||'').toLowerCase().includes(search) || String(u.keyThinkers||'').toLowerCase().includes(search) || (u.topics||[]).some(t => String(t).toLowerCase().includes(search))
+    );
+    const totalQs10 = filtered.reduce((acc, u) => acc + (Number(u.roi.qs)||0), 0);
+    const totalMarks10 = filtered.reduce((acc, u) => acc + (Number(u.roi.marks)||0), 0);
+    const countLoadedPyqs = (secId) => {
+      let n = 0;
+      const prefix = secId + '::';
+      Object.entries(ST.chapterMainsPyqs || {}).forEach(([k, arr]) => {
+        if(k.startsWith(prefix) && Array.isArray(arr)) n += arr.length;
+      });
+      return n;
+    };
+    const trendBadge = (tr) => {
+      if(tr === 'Rising') return `<span class="badge" style="background:rgba(34,197,94,0.18);color:#4ade80;border:1px solid rgba(34,197,94,0.35);font-weight:700">📈 Rising</span>`;
+      if(tr === 'Cooling') return `<span class="badge" style="background:rgba(245,158,11,0.18);color:#fbbf24;border:1px solid rgba(245,158,11,0.35);font-weight:700">📉 Cooling</span>`;
+      return `<span class="badge" style="background:rgba(59,130,246,0.18);color:#60a5fa;border:1px solid rgba(59,130,246,0.35);font-weight:700">⚖️ Steady</span>`;
+    };
+    body.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;background:rgba(2,132,199,0.12);border:1px solid rgba(2,132,199,0.3);padding:8px 12px;border-radius:8px;font-size:11px">
+        <div>📊 <strong>PubAd Paper 1 (2017–2026) 10-Year ROI Matrix</strong> · Showing <strong>${filtered.length}</strong> / ${roiUnits.length} Units</div>
+        <div style="display:flex;gap:10px;font-weight:700">
+          <span>2017–26 Qs: <span style="color:#38bdf8">${totalQs10}</span></span>
+          <span>2017–26 Marks: <span style="color:#fbbf24">${totalMarks10}M</span></span>
+        </div>
+      </div>
+      ${filtered.map(u => {
+        const r = u.roi || {};
+        const loaded = countLoadedPyqs(u.id);
+        return `
+        <div style="background:rgba(255,255,255,0.035);border:1px solid var(--card-border);border-radius:10px;padding:10px 12px;margin-bottom:8px;border-left:4px solid #0284c7">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+            <div style="font-weight:800;font-size:13px">${esc(u.title)}</div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              ${trendBadge(r.trend || 'Steady')}
+              <span class="badge" style="background:rgba(168,85,247,0.18);color:#c084fc;border:1px solid rgba(168,85,247,0.35);font-size:10px;font-weight:700">Loaded PYQs: ${loaded}</span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;margin-bottom:6px;font-size:11px">
+            <div style="background:rgba(0,0,0,0.22);padding:5px 8px;border-radius:6px"><span style="color:var(--muted-foreground)">2017–26 Qs:</span> <strong>${Number(r.qs)||0}</strong></div>
+            <div style="background:rgba(0,0,0,0.22);padding:5px 8px;border-radius:6px"><span style="color:var(--muted-foreground)">Marks:</span> <strong style="color:#fbbf24">${Number(r.marks)||0}M</strong></div>
+            <div style="background:rgba(0,0,0,0.22);padding:5px 8px;border-radius:6px"><span style="color:var(--muted-foreground)">Years Asked:</span> <strong>${esc(r.yearsAsked || '—')}</strong></div>
+            <div style="background:rgba(0,0,0,0.22);padding:5px 8px;border-radius:6px"><span style="color:var(--muted-foreground)">Split (10/15/20M):</span> <strong>${Number(r.m10)||0}/${Number(r.m15)||0}/${Number(r.m20)||0}</strong></div>
+          </div>
+          <div style="font-size:10.5px;color:var(--muted-foreground);line-height:1.4">
+            <strong>Sub-topics (${(u.topics||[]).length}):</strong> ${(u.topics||[]).map(t => esc(t)).join(' · ')}
+          </div>
+        </div>`;
+      }).join('') || '<div style="text-align:center;padding:24px;color:var(--muted-foreground)">No units match search.</div>'}`;
 
   } else if(pavActiveTab === 'custom'){
     const customList = ST.pubadVault || [];
@@ -12532,6 +13780,11 @@ window.syncMasterIntoUserState = function(targetState, catalog, isBrandNewUser){
               uPaper.sections.push(cloneSec);
               changed = true;
             } else {
+              if(mSec.roi && (!uSec.roi || JSON.stringify(uSec.roi) !== JSON.stringify(mSec.roi))){ uSec.roi = JSON.parse(JSON.stringify(mSec.roi)); changed = true; }
+              if(mSec.unitNum && !uSec.unitNum){ uSec.unitNum = mSec.unitNum; changed = true; }
+              if(mSec.keyThinkers && !uSec.keyThinkers){ uSec.keyThinkers = mSec.keyThinkers; changed = true; }
+              if(mSec.yield && !uSec.yield){ uSec.yield = mSec.yield; changed = true; }
+              if(mSec.pyqs && !uSec.pyqs){ uSec.pyqs = mSec.pyqs; changed = true; }
               if(!clearedSet.has(uSec.id) && Array.isArray(mSec.topics)){
                 if(!Array.isArray(uSec.topics)) uSec.topics = [];
                 const haveLower = new Set(uSec.topics.map(t => String(t).trim().toLowerCase()));
@@ -12626,15 +13879,19 @@ window.syncMasterIntoUserState = function(targetState, catalog, isBrandNewUser){
 
       if(catalog.chapterMainsPyqs && typeof catalog.chapterMainsPyqs === 'object'){
         if(!st.chapterMainsPyqs) st.chapterMainsPyqs = {};
+        const normSig = (yr, q) => String(yr || '').trim() + '::' + String(q || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
         Object.entries(catalog.chapterMainsPyqs).forEach(([k, arr]) => {
           if(!Array.isArray(arr)) return;
           if(!Array.isArray(st.chapterMainsPyqs[k])) st.chapterMainsPyqs[k] = [];
           const haveIds = new Set(st.chapterMainsPyqs[k].map(p => String(p.id)));
+          const haveSigs = new Set(st.chapterMainsPyqs[k].map(p => normSig(p.year, p.question)));
           arr.forEach(p => {
             const pid = String(p.id);
-            if(haveIds.has(pid) || isItemTomb('pyq:' + pid)) return;
+            const sig = normSig(p.year, p.question);
+            if(haveIds.has(pid) || haveSigs.has(sig) || isItemTomb('pyq:' + pid)) return;
             st.chapterMainsPyqs[k].push(JSON.parse(JSON.stringify(p)));
             haveIds.add(pid);
+            haveSigs.add(sig);
             changed = true;
           });
         });
