@@ -3,7 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UPSC Pro — Dynamic Preparation &amp; Performance Tracker</title>
+<title>UPSC Pro — Intelligent Command Center</title>
+<meta name="description" content="UPSC Pro — Intelligent Civil Services Preparation Command Center with Syllabus Tracker, PYQ Master Bank, UPSC Lexicon, Focus Timer & Cloud Sync.">
+<meta name="theme-color" content="#6366f1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="UPSC Pro — Intelligent Command Center">
+<meta property="og:description" content="Track your UPSC CSE preparation with structured GS & Optional syllabus, PYQs, active-recall lexicon, focus timer, and instant cloud sync.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0f19'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M32 14L46 24v16L32 50 18 40V24z' fill='url(%23g)' opacity='0.22' stroke='url(%23g)' stroke-width='2.5'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='800' fill='%23fbbf24'%3EU%3C/text%3E%3C/svg%3E">
+<script>
+  (function(){
+    try {
+      const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='44' fill='%230b0f19'/%3E%3Crect x='10' y='10' width='172' height='172' rx='36' fill='none' stroke='url(%23g)' stroke-width='8'/%3E%3Ctext x='96' y='118' text-anchor='middle' font-family='Georgia,serif' font-size='72' font-weight='800' fill='%23fbbf24'%3EU%3C/text%3E%3C/svg%3E";
+      const manifest = {
+        name: "UPSC Pro — Intelligent Command Center",
+        short_name: "UPSC Pro",
+        description: "Intelligent UPSC Civil Services Preparation Command Center",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#0b0f19",
+        theme_color: "#6366f1",
+        icons: [{ src: iconSvg, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    } catch(e){}
+  })();
+</script>
 <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
@@ -1783,6 +1813,15 @@ input[type=range]{accent-color:var(--primary);width:100%}
       <div style="font-weight:700;font-size:14px;margin-bottom:10px">📚 Manage Subjects</div>
       <div id="set-subject-list" style="margin-bottom:10px"></div>
       <button class="btn btn-ghost btn-sm" id="open-add-subject-btn" onclick="window.openModal('add-subject-modal')">＋ Add Custom Subject</button>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <div style="font-weight:700;font-size:13.5px;margin-bottom:6px">⏪ Restore Previous Snapshot</div>
+      <div style="font-size:11.5px;color:var(--muted-foreground);margin-bottom:8px">Recover from accidental edits or deletions using your last 3 rolling cloud snapshots.</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <select id="set-snapshot-select" style="flex:1;min-width:180px"></select>
+        <button class="btn btn-ghost btn-sm" onclick="window.restoreSelectedSnapshot()" style="border-color:var(--border)">⏪ Restore Snapshot</button>
+      </div>
     </div>
 
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px">
@@ -9878,7 +9917,52 @@ function renderSettings(){
       <div style="flex:1"><div style="font-weight:600;font-size:12px">${esc(s.name)}</div><div style="font-size:10px;color:var(--muted-foreground)">${s.paper} · Target: ${s.dailyTarget}h/day</div></div>
       ${s.custom?`<button class="btn btn-danger btn-xs" onclick="window.deleteCustomSubj('${s.id}')">✕</button>`:'<span style="font-size:10px;color:var(--muted-foreground)">built-in</span>'}
     </div>`).join('');
+
+  // Rolling 3-Version Snapshots dropdown
+  const snapSel = document.getElementById('set-snapshot-select');
+  if(snapSel){
+    const snaps = Array.isArray(ST._historySnapshots) ? ST._historySnapshots : [];
+    snapSel.innerHTML = snaps.length
+      ? snaps.map((sn, i) => `<option value="${i}">${esc(sn.label || new Date(sn.ts).toLocaleString())}${i === 0 ? ' (Latest)' : ''}</option>`).join('')
+      : '<option value="">No snapshots saved yet (auto-created on sync)</option>';
+  }
 }
+
+window.restoreSelectedSnapshot = function(){
+  if(!requireAuth()) return;
+  const sel = document.getElementById('set-snapshot-select');
+  const idx = sel && sel.value !== '' ? parseInt(sel.value, 10) : -1;
+  const snaps = Array.isArray(ST._historySnapshots) ? ST._historySnapshots : [];
+  if(isNaN(idx) || idx < 0 || !snaps[idx] || !snaps[idx].data){
+    showToast('No snapshot selected to restore.', true);
+    return;
+  }
+  const snap = snaps[idx];
+  if(!confirm(`⏪ Restore your account to snapshot from ${snap.label || new Date(snap.ts).toLocaleString()}? Current unsaved changes will be replaced.`)) return;
+  const keepSnaps = JSON.parse(JSON.stringify(snaps));
+  const keepCfg = ST._sbConfig ? JSON.parse(JSON.stringify(ST._sbConfig)) : null;
+  ST = Object.assign(buildFreshBaseState(), JSON.parse(JSON.stringify(snap.data)));
+  ST._historySnapshots = keepSnaps;
+  if(keepCfg) ST._sbConfig = keepCfg;
+  ST._initialized = true;
+  ST._seeded = true;
+  initSyllabusCatalog();
+  enforceAllTombstonesAndClearedScopes();
+  rebuildPyqMasterDb();
+  saveState();
+  if(typeof window.applyAppTheme === 'function') window.applyAppTheme((ST.settings && ST.settings.theme) || 'dark');
+  if(typeof window.applyDeskClockState === 'function') window.applyDeskClockState();
+  renderHeader();
+  renderDashboard();
+  if(typeof window.renderRecallTicker === 'function') window.renderRecallTicker();
+  if(typeof renderPlanner === 'function') renderPlanner();
+  if(typeof renderSyllabus === 'function') renderSyllabus();
+  if(typeof renderTestsHub === 'function') renderTestsHub();
+  if(typeof renderNotes === 'function') renderNotes();
+  if(typeof renderHindu === 'function') renderHindu();
+  closeModal('settings-modal');
+  showToast('⏪ Snapshot restored & queued for Cloud Sync!');
+};
 
 window.toggleRotationDay = function(day, subj){
   if(!requireAuth()) return;
@@ -11301,7 +11385,9 @@ function setCloudPillState(state, customText){
     pill.title = email ? `${email} (${customText})` : customText;
   } else if(email && state !== 'logged_out'){
     pill.textContent = `${s.dot} ${displayHandle}`;
-    pill.title = `${profileFull ? profileFull + ' • ' : ''}${email} • ${s.label}`;
+    pill.title = state === 'offline'
+      ? `Offline · Saved Locally (${email} — will auto-sync when online)`
+      : `${profileFull ? profileFull + ' • ' : ''}${email} • ${s.label}`;
   } else {
     pill.textContent = `${s.dot} ${s.label}`;
     pill.title = 'Exploring as Guest — Sign in to save your progress';
@@ -11475,14 +11561,36 @@ window.signOutCloud = async function(){
   showToast('🚪 Saved & signed out cleanly');
 };
 
+let _pendingOfflineSync = false;
+
 window.scheduleCloudAutoSync = function(){
   if(!_sbClient || !_sbUser) return;
+  if(typeof navigator !== 'undefined' && navigator.onLine === false){
+    _pendingOfflineSync = true;
+    setCloudPillState('offline');
+    return;
+  }
   setCloudPillState('syncing');
   clearTimeout(_cloudSyncTimer);
   _cloudSyncTimer = setTimeout(() => {
     window.pushCloudBackup(true);
   }, 300);
 };
+
+window.addEventListener('offline', () => {
+  if(_sbUser){
+    _pendingOfflineSync = true;
+    setCloudPillState('offline');
+  }
+});
+window.addEventListener('online', async () => {
+  if(_sbUser && _sbClient && (_pendingOfflineSync || (ST && ST._dirtyLocal))){
+    await window.saveToCloudNow();
+    showToast('🌐 Back online — local changes synced to Cloud!');
+  } else if(_sbUser){
+    setCloudPillState('synced');
+  }
+});
 
 window.flushCloudAutoSyncNow = function(useKeepalive = false){
   if(!_sbClient || !_sbUser) return;
@@ -11560,9 +11668,31 @@ function applyCloudAppState(cloudState, cloudUpdatedAt){
   if(typeof renderHindu === 'function') renderHindu();
 }
 
+function recordRollingSnapshot(nowMs){
+  try {
+    if(!Array.isArray(ST._historySnapshots)) ST._historySnapshots = [];
+    const latest = ST._historySnapshots[0];
+    if(latest && Math.abs(nowMs - (latest.ts || 0)) < 15000) return; // avoid duplicate snapshots within 15s
+    const snapData = stripLargeBlobs(ST);
+    delete snapData._historySnapshots;
+    const entry = {
+      ts: nowMs,
+      label: new Date(nowMs).toLocaleString(),
+      data: JSON.parse(JSON.stringify(snapData))
+    };
+    ST._historySnapshots = [entry, ...ST._historySnapshots].slice(0, 3);
+  } catch(e){}
+}
+
 window.pushCloudBackup = async function(isAuto = false, useKeepalive = false){
   if(!_sbClient || !_sbUser){
     if(!isAuto) showToast('Please log in to Cloud Sync first', true);
+    return;
+  }
+  if(typeof navigator !== 'undefined' && navigator.onLine === false){
+    _pendingOfflineSync = true;
+    setCloudPillState('offline');
+    if(!isAuto) showToast('🟠 Offline · Saved locally — will auto-sync when online.');
     return;
   }
   setCloudPillState('syncing');
@@ -11570,6 +11700,7 @@ window.pushCloudBackup = async function(isAuto = false, useKeepalive = false){
   const nowIso = new Date(nowMs).toISOString();
   ST.updated_at = nowMs;
   ST._updatedAtMs = nowMs;
+  recordRollingSnapshot(nowMs);
   const cleanPayload = stripLargeBlobs(ST);
   try {
     const { error } = await _sbClient
@@ -11580,6 +11711,7 @@ window.pushCloudBackup = async function(isAuto = false, useKeepalive = false){
       if(!isAuto) showToast(`Cloud push failed: ${error.message}`, true);
       return;
     }
+    _pendingOfflineSync = false;
     ST._dirtyLocal = false;
     writeStateMirror();
     await idbWriteState(ST);
@@ -11587,8 +11719,9 @@ window.pushCloudBackup = async function(isAuto = false, useKeepalive = false){
     updateCloudModalUi();
     if(!isAuto) showToast('⬆️ Local data pushed to Cloud!');
   } catch(e){
-    setCloudPillState('error');
-    if(!isAuto) showToast(`Cloud push error: ${e.message}`, true);
+    _pendingOfflineSync = true;
+    setCloudPillState(typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline' : 'error');
+    if(!isAuto) showToast(`🟠 Offline / Network issue — saved locally (${e.message})`, true);
   }
 };
 
