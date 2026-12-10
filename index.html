@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -16260,5 +16260,56 @@ window.addEventListener('pagehide', () => {
 bootstrapIndexedDbAndCloud();
 
 </script>
+<script id="upsc-mains-only-and-pyq-guard">
+(function() {
+  const MAINS_ONLY_RE = /(gs\s*4|ethics|essay|pub\s*ad|public\s*admin|op\s*1|op\s*2|world\s*history|indian\s*society|post[\s-]*independence|governance|social\s*justice|internal\s*security|disaster\s*management)/i;
+
+  function isAdminUser() {
+    try {
+      const email = (window.currentUser && window.currentUser.email) || (window.ST && ST._userEmail) || '';
+      return String(email).trim().toLowerCase() === 'whoisdharm@gmail.com';
+    } catch (e) { return false; }
+  }
+
+  function applyRefinements() {
+    // 1. Hide Pre PYQ buttons on Mains-only papers & units
+    document.querySelectorAll('button, .btn, .badge, span').forEach(el => {
+      const txt = (el.textContent || '').trim();
+      if (/^pre\s*pyq$/i.test(txt) || /🎯\s*pre\s*pyq/i.test(txt)) {
+        const activePaper = document.querySelector('.paper-pill.active, .tab-pill.active, [data-paper].active');
+        const paperText = activePaper ? activePaper.textContent : '';
+        const cardParent = el.closest('.card, .subject-card, .chapter-card, .syllabus-group, [data-subject], [data-paper]');
+        const contextText = paperText + ' ' + (cardParent ? (cardParent.getAttribute('data-subject') || cardParent.getAttribute('data-paper') || cardParent.querySelector('h3, h4, .subject-title, .chapter-title')?.textContent || '') : '');
+        if (MAINS_ONLY_RE.test(contextText)) {
+          el.style.display = 'none';
+        }
+      }
+    });
+
+    // 2. Protect Official PYQs from accidental deletion by non-admin users
+    if (!isAdminUser()) {
+      document.querySelectorAll('[data-pyq-id], .pyq-card, .pyq-item').forEach(card => {
+        const isCustom = card.getAttribute('data-custom') === 'true' || card.dataset.isCustom === 'true';
+        if (!isCustom) {
+          card.querySelectorAll('button').forEach(btn => {
+            const btxt = (btn.textContent || btn.getAttribute('aria-label') || '').trim();
+            if (/delete/i.test(btxt) || btxt === '🗑️') {
+              btn.innerHTML = '👁️ Hide';
+              btn.title = 'Hide this official PYQ from your view';
+            }
+          });
+        }
+      });
+    }
+  }
+
+  const obs = new MutationObserver(() => applyRefinements());
+  window.addEventListener('DOMContentLoaded', () => {
+    applyRefinements();
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>
+
